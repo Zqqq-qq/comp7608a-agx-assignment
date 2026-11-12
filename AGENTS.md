@@ -1,7 +1,7 @@
 # AGENTS.md
 
 本文件面向所有在本仓库内工作的 AI 代理（DSH、Codex、Claude Code、Cursor 等）。
-范围：整个仓库。与 [CONTRIBUTING.md](CONTRIBUTING.md) 冲突时，以本文件为准；与平台/课程要求冲突时，以第 2 节的事实优先级为准。
+范围：整个仓库。与 [CONTRIBUTING.md](CONTRIBUTING.md) 冲突时，以本文件为准；与平台/课程要求冲突时，按第 2 节的事实来源规则处理。
 
 ## 1. 仓库是什么
 
@@ -10,20 +10,22 @@
 - 本仓库**不是游戏 SDK**，也不包含平台运行时。平台示例、本地 SDK、依赖都需要从 AGX 下载，且**尚未验证**。
 - 仓库为 private，仅小组成员可见。
 
-## 2. 事实优先级
+## 2. 事实来源（按适用范围分）
 
-冲突时按此顺序采信，并优先改文档而不是改记忆：
+不设一条全局优先级，不同问题归不同来源：
 
-1. AGX 平台当前页面与接口返回（`rules_version`、比赛配置）
-2. 老师讲义 `Assignment_Instructions.pdf`（2026-11-12，26 页）
-3. 本仓库 [README.md](README.md) 与 [docs/rules.md](docs/rules.md)
-4. 课堂笔记、聊天记录等二手材料
+| 问题 | 以谁为准 |
+| --- | --- |
+| 课程要求：评分、组队登记、截止时间、报告格式与提交入口 | 最新正式课程公告 / 讲义 `Assignment_Instructions.pdf`（2026-11-12，26 页） |
+| 游戏接口、准入、运行规则、包体限制、`rules_version` | 对应赛事当前的平台文档与配置 |
+| 仓库内部约定 | [CONTRIBUTING.md](CONTRIBUTING.md) 与本文件 |
+| 课堂笔记、聊天记录 | 二手材料，只作线索 |
 
 规则：
 
-- 引用平台参数时**必须标注出处**（页面路径、接口字段或 PDF 页码），例如“讲义 p.25”“`rules_version: rsi-fps-5.5`”。
-- 无法确认的数字写进 [docs/rules.md](docs/rules.md#L40) 的「待核实」，**不要猜、不要凑**。
-- 二手材料与正式材料不一致时，保留两者并注明差异，不要静默取一个。
+- 引用参数时**必须标注出处**（讲义页码、平台页面路径或接口字段），例如“讲义 p.25”“`rules_version: rsi-fps-5.5`”。
+- **跨范围冲突**（例如课程与平台说法不一致）保留差异并写进 [docs/rules.md](docs/rules.md#待核实)，向助教或课程公告确认，不要自行取舍、不要静默覆盖。
+- 无法确认的数字一律进「待核实」，**不要猜、不要凑**。
 
 ## 3. 绝对禁止
 
@@ -39,7 +41,7 @@
 
 | 事项 | 时间 |
 | --- | --- |
-| 组队登记 | 2026-11-12 至 2026-11-14（一队一行，确认 grading account） |
+| 组队登记 | 2026-11-12 至 2026-11-14（一队一行，确认 grading account；精确截止时刻待核实） |
 | 课程比赛 | 2026-11-15 至 2026-12-15 23:59:59 |
 | 报告提交 | 入口、格式、篇幅、独立截止时间**待核实** |
 
@@ -57,14 +59,17 @@
 
 ## 6. 参赛包硬约束
 
-共同：ZIP **根目录**必须有 `agent.py`；允许辅助 `.py`、根 `design.json`、数值 `.npz`；权重只能 `numpy.load(..., allow_pickle=False)`；**禁止** pickle、wheel、原生库、venv、requirements。
+共同入口：ZIP **根目录**必须有 `agent.py`；允许辅助 `.py`、根 `design.json`、数值 `.npz`；权重只能 `numpy.load(..., allow_pickle=False)`；**禁止** pickle、wheel、原生库、venv、requirements。下表为文档值，实际以下载到的 SDK 中 `agx_agent` 的限制为准（SDK 版本记入第 10 节）。
 
 | 项 | 赛车（`rsi-racing-4.4`） | FPS（`rsi-fps-5.5`） |
 | --- | --- | --- |
 | 必交 | `agent.py` + 完整 `design.json`（`formula-v4-design-1`） | `agent.py` |
+| 来源示例 | 官方 starter 是**四文件配套**：`agent.py`、`design.json`、`plan.npz`、`mechanics.npz`；基于 starter 改造时漏传 NPZ 会在初始化阶段失败 | 本赛省略 `design.json` 或传 `{}` |
 | 源码 | 合计 1 MiB，单文件 256 KiB | 合计 1 MiB，单文件 256 KiB |
 | 包体 | 64 MiB，解包 128 MiB，≤ 64 个文件 | 64 MiB，解包 128 MiB，≤ 64 个文件 |
-| 额外 | design 4096 B，JSON 深度 32 | 运行预算 64 CPU 秒/席（含 init），init 2 s，回调 50 ms |
+| 额外 | 单本 design 4096 B；带 `rain_design` 时外层 JSON 8320 B；JSON 深度 32 | 运行预算 64 CPU 秒/席（含 init），init 2 s，回调 50 ms |
+
+自己写的策略不一定依赖 starter 的两份 NPZ，是否携带取决于实现；**只要基于 starter 改造，就按四文件一起打包**。
 
 ## 7. 工作流
 
@@ -73,8 +78,8 @@
 - 实验：复制 [experiments/TEMPLATE.md](experiments/TEMPLATE.md)，编号 `R001` / `F001` 递增，选定的原始结果放 `experiments/evidence/<编号>/`，并在 [experiments/index.csv](experiments/index.csv) 加一行。
 - 平台提交：每条记录一行，按 `uploaded → validated(passed) → activated（Use this version in competition）→ ranked（已结算）` 四态填写 [experiments/submissions.csv](experiments/submissions.csv)，不要合并列。
 - AI 使用：**不逐次登记**。只在三类节点写进 [docs/ai-use.md](docs/ai-use.md)：① 影响策略的算法或参数建议；② 报告里要引用的分析或结论；③ 被拒绝或验证失败的 AI 建议。补全代码、格式化、查语法不记；目标是攒够 2–3 个「建议 → 判断 → 实验验证」的完整案例。
-- 贡献：完成的判断和工作写进 [docs/contributions.md](docs/contributions.md#L15) 的贡献日志，关联 PR 或实验编号。
-- 提交信息用中文，写清「改了什么、为什么、怎么验证」。
+- 贡献：完成的判断和工作写进 [docs/contributions.md](docs/contributions.md#贡献日志) 的贡献日志，关联 PR 或实验编号。
+- 新提交起用中文主题，写清「改了什么、为什么、怎么验证」；历史提交是英文主题，不要求改写。
 
 ## 8. 目录职责
 
@@ -96,11 +101,13 @@
 
 ## 10. 当前待核实
 
-- 比赛轮次间隔：讲义写「每 2 小时」，平台接口字段 `match_interval_seconds` 为 `600`（10 分钟）。**以比赛页面实际排期为准**，不要按 2 小时规划节奏。
-- 报告提交入口、格式、篇幅、语言与独立截止时间。
-- 计分账号与五人课程小组、游戏内五人队伍的对应关系。
-- 本地 SDK 版本、依赖、运行命令（下载并跑通后才能写进 `racing/` 或 `fps/` 的 README）。
-- 组员：仓库现有 3 个协作者，登记窗口内需补齐 5 人。
+- **比赛轮次间隔**：讲义 p.7、p.10 写「every 2 hours」；`GET https://agx.cool/api/v1/competitions`（2026-11-12 查询）返回赛车 `1eb91364-950b-5725-aa4b-3501b16860ec`（`rsi-racing-4.4`）与 FPS `2a97f94f-816a-52b7-b4b8-5925db160245`（`rsi-fps-5.5`），两者 `match_interval_seconds` 均为 `600`。该字段是否等同课程排期**尚未确认**，保留差异，以比赛页面实际排期为准。
+- **组员**：仓库现有 4 个有写权限的账号——`Zqqq-qq`（owner/admin）、`HowseaonLink`、`QiuQiu-xuan`、`Jun040504`（write）；五人课程组还需 1 人。**GitHub 加入状态与课程共享表登记状态要分别核实**，不能用仓库人数判断课程登记是否完成。
+- **课程登记**：共享表入口与精确截止时刻（第 4 节目前只有日期）。
+- **排名结算**：排名分公式中的 N（有排名结果的课程队伍数）由谁统计、何时结算。
+- **SDK**：本地 SDK 版本、依赖、运行命令，以及 SDK 内 `limits.py` 是否与文档一致（下载并跑通后才能写进 `racing/` 或 `fps/` 的 README）。
+- **报告**：提交入口、格式、篇幅、语言与独立截止时间。
+- **计分账号**：与五人课程小组、游戏内五人队伍的对应关系。
 
 ## 11. 改动前自检
 
