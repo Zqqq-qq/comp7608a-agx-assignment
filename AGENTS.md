@@ -72,7 +72,7 @@
 - 每个改动走 PR，PR 模板要求填实验编号、基线/候选 commit、验证条件；建议另一位成员审阅后合并。
 - 实验：复制 [experiments/TEMPLATE.md](experiments/TEMPLATE.md)，编号 `R001` / `F001` 递增，选定的原始结果放 `experiments/evidence/<编号>/`，并在 [experiments/index.csv](experiments/index.csv) 加一行。
 - 平台提交：每条记录一行，按 `uploaded → validated(passed) → activated（Use this version in competition）→ ranked（已结算）` 四态填写 [experiments/submissions.csv](experiments/submissions.csv)，不要合并列。
-- AI 使用：任何实质性的 AI 生成内容（代码、分析、文档段落）都要在 [docs/ai-use.md](docs/ai-use.md) 追加一条，写明上下文、建议、采纳/修改/拒绝及理由。
+- AI 使用：**不逐次登记**。只在三类节点写进 [docs/ai-use.md](docs/ai-use.md)：① 影响策略的算法或参数建议；② 报告里要引用的分析或结论；③ 被拒绝或验证失败的 AI 建议。补全代码、格式化、查语法不记；目标是攒够 2–3 个「建议 → 判断 → 实验验证」的完整案例。
 - 贡献：完成的判断和工作写进 [docs/contributions.md](docs/contributions.md#L15) 的贡献日志，关联 PR 或实验编号。
 - 提交信息用中文，写清「改了什么、为什么、怎么验证」。
 
@@ -108,5 +108,5 @@
 - [ ] 我有没有把「未运行」写成结果？
 - [ ] 我改的文件属于任务范围吗？有没有顺手改无关文件？
 - [ ] 我有没有把令牌、大文件、课件原件误提交？
-- [ ] 我新增的实验是否已进 `index.csv`？AI 使用是否已记 `ai-use.md`？
+- [ ] 我新增的实验是否已进 `index.csv`？这次有没有值得进报告的 AI 判断，有就记 `ai-use.md`？
 - [ ] 如果不确定，我是否把它写进了「待核实」而不是自己补全？
