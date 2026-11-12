@@ -85,6 +85,7 @@ R = 5 + 5 × (N - r) / (N - 1)
 | [AI 使用记录](docs/ai-use.md) | AI 建议、人类判断与验证 |
 | [成员贡献](docs/contributions.md) | 实际贡献及协作证据 |
 | [规则笔记](docs/rules.md) | 课程规则及待核实事项 |
+| [课程材料](docs/course/) | 老师讲义原件与材料说明（存档，勿外传） |
 | [报告提纲](report/outline.md) | 按 20/40/10/10 评分组织材料 |
 
 ## 最简单的协作方式
