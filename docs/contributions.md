@@ -16,3 +16,5 @@
 
 | 日期 | 成员 | 具体工作与判断 | commit/PR/实验/文档证据 | 协作对象 |
 | --- | --- | --- | --- | --- |
+
+| 2026-11-13 | Zqqq-qq（提出方向，Codex 协助） | 要求先开发策略；AI 恢复课件基线并实现候选与合成检查，人类复核/比赛验证待完成 | racing/pdf-stateful-candidate；experiments/R001-plan.md；A002 | 待组员审阅 |

@@ -1,1 +1,2 @@
 experiment_id,date,game,author,baseline_commit,candidate_commit,environment_version,conditions,repeats,primary_metric,result_summary,decision,record_path
+R001,2026-11-13,racing,Zqqq-qq (Codex-assisted),,,,synthetic decision checks only,0,valid finish rate (planned),9 synthetic checks passed; races not run,pending simulation,experiments/R001-plan.md
