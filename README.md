@@ -78,7 +78,7 @@ R = 5 + 5 × (N - r) / (N - 1)
 | 路径 | 用途 |
 | --- | --- |
 | [racing/](racing/) | 赛车代码、完整车辆设计与实际运行说明 |
-| [fps/](fps/) | FPS 代码与实际运行说明 |
+| [fps/](fps/) | FPS 零基础入门、原版策略解读、自动迭代路线与运行状态 |
 | [实验模板](experiments/TEMPLATE.md) | 假设、对照条件、结果和结论 |
 | [实验汇总](experiments/index.csv) | 每个实验一行，链接详细记录 |
 | [平台提交记录](experiments/submissions.csv) | Git commit → 平台版本 → 启用状态 → 排名结果 |
