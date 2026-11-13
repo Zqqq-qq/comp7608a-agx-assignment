@@ -32,7 +32,7 @@
 
 | 成员 | 当前确认组 | 想负责的具体任务 | 近期第一步/需要帮助 | 确认依据 |
 | --- | --- | --- | --- | --- |
-| @Zqqq-qq | FPS（本人已确认） | 待认领 | 待补充 | [本人明确确认，由 Codex 代同步](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/11#issuecomment-6851237045) |
+| @Zqqq-qq | FPS（本人已确认） | FPS 策略迭代；具体模块与同组协调 | 日常重点为 FPS 策略迭代，参与全组共同统筹 | [本人明确确认，由 Codex 代同步](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/11#issuecomment-6851237045) |
 | @HowseaonLink | FPS（本人已确认） | 导航/卡住恢复与安包拆包目标；交火/购买切分待组内协商 | 本人计划先完成定级并建立 F001，进展以实验记录为准；需要组内分担交火/购买/多图评估 | [本人确认，由 DSH 代同步](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/11#issuecomment-6851253590) |
 | @QiuQiu-xuan | 赛车（本人已确认） | 驾驶控制/速度规划为主 | 读懂 starter observation/act，在 R001 后准备驾驶候选（计划 R002，执行前核对编号）；需要另一位赛车成员对齐 design.json 与进站接口 | [本人确认，由 DSH 代同步](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/11#issuecomment-6851299951) |
 | @Jun040504 | 待本人确认 | 待认领 | 待补充 | 待回复 |
@@ -44,6 +44,10 @@
 
 每人均需理解本组策略与实验，并共同参与统筹和报告审阅。已有下载、文档或审阅贡献照常保留，不能把这些历史贡献当作本人已选择某个组；组内任务也不是游戏内固定席位或五人队伍匹配设置。
 
+## 审阅与进度共享
+
+按 [分工、审阅分流与进度共享](team-review.md) 执行：局部 PR 由同组同伴审阅；全局及跨游戏迁移内容 @ 全员审阅确认，或群内分享后回填结论。各自负责认领范围、共享进度，按留痕规范整理证据。
+
 ## 贡献日志
 
 | 日期 | 成员 | 具体工作与判断 | commit/PR/实验/文档证据 | 协作对象 |
@@ -51,3 +55,4 @@
 | 2026-11-13 | Zqqq-qq（安排确认）；Codex 协助整理 | 确认 FPS 3 人、赛车 2 人，统筹共同承担；整理待确认名单与回复格式。个人归组和其他成员审阅尚未确认 | 分支 docs/team-allocation；本次分工 PR | 全组，待成员回复认领 |
 | 2026-11-13 | Zqqq-qq；Codex 协助同步 | 本人确认加入 FPS；检查 PR #11 评论及 reviews，其他成员尚未回复归组。具体模块待认领 | [PR #11 确认记录](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/11#issuecomment-6851237045) | 全组 |
 | 2026-11-13 | HowseaonLink、QiuQiu-xuan（各自确认）；Codex 协助同步 | 根据 #11 本人确认评论录入 FPS 导航/目标与赛车驾驶控制选择；统一为 FPS 2/3、赛车 1/2。计划任务不视为已完成实验，关闭的 #14 不重复合并 | PR #11 评论 6851253590、6851299951；PR #14 核对评论 | 全组 |
+| 2026-11-13 | Zqqq-qq（明确要求）；Codex 协助整理 | 确认本人后续聚焦 FPS 策略迭代，明确同组审阅/全局与迁移全员确认、进度共享和留痕职责；其他成员确认待回复 | PR #11；docs/team-review.md | 全组 |
