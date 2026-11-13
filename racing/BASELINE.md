@@ -19,7 +19,7 @@
 
 ## 与仓库其它赛车材料的关系
 
-- 本包是**当前 AGX 网页 starter**，不是讲义 p.14–16 的 129 行 PDF 基线；后者见 [`racing/pdf_driver.py`](pdf_driver.py) 与 PR #2。
+- 本包是**当前 AGX 网页 starter**，不是讲义 p.14–16 的 129 行 PDF 基线；后者见 [PR #2 分支的 `racing/pdf_driver.py`](https://github.com/Zqqq-qq/comp7608a-agx-assignment/blob/racing/pdf-stateful-candidate/racing/pdf_driver.py) 与 [PR #2](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/2)。
 - 两者设计不同：本包 `fuel_load_kg=12`；PDF 基线是 60。
 - 本包依赖 `plan.npz` / `mechanics.npz`；PDF 基线不依赖 NPZ。
 - 不是已训练或已调参策略，只是官方规则基线。
