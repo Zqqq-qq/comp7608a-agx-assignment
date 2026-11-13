@@ -101,7 +101,7 @@ cd comp7608a-agx-assignment
 git switch -c docs/your-name-first-note
 ```
 
-每人使用自己的 GitHub 账号，在个人分支修改，提交 Pull Request（PR，合并申请），说明改动和实验证据，合并前必须由至少一位其他成员审阅并 Approve，且合并人不能是本 PR 作者；未获 Approve 不得合并。main 是共同版本；策略加入后，合并前检查可运行性。当前尚未启用强制分支保护。
+每人使用自己的 GitHub 账号，在个人分支修改，提交 Pull Request（PR，合并申请），说明改动和实验证据，由另一位成员审阅再合并。main 是共同版本；策略加入后，合并前检查可运行性。当前尚未启用强制分支保护。
 
 不熟悉 Git 的成员可先用 GitHub 网页阅读文档，并在编辑时选择创建新分支和 PR；开始改代码前共同走通一次完整流程。不得共享账号密码或把令牌提交到仓库。详细约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
