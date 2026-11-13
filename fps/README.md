@@ -1,6 +1,12 @@
 # Tactical FPS
 
-状态：待获取当前平台示例和本地环境。尚无可提交策略。
+资料状态（2026-11-13）：已有官方本地优化工具包与五张地图入口，见 [资源说明](RESOURCES.md)。已检查下载内容，尚未在本机运行该工具包。先前的最小协议包见 [BASELINE.md](BASELINE.md)，与新工具包分开保存。
+
+## 最新官方资源
+
+- [FPS 工具包 ZIP](https://agx.cool/docs/schema/kits/agx-fps-kit.zip)
+- [FPS 地图数据与可视化](https://agx.cool/docs/schema/maps/fps.html)
+- [用途、包内容、使用顺序与验证边界](RESOURCES.md)
 
 ## 文件
 
