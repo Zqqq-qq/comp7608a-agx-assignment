@@ -27,9 +27,9 @@
 ## 使用
 
 1. 解压到临时目录，确认根目录四个文件齐全。
-2. 按官方 SDK 教程跑 `agx-agent build/validate`，再跑本地 `simulate` / `create_weekend`。
+2. 在线参赛可直接走网页上传/服务器准入，不以安装本地 SDK 为前提；本地测试则按匹配 SDK 教程执行。`simulate` 使用参照车手，不能单独证明本包 act 能跑完整局。
 3. 上传前不要把 `baselines/` 整个目录压进参赛包，只打四个文件。
-4. 运行或上传后，把 R001 状态、version ID、结果补进 `experiments/` 与 `submissions.csv`。
+4. 运行或上传按 [留痕指南](../docs/recordkeeping.md) 记录；实验编号先查重，不默认占用 R001。上传摘要、启用事件、逐场实际版本与结果分别保存。
 
 ## 未验证
 
