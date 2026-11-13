@@ -16,3 +16,5 @@
 
 | 日期 | 成员 | 具体工作与判断 | commit/PR/实验/文档证据 | 协作对象 |
 | --- | --- | --- | --- | --- |
+
+| 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
