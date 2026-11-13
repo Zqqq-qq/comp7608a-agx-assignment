@@ -117,6 +117,7 @@ git switch -c docs/your-name-first-note
 - [Python 提交指南](https://agx.cool/#/docs/python-submissions)
 - [赛车文档](https://agx.cool/#/docs/racing)
 - [FPS 文档](https://agx.cool/#/docs/fps)
+- [FPS 工具包](https://agx.cool/docs/schema/kits/agx-fps-kit.zip) · [五张地图与数据](https://agx.cool/docs/schema/maps/fps.html)（2026-11-13 下载检查；[资源说明与使用边界](fps/RESOURCES.md)）
 - [比赛列表](https://agx.cool/#/competitions)
 
 平台新手入门和 Python 提交指南于 2026-11-12 核实。具体赛事 SDK、接口及资源限制尚需逐项读取并本地验证。
