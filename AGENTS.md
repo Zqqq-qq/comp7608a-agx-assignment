@@ -36,6 +36,7 @@
 5. **直接推 `main`**，或改写他人提交历史、伪造作者身份。
 6. **把整个仓库压成参赛 ZIP**：报告、CSV、`.git`、PDF、回放都不属于参赛包。
 7. **用历史 JS `{"source": ...}` 接口提交 Python**，当前只走 `python-agent-v1` 链路。
+8. **未经至少一位其他成员 Approve 自行合并 PR**。
 
 ## 4. 关键时间（北京时间 UTC+8）
 
@@ -74,7 +75,7 @@
 ## 7. 工作流
 
 - 分支：`racing/<topic>`、`fps/<topic>`、`docs/<topic>`；开工前同步 `main`。
-- 每个改动走 PR，PR 模板要求填实验编号、基线/候选 commit、验证条件；建议另一位成员审阅后合并。
+- 每个改动走 PR，PR 模板要求填实验编号、基线/候选 commit、验证条件；**合并前必须由至少一位其他成员审阅并 Approve，且合并人不能是本 PR 作者；未获 Approve 不得合并。**
 - 实验：复制 [experiments/TEMPLATE.md](experiments/TEMPLATE.md)，编号 `R001` / `F001` 递增，选定的原始结果放 `experiments/evidence/<编号>/`，并在 [experiments/index.csv](experiments/index.csv) 加一行。
 - 平台提交：每条记录一行，按 `uploaded → validated(passed) → activated（Use this version in competition）→ ranked（已结算）` 四态填写 [experiments/submissions.csv](experiments/submissions.csv)，不要合并列。
 - AI 使用：**不逐次登记**。只在三类节点写进 [docs/ai-use.md](docs/ai-use.md)：① 影响策略的算法或参数建议；② 报告里要引用的分析或结论；③ 被拒绝或验证失败的 AI 建议。补全代码、格式化、查语法不记；目标是攒够 2–3 个「建议 → 判断 → 实验验证」的完整案例。
@@ -102,7 +103,7 @@
 ## 10. 当前待核实
 
 - **比赛轮次间隔**：讲义 p.7、p.10 写「every 2 hours」；`GET https://agx.cool/api/v1/competitions`（2026-11-12 查询）返回赛车 `1eb91364-950b-5725-aa4b-3501b16860ec`（`rsi-racing-4.4`）与 FPS `2a97f94f-816a-52b7-b4b8-5925db160245`（`rsi-fps-5.5`），两者 `match_interval_seconds` 均为 `600`。该字段是否等同课程排期**尚未确认**，保留差异，以比赛页面实际排期为准。
-- **组员**：仓库现有 4 个有写权限的账号——`Zqqq-qq`（owner/admin）、`HowseaonLink`、`QiuQiu-xuan`、`Jun040504`（write）；五人课程组还需 1 人。**GitHub 加入状态与课程共享表登记状态要分别核实**，不能用仓库人数判断课程登记是否完成。
+- **组员**：仓库现有 5 个有写权限的账号——`Zqqq-qq`（owner/admin）、`HowseaonLink`、`QiuQiu-xuan`、`Jun040504`、`Yuxiao-Liu233`（write）；5 个 GitHub 账号已齐。**GitHub 加入状态与课程共享表登记状态要分别核实**，不能用仓库人数判断课程登记是否完成。
 - **课程登记**：共享表入口与精确截止时刻（第 4 节目前只有日期）。
 - **排名结算**：排名分公式中的 N（有排名结果的课程队伍数）由谁统计、何时结算。
 - **SDK**：本地 SDK 版本、依赖、运行命令，以及 SDK 内 `limits.py` 是否与文档一致（下载并跑通后才能写进 `racing/` 或 `fps/` 的 README）。
