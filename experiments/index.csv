@@ -1,1 +1,2 @@
 experiment_id,date,game,author,baseline_commit,candidate_commit,environment_version,conditions,repeats,primary_metric,result_summary,decision,record_path
+R001,2026-11-13,racing,HowseaonLink,baselines/racing/python-agent.zip,"(首局即基线，无候选)","rsi-racing-4.4 / racing-v44-formal-1","parkland；10 车；正式对局 2026-11-13 18:00",1,有效完赛率与名次,"第 2 名 / 10；435.05 s vs 冠军 431.44 s；rating 1000→1079.93","保留基线，未改动代码",experiments/R001.md
