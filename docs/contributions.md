@@ -16,3 +16,5 @@
 
 | 日期 | 成员 | 具体工作与判断 | commit/PR/实验/文档证据 | 协作对象 |
 | --- | --- | --- | --- | --- |
+
+| 2026-11-13 | Zqqq-qq（制定需求；Codex 协助） | 要求统一参赛留痕与 agent 规范；起草指南/模板并核对课件和 PR #5 讨论，成员复核待完成 | docs/assignment-recordkeeping；A005；docs/recordkeeping.md | 待全组审阅 |

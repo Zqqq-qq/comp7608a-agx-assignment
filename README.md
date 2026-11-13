@@ -80,6 +80,8 @@ R = 5 + 5 × (N - r) / (N - 1)
 | [racing/](racing/) | 赛车代码、完整车辆设计与实际运行说明 |
 | [fps/](fps/) | FPS 代码与实际运行说明 |
 | [Baseline 包](baselines/) | AGX 官方 starter ZIP（赛车/FPS）、来源、SHA-256 与未运行状态 |
+| [作业留痕指南](docs/recordkeeping.md) | 来源、完整配置、提交/启用事件、每场结果及报告证据的记录流程 |
+| [逐场索引](experiments/MATCHES.md) | 每场正式对局、实际使用版本与结果证据 |
 | [实验模板](experiments/TEMPLATE.md) | 假设、对照条件、结果和结论 |
 | [实验汇总](experiments/index.csv) | 每个实验一行，链接详细记录 |
 | [平台提交记录](experiments/submissions.csv) | Git commit → 平台版本 → 启用状态 → 排名结果 |

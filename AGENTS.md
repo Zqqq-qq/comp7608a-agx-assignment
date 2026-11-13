@@ -6,8 +6,8 @@
 ## 1. 仓库是什么
 
 - 香港大学 COMP7608A《Large Language Model》课程作业的**五人小组协作仓库**，两个赛项：Formula Racing 与 Tactical FPS。
-- **现状（2026-11-12）**：只有文档、模板和表头，**没有任何可运行策略**；`racing/` 与 `fps/` 下没有 `agent.py`。
-- 本仓库**不是游戏 SDK**，也不包含平台运行时。平台示例、本地 SDK、依赖都需要从 AGX 下载，且**尚未验证**。
+- **归档状态（2026-11-13）**：官方原始参考包已在 `baselines/` 归档；教学/候选代码以各自分支和 PR 为准。有源码或 ZIP 不代表已运行、准入、启用或已有成绩，结果必须查实际记录。
+- 本仓库**不是游戏 SDK**；已有官方参考 ZIP，匹配的本地 SDK/运行时另行获取。在线网页参赛不要求先安装本地 SDK，本地模拟/批量实验仍需对应环境。未验证的运行步骤不能写成成功。
 - 仓库为 private，仅小组成员可见。
 
 ## 2. 事实来源（按适用范围分）
@@ -16,7 +16,7 @@
 
 | 问题 | 以谁为准 |
 | --- | --- |
-| 课程要求：评分、组队登记、截止时间、报告格式与提交入口 | 最新正式课程公告 / 讲义 `Assignment_Instructions.pdf`（2026-11-12，26 页） |
+| 课程要求：评分、组队登记、截止时间、报告格式与提交入口 | 最新正式课程公告 / [课程讲义](docs/course/2026-11-12-assignment-instructions.pdf)（2026-11-12，26 页） |
 | 游戏接口、准入、运行规则、包体限制、`rules_version` | 对应赛事当前的平台文档与配置 |
 | 仓库内部约定 | [CONTRIBUTING.md](CONTRIBUTING.md) 与本文件 |
 | 课堂笔记、聊天记录 | 二手材料，只作线索 |
@@ -73,13 +73,39 @@
 
 ## 7. 工作流
 
-- 分支：`racing/<topic>`、`fps/<topic>`、`docs/<topic>`；开工前同步 `main`。
-- 每个改动走 PR，PR 模板要求填实验编号、基线/候选 commit、验证条件；建议另一位成员审阅后合并。
-- 实验：复制 [experiments/TEMPLATE.md](experiments/TEMPLATE.md)，编号 `R001` / `F001` 递增，选定的原始结果放 `experiments/evidence/<编号>/`，并在 [experiments/index.csv](experiments/index.csv) 加一行。
-- 平台提交：每条记录一行，按 `uploaded → validated(passed) → activated（Use this version in competition）→ ranked（已结算）` 四态填写 [experiments/submissions.csv](experiments/submissions.csv)，不要合并列。
-- AI 使用：**不逐次登记**。只在三类节点写进 [docs/ai-use.md](docs/ai-use.md)：① 影响策略的算法或参数建议；② 报告里要引用的分析或结论；③ 被拒绝或验证失败的 AI 建议。补全代码、格式化、查语法不记；目标是攒够 2–3 个「建议 → 判断 → 实验验证」的完整案例。
-- 贡献：完成的判断和工作写进 [docs/contributions.md](docs/contributions.md#贡献日志) 的贡献日志，关联 PR 或实验编号。
-- 新提交起用中文主题，写清「改了什么、为什么、怎么验证」；历史提交是英文主题，不要求改写。
+- 开工前同步 main，使用 racing/<topic>、fps/<topic>、docs/<topic> 分支；修改经 PR，不直推 main，不改写他人历史。
+- 每个 PR 解释变化、原因、验证范围；建议另一位成员审阅。纯文档/模板可注明无需比赛实验；性能结论必须有实际对照。
+- 成员或其 agent 涉及代码/参数更新、打包、上传、启用、对局采集、实验分析时，执行 [留痕指南](docs/recordkeeping.md) 及以下第 7A 节。
+- 新提交用中文主题，写清改动目的和实际检查；不要求改写历史英文提交。
+- 多成员同时维护索引/日志时逐条合并，保留各人新增内容；不得整文件覆盖丢掉证据。
+
+## 7A. 留痕要求（成员及各自 agent 执行）
+
+### 来源与不可变版本
+
+1. 当前平台赛车来源为 QiuQiu-xuan 归档的 [完整官方 ZIP](baselines/racing/python-agent.zip)、[赛车 baseline](racing/BASELINE.md) 和 [包总表](baselines/README.md)，导入 PR #6、链接修正 #7。该四文件包原样保留，不把缺 NPZ 的文本副本当完整平台基线。
+2. PR #5 已关闭；作者报告编辑器文本与 ZIP 内容的差异为 CRLF/LF，归一化后相同，完整 ZIP hash 一致。引用 [核对回复](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/5#issuecomment-6849630011) 时标明是成员报告，不冒充本 agent 独立重验。
+3. 候选另放，记录来源包路径/hash/commit。新官方版本新增独立归档并说明变更，不静默覆盖旧 ZIP。课件简化版明确标为课件/教学对照。
+4. 每个候选有 [版本清单](experiments/VERSION_TEMPLATE.md)：完整 commit、是否 dirty、完整 design/参数、模型/NPZ 与实际 ZIP 的身份/hash和可取回路径。训练涉及数据/配置/种子、对手、checkpoint、特征与导出映射时一并记录。hash 不能代替保留文件。
+
+### 操作与逐场结果
+
+5. 每次上传在 [submissions.csv](experiments/submissions.csv) 留摘要；服务器准入变化、启用、切回旧版、失败/待确认均在 [提交事件表](experiments/SUBMISSION_EVENTS.md) 追加一行，保存时间、操作者、包与平台 submission/version ID、证据。不凭点击或网络返回不明推断成功。
+6. 每场正式对局在 [逐场索引](experiments/MATCHES.md) 一行，必要时加 [详细记录](experiments/MATCH_TEMPLATE.md)。记录实际使用的版本与来源、完成/故障/结算状态、真实结果、条件和回放/证据；不以当前启用版本代填冻结对局的版本。
+7. 本地检查、上传通过、版本启用、正式结算有排名分开记录；未完成不能当平局。失败、超时、无提升均保留。未知写待确认、平台不开放写不可得并解释，不猜 ID、种子、对手或隐藏状态。
+8. 原始数据不可覆盖；同场重复采集须去重，补齐状态注明更新时间，改错保留旧值、新值与依据。操作事件用追加更正关联原记录；补录注明补录时间和已核实的原时间，不假装当时已留档。
+9. 一次实验可覆盖多场，同一版本可复用参数清单；每场仍有索引。不为每次对局伪造新实验。R/F 编号先检查合并索引、开放 PR 与团队占用情况，复制 [实验模板](experiments/TEMPLATE.md)，更新 [index.csv](experiments/index.csv)。
+10. 有意义的改动写假设、对照条件/样本与主指标、实际结果、局限、保留/撤回决定。未仿真候选写待验证，不把代码检查或合成观察当作完整比赛。
+
+### AI、贡献与收尾
+
+11. 三类 AI 节点记入 [ai-use.md](docs/ai-use.md)：影响策略的算法/参数建议、报告引用的结论、被拒绝或验证失败的建议；写上下文、建议、成员判断/修改及验证。普通补全/格式化不要求逐次登记，不能代填成员已理解/已审阅。
+12. 实际实现、评估、诊断、审阅与协作记入 [贡献日志](docs/contributions.md)，关联 PR/commit/实验。agent 可以整理，成员核对；不得伪造他人工作。
+13. 小型关键证据放 experiments/evidence/<实验或对局记录ID>/，大文件记持久链接、身份与访问条件；不把课件、记录、凭据或无关文件装入参赛 ZIP。
+14. 成员/agent 完成操作后，在交接或回复前保存当时可确认的记录；无法取到或无法写入时明确列证据缺口和待补项，不假称记录齐全。只按已有授权操作平台，不为留痕索取更广凭据权限。
+15. 留痕规范本身不启动后台监控；每场记录由成员或其已授权可访问的 agent 采集。最终核对登记账号两项排名、最终代码/包/版本/参数与结果，以及报告和个人贡献。
+
+上述是小组执行规范；老师原始证据要求见 [留痕指南第 1 节](docs/recordkeeping.md)，不要对外声称所有字段都是教师官方表格。
 
 ## 8. 目录职责
 
@@ -102,7 +128,7 @@
 ## 10. 当前待核实
 
 - **比赛轮次间隔**：讲义 p.7、p.10 写「every 2 hours」；`GET https://agx.cool/api/v1/competitions`（2026-11-12 查询）返回赛车 `1eb91364-950b-5725-aa4b-3501b16860ec`（`rsi-racing-4.4`）与 FPS `2a97f94f-816a-52b7-b4b8-5925db160245`（`rsi-fps-5.5`），两者 `match_interval_seconds` 均为 `600`。该字段是否等同课程排期**尚未确认**，保留差异，以比赛页面实际排期为准。
-- **组员**：仓库现有 4 个有写权限的账号——`Zqqq-qq`（owner/admin）、`HowseaonLink`、`QiuQiu-xuan`、`Jun040504`（write）；五人课程组还需 1 人。**GitHub 加入状态与课程共享表登记状态要分别核实**，不能用仓库人数判断课程登记是否完成。
+- **组员与登记**：课程组拟由 `Zqqq-qq`、`HowseaonLink`、`QiuQiu-xuan`、`Jun040504`、`Yuxiao-Liu233` 五位成员组成；GitHub 邀请/加入/权限状态与课程共享表登记状态分别按实际页面核实，不能用仓库人数判断课程登记完成。
 - **课程登记**：共享表入口与精确截止时刻（第 4 节目前只有日期）。
 - **排名结算**：排名分公式中的 N（有排名结果的课程队伍数）由谁统计、何时结算。
 - **SDK**：本地 SDK 版本、依赖、运行命令，以及 SDK 内 `limits.py` 是否与文档一致（下载并跑通后才能写进 `racing/` 或 `fps/` 的 README）。

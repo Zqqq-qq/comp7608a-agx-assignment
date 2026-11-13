@@ -24,3 +24,9 @@
 每个实验使用独立编号 R001、F001，复制 experiments/TEMPLATE.md。
 较大回放不直接堆入 Git，记录可访问链接及对应版本；注意链接有效期。
 保留关键小型日志、汇总和图表。不要提交账号密码、令牌或无关个人信息。
+
+## 作业留痕（成员与各自 agent）
+
+按 [留痕指南](docs/recordkeeping.md) 和 [AGENTS.md](AGENTS.md) 第 7A 节执行：来源包不改，候选固定 commit/完整配置/实际 ZIP 身份；每次上传与启用记录事件，每场正式对局有索引和实际版本证据；关键实验、AI 判断与个人贡献有链接。未知不猜、失败不删、补录/更正不伪装原始记录。
+
+使用 [版本清单](experiments/VERSION_TEMPLATE.md)、[提交事件表](experiments/SUBMISSION_EVENTS.md)、[逐场索引](experiments/MATCHES.md) 和 [可选对局详情](experiments/MATCH_TEMPLATE.md)。既有 submissions.csv/index.csv 列保持兼容，分别引用这些明细。同版本多场可复用配置，一个实验可关联多场，避免重复写长报告。
