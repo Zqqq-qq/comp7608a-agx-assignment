@@ -1,4 +1,4 @@
-# COMP7608A · AGX Assignment
+﻿# COMP7608A · AGX Assignment
 
 五人小组的 Formula Racing 与 Tactical FPS 策略、实验和报告仓库。
 
@@ -42,6 +42,12 @@ R = 5 + 5 × (N - r) / (N - 1)
 | 第一 | 无结果 | 10 |
 | 无结果 | 无结果 | 0 |
 
+## 当前分工（2026-11-13 已确认人数）
+
+**FPS 3 人、赛车 2 人，统筹由全组 5 人共同承担。** 两项并行推进；进度、版本核对、实验留痕、跨组审阅和报告整合共同完成，不设一名独立统筹占用开发名额。
+
+每位成员请到 [分工确认表](docs/contributions.md) 对应的分工 PR 回复自己的组和近期任务；具体名单仍待本人确认，不能把过往偏好或贡献当作正式归组。
+
 ## 我们的推进顺序
 
 1. **先跑通两项基线，再进入正式排名。** 赛车需要 agent.py + design.json；FPS 需要 agent.py。上传、验证、启用、获得正式排名是不同状态。
@@ -78,15 +84,21 @@ R = 5 + 5 × (N - r) / (N - 1)
 | 路径 | 用途 |
 | --- | --- |
 | [racing/](racing/) | 赛车代码、完整车辆设计与实际运行说明 |
-| [fps/](fps/) | FPS 零基础入门、原版策略解读、自动迭代路线与运行状态 |
+| [fps/](fps/) | FPS 零基础入门、策略解读、官方资源与迭代边界 |
+| [Baseline 包](baselines/) | AGX 官方 starter ZIP（赛车/FPS）、来源、SHA-256 与未运行状态 |
+| [作业留痕指南](docs/recordkeeping.md) | 来源、完整配置、提交/启用事件、每场结果及报告证据的记录流程 |
+| [逐场索引](experiments/MATCHES.md) | 每场正式对局、实际使用版本与结果证据 |
 | [实验模板](experiments/TEMPLATE.md) | 假设、对照条件、结果和结论 |
 | [实验汇总](experiments/index.csv) | 每个实验一行，链接详细记录 |
 | [平台提交记录](experiments/submissions.csv) | Git commit → 平台版本 → 启用状态 → 排名结果 |
 | [AI 使用记录](docs/ai-use.md) | AI 建议、人类判断与验证 |
 | [成员贡献](docs/contributions.md) | 实际贡献及协作证据 |
+| [坦克 RL 经验迁移](docs/rl/tank-lessons-and-transfer.md) | 外部复盘、赛车/FPS 路线、评测、GPU 模拟器与部署边界 |
 | [规则笔记](docs/rules.md) | 课程规则及待核实事项 |
 | [课程材料](docs/course/) | 老师讲义原件与材料说明（存档，勿外传） |
 | [报告提纲](report/outline.md) | 按 20/40/10/10 评分组织材料 |
+
+局部 PR 交给同组同伴审阅；全局或跨游戏迁移内容需通知全员审阅确认，进度共享、证据按统一规范留痕。详见 [审阅分流与进度共享](docs/team-review.md)。
 
 ## 最简单的协作方式
 
@@ -98,7 +110,7 @@ cd comp7608a-agx-assignment
 git switch -c docs/your-name-first-note
 ```
 
-每人使用自己的 GitHub 账号，在个人分支修改，提交 Pull Request（PR，合并申请），说明改动和实验证据，由另一位成员审阅再合并。main 是共同版本；策略加入后，合并前检查可运行性。当前尚未启用强制分支保护。
+每人使用自己的 GitHub 账号，在个人分支修改，提交 Pull Request（PR，合并申请），说明改动和实验证据，合并前必须由至少一位其他成员审阅并 Approve，且合并人不能是本 PR 作者；未获 Approve 不得合并。main 是共同版本；策略加入后，合并前检查可运行性。当前尚未启用强制分支保护。
 
 不熟悉 Git 的成员可先用 GitHub 网页阅读文档，并在编辑时选择创建新分支和 PR；开始改代码前共同走通一次完整流程。不得共享账号密码或把令牌提交到仓库。详细约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -116,6 +128,7 @@ git switch -c docs/your-name-first-note
 - [Python 提交指南](https://agx.cool/#/docs/python-submissions)
 - [赛车文档](https://agx.cool/#/docs/racing)
 - [FPS 文档](https://agx.cool/#/docs/fps)
+- [FPS 工具包](https://agx.cool/docs/schema/kits/agx-fps-kit.zip) · [五张地图与数据](https://agx.cool/docs/schema/maps/fps.html)（2026-11-13 下载检查；[资源说明与使用边界](fps/RESOURCES.md)）
 - [比赛列表](https://agx.cool/#/competitions)
 
 平台新手入门和 Python 提交指南于 2026-11-12 核实。具体赛事 SDK、接口及资源限制尚需逐项读取并本地验证。
