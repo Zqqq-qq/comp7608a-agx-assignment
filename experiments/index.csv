@@ -1,1 +1,2 @@
 experiment_id,date,game,author,baseline_commit,candidate_commit,environment_version,conditions,repeats,primary_metric,result_summary,decision,record_path
+F001,2026-11-14,fps,HowseaonLink,"baselines/fps/python-agent.zip（510 B 空壳，sha b9257e663eb1…）","baselines/fps/python-agent-v2.zip（3,017 B，sha 79541cbda794…）","rsi-fps-5.5 / python-agent-v1 / 平台正式对局","mode=ranked、auto 触发、10 席；地图 nevaio-r3-v54 与 mirage-cs2-v54；队友对手随机",2,有效局胜负与净回合,"v2 有效 2 局：3:13 负、13:2 胜，净回合 16:15；基线 2 局作废，无法对照","保留 v2 作为基线；导航与目标改造另开 F002",experiments/F001.md
