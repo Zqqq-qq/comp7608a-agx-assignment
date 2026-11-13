@@ -93,6 +93,7 @@ R = 5 + 5 × (N - r) / (N - 1)
 | [平台提交记录](experiments/submissions.csv) | Git commit → 平台版本 → 启用状态 → 排名结果 |
 | [AI 使用记录](docs/ai-use.md) | AI 建议、人类判断与验证 |
 | [成员贡献](docs/contributions.md) | 实际贡献及协作证据 |
+| [坦克 RL 经验迁移](docs/rl/tank-lessons-and-transfer.md) | 外部复盘、赛车/FPS 路线、评测、GPU 模拟器与部署边界 |
 | [规则笔记](docs/rules.md) | 课程规则及待核实事项 |
 | [课程材料](docs/course/) | 老师讲义原件与材料说明（存档，勿外传） |
 | [报告提纲](report/outline.md) | 按 20/40/10/10 评分组织材料 |
