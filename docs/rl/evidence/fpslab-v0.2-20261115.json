@@ -1,0 +1,353 @@
+{
+  "schema": "fpslab.calibration-status.v02",
+  "date": "2026-11-15",
+  "engine": "fpslab-approx-0.2",
+  "unit_tests": {
+    "passed": 37,
+    "total": 37,
+    "meaning": "Local invariants/regressions only, NOT authoritative-engine conformance"
+  },
+  "source_hashes": {
+    "fpslab/__init__.py": "e3a74e68036fb04d5612dffb054a8a76bd20e6232f890d67ae7f6e5d99882d75",
+    "fpslab/actions.py": "92c3fb6a01c63a1b369c172d428fbd2cd5f8f64cdc26b42d2b43ccfde0d59014",
+    "fpslab/calibration.py": "f48e1d8c1657b516a0b3f1bcac98109df7142bf8ce747cefc3b9b106b62d5b5b",
+    "fpslab/combat.py": "3326cfe31a369c9ff3ca9c30cf092f6d8f293a1a7cafb6002f9d7ddb10945e68",
+    "fpslab/engine.py": "1c6d0d6b21e890fa8176a35d126eb7076bacd2af3ca9fa6ba8f9ee4b75b108b4",
+    "fpslab/maps.py": "a86795f60e6a642c7d77e7315841d0ddca0271181c9348037d44349d05f3b122",
+    "fpslab/policies.py": "8983d4c741f1270405e68e89816dd7df9f41fc17a9f82ac0a44f72d31caf5762",
+    "fpslab/runner.py": "62adfc9819d971d2d3e5f8305f14bfaca8fc93dee0bebe9c86d1163db8062b21",
+    "fpslab/runtime.py": "542dc790aecb6de3960be0ad31849f4db923044df9d910b95c1e0591a8f50de2",
+    "fpslab/worker.py": "a812abaa62e8d3f5408b05d6b7f2e3cccfe6ace2fb239e3809646de17f70c0c8"
+  },
+  "catalog_provenance": {
+    "url": "https://agx.cool/docs/agent/fps.zh.md",
+    "retrieved_for_update": "2026-11-15",
+    "sha256": "63df75aef7cb1afd4803aef4fc7ebf015e54e51d488212913ddba45b10a1c1b1",
+    "catalog_extraction": "JSON code fence containing weapons; values unchanged",
+    "catalog_sha256": "152626c1561ea0eb5531df7af27d971958cff15423172617904ba772d61b162a",
+    "warning": "Public parameters are not the authoritative collision engine or complete damage formulas."
+  },
+  "own_trace": {
+    "match_id": "e85b7249-0252-45be-a90f-05fc6e67d5fb",
+    "integrity": {
+      "passed": true,
+      "decision_rows": 29287,
+      "raw_bytes": 100774520,
+      "sha256": "12d3a7fc2a5faedff59760075db9db3a485f52750ea970375c2570d43bcc0dd5"
+    },
+    "shot_clocks": {
+      "matched": 18,
+      "total": 18
+    },
+    "stopping": {
+      "selection": "Same round/live/alive/grounded, dt=.05, no vertical speed, HP/weapon/posture unchanged, previous action zero move/no jump/climb/use/sprint/ladder, .1<next speed<old speed, old>.8, velocity cosine>.99999. Collision and other hidden constraints may remain.",
+      "split": "Earlier 2/3 round indices fit, remaining round indices hold out, SAME match; no independent-match validation.",
+      "split_round_index": 8,
+      "fit_samples": 93,
+      "heldout_samples": 25,
+      "fit_estimator": "Most frequent 0.01 m/s² deceleration bin; exploratory, not a proven dynamics identification.",
+      "candidate_deceleration_m_s2": 13.21,
+      "dominant_bin_samples": 23,
+      "fit": {
+        "samples": 93,
+        "mean_velocity_error_m_s": 0.37178425189295927,
+        "median_velocity_error_m_s": 0.52721629597585,
+        "p90_velocity_error_m_s": 0.6514574596260709
+      },
+      "heldout": {
+        "samples": 25,
+        "mean_velocity_error_m_s": 0.17591658120900686,
+        "median_velocity_error_m_s": 0.013834483200806382,
+        "p90_velocity_error_m_s": 0.4811618077242268
+      },
+      "heldout_old_axis_model_16": {
+        "samples": 25,
+        "mean_velocity_error_m_s": 0.5411651807769535,
+        "median_velocity_error_m_s": 0.5373396830131166,
+        "p90_velocity_error_m_s": 0.7488644799087361
+      },
+      "heldout_new_vector_model_default_16": {
+        "samples": 25,
+        "mean_velocity_error_m_s": 0.26653827605515645,
+        "median_velocity_error_m_s": 0.1396000000000001,
+        "p90_velocity_error_m_s": 0.6206618077242265
+      },
+      "auto_applied": false,
+      "why_not_applied": "Single match and residual confounding; acceleration/friction are not established across weapons/maps/postures."
+    }
+  },
+  "armor_transfer": {
+    "calibration_match": {
+      "match_id": "e85b7249-0252-45be-a90f-05fc6e67d5fb",
+      "matched": 155,
+      "total": 155,
+      "sources": [
+        {
+          "name": "public-events.jsonl",
+          "file_sha256": "f0842692d106aae31fc4c72128ba98d2418a34fbb236ff05a1abdbfbe39cb112"
+        },
+        {
+          "name": "public-frames.jsonl.gz",
+          "file_sha256": "bda6ca857af6e09132900cc5ef68c637c52649b9f62f37a136bc54e6f7d2406d"
+        }
+      ]
+    },
+    "separate_match_validation": {
+      "match_id": "dd6e3dc0-b29d-4731-b8c8-1949e42e6c67",
+      "matched": 293,
+      "total": 293,
+      "sources": [
+        {
+          "name": "events.jsonl",
+          "file_sha256": "376a68d52bc1f28189978d6e72c30286a61ee368a676088803831a8f6a6ff1dc"
+        },
+        {
+          "name": "frames.jsonl.gz",
+          "file_sha256": "5477e882ef6c9c2e6f2d35ab521b38747eb8e35cdee07f934049df84ac0b70f7"
+        }
+      ]
+    },
+    "max_hp_error": 1.4210854715202004e-14,
+    "max_armor_error": 3.552713678800501e-15,
+    "meaning": "Teacher-forced: AGX hit occurrence, amount, weapon, part and previous public armor/helmet supplied. Does not validate hit geometry, raw damage, penetration or full engine."
+  },
+  "reload_history": {
+    "mirage_initial_checks": [
+      {
+        "kind": "reload_commit",
+        "weapon": "m4a1",
+        "observed_ticks": 92,
+        "local_hypothesis_ticks": 92,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "m4a1",
+        "observed_ticks": 92,
+        "local_hypothesis_ticks": 92,
+        "matched": true
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "m4a1",
+        "observed_ticks": 185,
+        "local_hypothesis_ticks": 185,
+        "matched": true
+      }
+    ],
+    "dust2_pre_correction_checks": [
+      {
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "observed_ticks": 76,
+        "local_hypothesis_ticks": 68,
+        "matched": false
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "observed_ticks": 137,
+        "local_hypothesis_ticks": 137,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "observed_ticks": 76,
+        "local_hypothesis_ticks": 68,
+        "matched": false
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "observed_ticks": 137,
+        "local_hypothesis_ticks": 137,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "observed_ticks": 76,
+        "local_hypothesis_ticks": 68,
+        "matched": false
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "observed_ticks": 137,
+        "local_hypothesis_ticks": 137,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "observed_ticks": 76,
+        "local_hypothesis_ticks": 68,
+        "matched": false
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "observed_ticks": 137,
+        "local_hypothesis_ticks": 137,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "observed_ticks": 55,
+        "local_hypothesis_ticks": 66,
+        "matched": false
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "observed_ticks": 132,
+        "local_hypothesis_ticks": 132,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "ak47",
+        "observed_ticks": 74,
+        "local_hypothesis_ticks": 74,
+        "matched": true
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "ak47",
+        "observed_ticks": 149,
+        "local_hypothesis_ticks": 149,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "ak47",
+        "observed_ticks": 74,
+        "local_hypothesis_ticks": 74,
+        "matched": true
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "ak47",
+        "observed_ticks": 149,
+        "local_hypothesis_ticks": 149,
+        "matched": true
+      },
+      {
+        "kind": "reload_commit",
+        "weapon": "ak47",
+        "observed_ticks": 74,
+        "local_hypothesis_ticks": 74,
+        "matched": true
+      },
+      {
+        "kind": "reload_finish",
+        "weapon": "ak47",
+        "observed_ticks": 149,
+        "local_hypothesis_ticks": 149,
+        "matched": true
+      }
+    ],
+    "result": "5 commit mismatches rejected the universal half-duration assumption. Current per-weapon observed clocks were calibrated using this match and need a third independent match.",
+    "current_commit_finish_ticks": {
+      "pistol": [
+        76,
+        137
+      ],
+      "usp": [
+        55,
+        132
+      ],
+      "ak47": [
+        74,
+        149
+      ],
+      "m4a1": [
+        92,
+        185
+      ]
+    }
+  },
+  "five_map_smoke": [
+    {
+      "map": "dust2",
+      "match_id": "b5514936-926b-4382-9411-973a72071000",
+      "status": "completed",
+      "faults": 0,
+      "multi_layer_xy": 832,
+      "components": 77,
+      "purpose": "0.5 second live per round; loading/call smoke ONLY, not geometry or competitive evaluation"
+    },
+    {
+      "map": "mirage",
+      "match_id": "25129de1-bb40-4632-a3dd-4551efeb969e",
+      "status": "completed",
+      "faults": 0,
+      "multi_layer_xy": 3000,
+      "components": 99,
+      "purpose": "0.5 second live per round; loading/call smoke ONLY, not geometry or competitive evaluation"
+    },
+    {
+      "map": "borgo",
+      "match_id": "46da7753-6e48-49d1-b8b4-2a6bcffa74e0",
+      "status": "completed",
+      "faults": 0,
+      "multi_layer_xy": 0,
+      "components": 2,
+      "purpose": "0.5 second live per round; loading/call smoke ONLY, not geometry or competitive evaluation"
+    },
+    {
+      "map": "molo",
+      "match_id": "002d79ea-ee0d-4219-beaf-8ad5e6d13571",
+      "status": "completed",
+      "faults": 0,
+      "multi_layer_xy": 0,
+      "components": 3,
+      "purpose": "0.5 second live per round; loading/call smoke ONLY, not geometry or competitive evaluation"
+    },
+    {
+      "map": "nevaio",
+      "match_id": "150a7477-7346-4022-bc74-68becb35af7a",
+      "status": "completed",
+      "faults": 0,
+      "multi_layer_xy": 0,
+      "components": 2,
+      "purpose": "0.5 second live per round; loading/call smoke ONLY, not geometry or competitive evaluation"
+    }
+  ],
+  "new_local_quick_match": {
+    "id": "91389872-2d97-468f-8ae0-934f3d9fba94",
+    "status": "completed",
+    "engine_version": "fpslab-approx-0.2",
+    "round_wins": [
+      2,
+      2
+    ],
+    "wall_seconds": 5.273
+  },
+  "missing": [
+    "authoritative collision geometry and engine lockstep",
+    "independent motion identification",
+    "raw ballistics, spread, recoil and penetration",
+    "grenades/smoke/flash/fire",
+    "calibrated audio propagation",
+    "complete item/refund/message interfaces",
+    "CUDA backend",
+    "RL trainer",
+    "AGX performance evidence"
+  ],
+  "warning": "All local match results remain approximate. Real user raw logs are excluded from source distribution.",
+  "source_distribution": {
+    "name": "agx-fps-lab-v0.2.zip",
+    "size_bytes": 2756966,
+    "sha256": "abc8ec8f0f9dc0bedc76d5de044bd39dba1692f5228de30d56d110d8f6714ca9",
+    "entries": 55,
+    "purpose": "Independent local approximation, not an AGX competition submission",
+    "version": "0.2.0",
+    "engine": "fpslab-approx-0.2",
+    "raw_user_logs_included": false,
+    "included_demo_match": "91389872-2d97-468f-8ae0-934f3d9fba94",
+    "availability": "Retained by Zqqq-qq locally; not imported in this documentation PR"
+  }
+}
