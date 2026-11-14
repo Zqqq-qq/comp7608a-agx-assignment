@@ -34,3 +34,8 @@
 ## 外部 RL 经验参考
 
 准备研究 RL 的成员请看 [本赛项迁移路线](rl-roadmap.md) 与 [坦克 RL 复盘详细解读](../docs/rl/tank-lessons-and-transfer.md)。这些是待验证方案，不是已经训练或获得的成绩。
+
+
+## FPS Lab
+
+[源码、最新进度、PR23历史及十场要求](../docs/fpslab/README.md)。模拟环境与参赛策略分开维护。

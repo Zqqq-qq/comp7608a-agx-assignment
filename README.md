@@ -132,3 +132,8 @@ git switch -c docs/your-name-first-note
 - [比赛列表](https://agx.cool/#/competitions)
 
 平台新手入门和 Python 提交指南于 2026-11-12 核实。具体赛事 SDK、接口及资源限制尚需逐项读取并本地验证。
+
+
+## FPS Lab 源码与迭代
+
+[汇总、运行及十场归档](docs/fpslab/README.md)。0.3 源码位于 tools/fpslab，不是参赛包或官方引擎。

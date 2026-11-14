@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+data/matches/
+data/agents/
+data/batches/
+data/search/
+data/validation/
+data/calibration/

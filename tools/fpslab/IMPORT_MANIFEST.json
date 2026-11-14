@@ -1,0 +1,225 @@
+{
+  "source": "local FPS Lab 0.3",
+  "upstream_pr23_commit": "9f1936b6a93c2905476f3090ef7539225f5d012c",
+  "source_zip": {
+    "name": "agx-fps-lab-v0.3.zip",
+    "size_bytes": 3709446,
+    "sha256": "d51763c0c0c4633e0ce28aa6a6792c4f069587c5a3b3d245108b57a01f8a9e10",
+    "engine": "fpslab-approx-0.3",
+    "raw_private_logs_included": false,
+    "native_assets_included": false
+  },
+  "imported_source_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "042d032e7746104a3be9678271ee9c25ac93872b1acf7ffc8429b0ef12293be0"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "2b6a5800f8076ef5a107ddafdb9bed7abacb5d09562d239dbc60e56b5521a548"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ed3f62ec7ddc7b0fb9c1762bab312a6a1504d51de2511ea3252d011442c08ecb"
+    },
+    {
+      "path": "agents/blank_example.py",
+      "sha256": "ffc3b250f0620cd7d3cb243025271fa6cb5f72350e3696a802b342ee8beaf5ab"
+    },
+    {
+      "path": "agents/official_v2.py",
+      "sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5"
+    },
+    {
+      "path": "agents/peer_how_v31.py",
+      "sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496"
+    },
+    {
+      "path": "data/SOURCES.json",
+      "sha256": "c37f7aa693c8761408095bb54815b6e0b7783bf549dd279056b5f7381ad540c1"
+    },
+    {
+      "path": "data/geometry/borgo.json",
+      "sha256": "3961b1f57c6522eb281e2872417bd395b66610fadf503d46b0f933295bb96108"
+    },
+    {
+      "path": "data/geometry/dust2.json",
+      "sha256": "ace616ed8ce9bb5d28448d8bce69a65e1861944a9f1becb3f1335a14ff682cc8"
+    },
+    {
+      "path": "data/geometry/mirage.json",
+      "sha256": "c8e3b4d335140325e3e0629b2169da97264c3285a49c1b2c06fe97747ec17a3c"
+    },
+    {
+      "path": "data/geometry/nevaio.json",
+      "sha256": "359c2d80f61c26bf6afc6489ad96b9f551efb11743851454ff4aec2d8296db5c"
+    },
+    {
+      "path": "data/maps/fps-borgo.mapdata.json",
+      "sha256": "8ec6c47cebe58cf8553db11bc12d6049983f4dd0e356da13d3cb1b8a4e1499ca"
+    },
+    {
+      "path": "data/maps/fps-dust2.mapdata.json",
+      "sha256": "f5f95917b598c1abc3f2a1bf061a6b0a1f968b0ee22472c3c947c1f80258b4d1"
+    },
+    {
+      "path": "data/maps/fps-mirage.mapdata.json",
+      "sha256": "8413d9cbf046b71e63ac39aabfcfc8b5696af1e9eb9502d6b4f7e8bfd419db3c"
+    },
+    {
+      "path": "data/maps/fps-molo.mapdata.json",
+      "sha256": "33c45a56aaf95ecfd3cee4cbdbbbca68f68da3d88237ddee3691fc9089ca7bd8"
+    },
+    {
+      "path": "data/maps/fps-nevaio.mapdata.json",
+      "sha256": "ad8ed396d20c87394ad61a66321d1b7b8e5fa938f85ff24f014173065bcc26ad"
+    },
+    {
+      "path": "data/reference/catalog.json",
+      "sha256": "152626c1561ea0eb5531df7af27d971958cff15423172617904ba772d61b162a"
+    },
+    {
+      "path": "data/reference/peer-data-use-v03.json",
+      "sha256": "5c0441b55501bded63bf12f28955ea030e6a46fbe771133f4405acf1d59b02f7"
+    },
+    {
+      "path": "data/reference/provenance.json",
+      "sha256": "efc2c47f610e04e782aafd911f72afdacbbebab3cd4c7f20b0c689f38b750122"
+    },
+    {
+      "path": "data/reference/utility-profile.json",
+      "sha256": "cde96d47c0b66f8f4fb83694aff54bcda5230154c8a89fe013a56bd999ec4004"
+    },
+    {
+      "path": "docs/CALIBRATION-v0.2.md",
+      "sha256": "0094c17900815027f7516bdd1c7a36c73082484be9ce7833778a0d697e21cbfc"
+    },
+    {
+      "path": "docs/FEATURES-v0.3.md",
+      "sha256": "a212a1dfe8e6833d6c7fb556c1db457edd669392aa3bca4af332f7fdf9460270"
+    },
+    {
+      "path": "docs/MODEL.md",
+      "sha256": "4faee9f63fe874999e48b2d774a733f4ba067e196730506441964485a790fee7"
+    },
+    {
+      "path": "docs/VALIDATION-v0.3.md",
+      "sha256": "1deea9502840f83805d5ad3a5407b3e53e0ac716daefd1b237cc20aaa3903c3f"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "sha256": "8e1eb0acc97328c38d246c23314f9a15eb3ec9938865aac61d21d0403134d575"
+    },
+    {
+      "path": "docs/calibration-status-v0.2.json",
+      "sha256": "42a8faa3442db64971231f7afd85d4e970282c13963a027f7e47e9d87ee2237d"
+    },
+    {
+      "path": "docs/evidence-v0.3.json",
+      "sha256": "910272c698aaa3dbeffc0e908e94d15885fa8c78b0da8bfa4c0d043974c87970"
+    },
+    {
+      "path": "docs/validation-results.json",
+      "sha256": "30d23eae997ef0be40018ad214cee9cf1e912f70854a46455cd5468fc885a313"
+    },
+    {
+      "path": "fpslab/__init__.py",
+      "sha256": "40ba6395730decf574622a8f32fd0d4c2be13322727786654dfef4b2209169dd"
+    },
+    {
+      "path": "fpslab/actions.py",
+      "sha256": "056162bb11d48e6b533c68e4a775d6c29f89b8fe51fd028b6aae60350305a896"
+    },
+    {
+      "path": "fpslab/audio.py",
+      "sha256": "c3eac41be2891d3782ae030a88394282e7579032604e033f1eca0515f32e8a6b"
+    },
+    {
+      "path": "fpslab/calibration.py",
+      "sha256": "390cdcb28e10e25674d35760915d05f3c7a8be7c4cf59b23fdb53f29718592f3"
+    },
+    {
+      "path": "fpslab/combat.py",
+      "sha256": "97932c203a6ccce196f714d0a9043214fe1d43ec5a19ffa4e639b88f0ea98cb3"
+    },
+    {
+      "path": "fpslab/engine.py",
+      "sha256": "14d021dda9614eb9a0d00d99a515ab4772a4a2c5282ec9c8d39bfd0a8fd91514"
+    },
+    {
+      "path": "fpslab/geometry.py",
+      "sha256": "ec35e57e6fde8e019d42b2dc8623b8d5387a87b52534e47dbce38510817abb35"
+    },
+    {
+      "path": "fpslab/inventory.py",
+      "sha256": "e6bda1663baaa0f7f9db3bb9172fa405724b9d60608d48d62db393f81c789b11"
+    },
+    {
+      "path": "fpslab/maps.py",
+      "sha256": "57dfe8f667ac642d48f7507ad533762b523cae9aea9a7a7ec68a47aa0eba26c1"
+    },
+    {
+      "path": "fpslab/policies.py",
+      "sha256": "d05293cfd4cf6be892500914d93e8a3bde4153707837249ad621f84eee3916af"
+    },
+    {
+      "path": "fpslab/runner.py",
+      "sha256": "e79e303c1580a21d27e559548869d396ab3f873d75665bae935add55f3b63063"
+    },
+    {
+      "path": "fpslab/runtime.py",
+      "sha256": "e33552e26f29db4262cb6e645bfbb08b9b3e3d7386bea7756b8df5083c56ec2d"
+    },
+    {
+      "path": "fpslab/utilities.py",
+      "sha256": "430af75ca601d2fbbf5eda9f19d7be4863e7242116561ac211c17e390ae6ccdd"
+    },
+    {
+      "path": "fpslab/worker.py",
+      "sha256": "a812abaa62e8d3f5408b05d6b7f2e3cccfe6ace2fb239e3809646de17f70c0c8"
+    },
+    {
+      "path": "lab.py",
+      "sha256": "4fe5454b7bb1c410fdf040dcd28cb1b89aa4267cc412030221d9d2a40f23d37b"
+    },
+    {
+      "path": "server.py",
+      "sha256": "fe9d69278061cd2c37207266a5117efbd922be3a8d75ff067de9da7a7c9fd762"
+    },
+    {
+      "path": "start.sh",
+      "sha256": "ee17ec074dfb0055d4dea53b6e1ea5408a8ee33b24e02dc0da0a301e4ae44162"
+    },
+    {
+      "path": "tests/test_calibration_regressions.py",
+      "sha256": "9bdd3d7189ac41d9124e585581580162331d08fc14a2257454772457b86f3478"
+    },
+    {
+      "path": "tests/test_engine.py",
+      "sha256": "1d4df605cdf8e48f7f80dc4fbb5f4c8c0dabacbbdb0e498722268140cc70ee2e"
+    },
+    {
+      "path": "tests/test_utilities_inventory_geometry.py",
+      "sha256": "033680967d107830547a4fdaa9a5d597ff499d15aa7508d51622fd5e173e1285"
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "0f7ba9cbea8d84eaca0a21f698ac23193d3d3502e1029d54da4b240d104ff675"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "026a6ca78dabb10334e9ca2aad607107af83bcec05859c9b665326e9b796162f"
+    },
+    {
+      "path": "web/style.css",
+      "sha256": "f05954c4b10810bbaaee23bf8a900cf59270087ad5559c62dca492b0f0992812"
+    },
+    {
+      "path": "启动 FPS Lab.command",
+      "sha256": "a7b7ff12b549ff3a78c71fdddb2767b0a75e0d415c27d55d0d2c0ed7e41d3250"
+    }
+  ],
+  "raw_matches_or_private_training_imported": false,
+  "runtime_records_included": false,
+  "note": "Editable source import, not AGX submission; source ZIP preserved locally, generated match demo excluded from git."
+}

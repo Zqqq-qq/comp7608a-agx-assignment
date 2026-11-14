@@ -1,0 +1,273 @@
+{
+  "schema": "team.fpslab-plan-evidence.v1",
+  "date": "2026-11-15",
+  "prototype_version": "0.1.0",
+  "rules_version": "fpslab-approx-0.1",
+  "engine_kind": "independent CPU approximation; not AGX engine",
+  "source_distribution": {
+    "filename": "agx-fps-lab-v0.1.zip",
+    "size_bytes": 6622533,
+    "sha256": "328f5d431217aba1c24e231e4cc64e7dac9d7715ede8477ac3b02e8b91026d94",
+    "availability": "Retained by Zqqq-qq locally; not uploaded in this documentation PR; localhost is not a team-shared endpoint"
+  },
+  "verified_host": {
+    "os": "macOS arm64",
+    "python": "3.13.16",
+    "windows_linux_verified": false,
+    "cuda_tested": false,
+    "rl_trainer_implemented": false
+  },
+  "checks": {
+    "unit_tests_passed": 11,
+    "training_export_integrity_all_10_seats": true,
+    "source_snapshot_hashes": true,
+    "http_assets": true,
+    "same_origin": true,
+    "paired_batch_csv": true,
+    "browser_checks": [
+      "Dashboard rendering",
+      "Native map preview",
+      "Start match through UI",
+      "Open replay",
+      "Playback at 8x and slider advancement",
+      "Batch evaluation through UI",
+      "Replay image downloaded",
+      "No OS sandbox claim"
+    ]
+  },
+  "local_examples": [
+    {
+      "purpose": "training-arena-quick",
+      "id": "5125764b-0eeb-4733-abcf-c4d650b9d637",
+      "map": "arena",
+      "seed": 42,
+      "preset": "quick",
+      "status": "completed",
+      "round_wins": [
+        2,
+        2
+      ],
+      "config": {
+        "map": "arena",
+        "seed": 42,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 1.0,
+        "live_seconds": 35.0,
+        "post_seconds": 0.7,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "faults": 0
+    },
+    {
+      "purpose": "dust2-quick",
+      "id": "285e48ae-e0ce-4c15-ad0b-bf28caad65f3",
+      "map": "dust2",
+      "seed": 43,
+      "preset": "quick",
+      "status": "completed",
+      "round_wins": [
+        3,
+        0
+      ],
+      "config": {
+        "map": "dust2",
+        "seed": 43,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 1.0,
+        "live_seconds": 35.0,
+        "post_seconds": 0.7,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "faults": 0
+    },
+    {
+      "purpose": "training-arena-full-clock",
+      "id": "5b8f1968-7a99-43ad-8236-bc02a33e7764",
+      "map": "arena",
+      "seed": 27,
+      "preset": "standard",
+      "status": "completed",
+      "round_wins": [
+        13,
+        1
+      ],
+      "config": {
+        "map": "arena",
+        "seed": 27,
+        "preset": "standard",
+        "win_target": 13,
+        "buy_seconds": 6.0,
+        "live_seconds": 115.0,
+        "post_seconds": 5.0,
+        "plant_seconds": 3.0,
+        "fuse_seconds": 40.0,
+        "kit_seconds": 5.0,
+        "no_kit_seconds": 10.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "faults": 0
+    },
+    {
+      "purpose": "official-v2-subprocess-smoke",
+      "id": "162a24b9-613d-425d-989a-46fb1e6eab86",
+      "map": "arena",
+      "seed": 5,
+      "preset": "quick",
+      "status": "completed",
+      "round_wins": [
+        2,
+        2
+      ],
+      "config": {
+        "map": "arena",
+        "seed": 5,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 0.1,
+        "live_seconds": 1,
+        "post_seconds": 0.05,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "faults": 0
+    }
+  ],
+  "map_loading_smoke": [
+    {
+      "map": "dust2",
+      "cells": 6663,
+      "components": 6,
+      "id": "d3c36344-08fb-4e4c-bae5-71f4cfdc7ede",
+      "status": "completed",
+      "faults": 0
+    },
+    {
+      "map": "mirage",
+      "cells": 5315,
+      "components": 22,
+      "id": "f262c80f-8a70-4bc7-9df1-86986c8d48f5",
+      "status": "completed",
+      "faults": 0
+    },
+    {
+      "map": "borgo",
+      "cells": 9146,
+      "components": 2,
+      "id": "07809235-886a-4928-8dd9-07d0bd3827be",
+      "status": "completed",
+      "faults": 0
+    },
+    {
+      "map": "molo",
+      "cells": 9851,
+      "components": 2,
+      "id": "2cbbede0-8c64-47f6-8fd9-b5daf6ede8d6",
+      "status": "completed",
+      "faults": 0
+    },
+    {
+      "map": "nevaio",
+      "cells": 10595,
+      "components": 2,
+      "id": "31d9c17f-8a28-41e8-aa1d-6bd0cafad866",
+      "status": "completed",
+      "faults": 0
+    }
+  ],
+  "parameter_search": {
+    "matches": 16,
+    "candidate_mean_scores": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "conclusion": "All eight tied at 0.5 on this training seed; no improvement demonstrated"
+  },
+  "provenance": {
+    "source_url": "https://agx.cool/docs/schema/kits/agx-fps-kit.zip",
+    "source_sha256": "829210ffdeb345e90efb5d846e02027b14b588d2e813b44ae66b0bfe48ee1aac",
+    "status": "Previously downloaded official public map data; local approximation only",
+    "maps": [
+      {
+        "file": "fps-borgo.mapdata.json",
+        "sha256": "8ec6c47cebe58cf8553db11bc12d6049983f4dd0e356da13d3cb1b8a4e1499ca"
+      },
+      {
+        "file": "fps-dust2.mapdata.json",
+        "sha256": "f5f95917b598c1abc3f2a1bf061a6b0a1f968b0ee22472c3c947c1f80258b4d1"
+      },
+      {
+        "file": "fps-mirage.mapdata.json",
+        "sha256": "8413d9cbf046b71e63ac39aabfcfc8b5696af1e9eb9502d6b4f7e8bfd419db3c"
+      },
+      {
+        "file": "fps-molo.mapdata.json",
+        "sha256": "33c45a56aaf95ecfd3cee4cbdbbbca68f68da3d88237ddee3691fc9089ca7bd8"
+      },
+      {
+        "file": "fps-nevaio.mapdata.json",
+        "sha256": "ad8ed396d20c87394ad61a66321d1b7b8e5fa938f85ff24f014173065bcc26ad"
+      }
+    ],
+    "agents": [
+      {
+        "file": "agents/official_v2.py",
+        "source_url": "https://agx.cool/docs/schema/fps.example.zip",
+        "sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5",
+        "status": "Unmodified reference; only local adapter smoke-tested"
+      }
+    ]
+  },
+  "prototype_source_hashes": {
+    "fpslab/__init__.py": "02f010caef936830a3b65e839384bff26ef0d045b4120824b3763e8cd44e7349",
+    "fpslab/actions.py": "92c3fb6a01c63a1b369c172d428fbd2cd5f8f64cdc26b42d2b43ccfde0d59014",
+    "fpslab/engine.py": "255e3cbd0fb5c6e913668ce5dade654f2e8743ff51ad2a2cd1d196857d75b5c5",
+    "fpslab/maps.py": "26ee7d23f74bf22e31d921e16918472dbe1e2535f16583329ff37366f46bf89e",
+    "fpslab/policies.py": "8983d4c741f1270405e68e89816dd7df9f41fc17a9f82ac0a44f72d31caf5762",
+    "fpslab/runner.py": "078930fab5066a8322e3d52cca694250aa0f8199245dbf0e2ca135d60c09fdbc",
+    "fpslab/runtime.py": "833d917c540d3a77d5c4fba39de0300c5d89d3961c0492acfc2b72b1c5c22a27",
+    "fpslab/worker.py": "a812abaa62e8d3f5408b05d6b7f2e3cccfe6ace2fb239e3809646de17f70c0c8"
+  },
+  "limits": [
+    "No comparison against authoritative AGX physics",
+    "No CUDA backend or RL trainer",
+    "Lowest-height 2D map projection; no multi-floor / ladder / jumping implementation",
+    "Simplified weapon/armor/visibility/physical contact; no utility or audio model",
+    "Imported Python policies are trusted local code, not an OS sandbox",
+    "Native maps smoke-tested with shortened 0.5-second live phase only; not competitive five-map validation"
+  ]
+}
