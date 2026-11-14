@@ -62,3 +62,5 @@
 | 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
 
 | 2026-11-14 | Zqqq-qq（提供包、提出需求）；Codex 协助 | 静态检查第三方 CUDA 赛车模拟器，核对三图来源、吞吐口径与规则/接口风险，整理小规模探索方案并交接；未运行 GPU、训练或替换参赛代码，成员审阅待完成 | docs/racing-gpusim-assessment；A-RACING-GPUSIM-20261114；[检查文档](rl/racing-gpusim-assessment-20261114.md) | 赛车组优先核对，迁移方法同步全组 |
+
+| 2026-11-15 | Zqqq-qq（提出原型与共享需求）；Codex 协助实现和整理 | 构建 CPU 近似 FPS 仿真/网页首版，保存实际本地检查；整理使用边界、校准清单与待实现 CUDA/RL 验收路线。本地胜率不替代 AGX，成员独立复核待完成；源码包未导入课程仓库 | PR #23；A-FPSLAB-20261115；[方案](rl/fpslab-plan-20261115.md)与[验证摘要](rl/evidence/fpslab-v0.1-20261115.json) | FPS 两位同伴优先审阅，跨游戏方法同步全组 |
