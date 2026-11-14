@@ -1,6 +1,6 @@
 # FPS Lab：源码、可信度与持续迭代入口
 
-2026-11-15，从 PR #23 拆出的独立实现。当前 `fpslab-approx-0.3` 可审阅源码已上传到 [tools/fpslab](../../tools/fpslab)，后续以本实现 PR/分支继续，合并后用关联的小 PR 迭代；#23 留作赛车评估和历史讨论，不需要先合并 #23 才能运行。
+2026-11-15，独立实现 [PR #25](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/25)，从 PR #23 拆出。当前 `fpslab-approx-0.3` 可审阅源码已上传到 [tools/fpslab](../../tools/fpslab)，后续以本实现 PR/分支继续，合并后用关联的小 PR 迭代；#23 留作赛车评估和历史讨论，不需要先合并 #23 才能运行。
 
 ## 第一次运行
 
