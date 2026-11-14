@@ -1,0 +1,77 @@
+{
+  "schema": "team-static-source-excerpts-v1",
+  "status": "static-only; not compiled, run, or compared against the authoritative engine",
+  "archive_name": "agx_racing_gpusim_20261114(1).tar.gz",
+  "archive_bytes": 2634459,
+  "archive_sha256": "5fcb6999480ea9f2ff54c5a0a95b3f09d673d25dd8c33f71de2364e24225cdd0",
+  "source_provider": "Zqqq-qq supplied the archive; original author/public source URL and version commit not independently established",
+  "original_archive_in_repository": false,
+  "retrieve_original": "Ask Zqqq-qq for the original archive matching archive_sha256; do not treat excerpts as runnable source",
+  "reference_kit_sha256": "8acfec6452ae2b4ebbb348498ab1f25b2c1ffbe58a6ff8f1f330c82c24d73aa1",
+  "map_comparison": "All three mapdata JSON files byte-identical to our previously downloaded official Racing Kit; current online kit re-download did not complete",
+  "excerpts": [
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/bench_c1.py",
+      "file_sha256": "599f0678c7738b318f470d8cf6d4a6d265dc45f819f962acf77b9e6ebdaf67fb",
+      "start_line": 20,
+      "end_line": 27,
+      "source": "        sim.host['act'][:] = [0.7, 0, 0, 1, 0, 0]\n        sim.upload(); sim.push_race()\n        A = np.ascontiguousarray(sim.host['act'], sim.dt); da = C.c_void_p(sim.lib.fs_malloc(C.c_size_t(A.nbytes))); sim.lib.fs_h2d(da, A.ctypes.data_as(C.c_void_p), C.c_size_t(A.nbytes))\n        sim.race2_step(1, da); sim.lib.fs_sync(); t = time.time(); N = 30\n        for _ in range(N): sim.race2_step(1, da)\n        sim.lib.fs_sync(); dt = time.time() - t\n        print('C=%2d worlds %6d (%7d cars): %.3g car-ticks/s, %.3f ms per decision' % (ncar, nw, sim.n, sim.n * 2 * N / dt, dt / N * 1e3), flush=True)\n        del sim"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/fsim_race2.cu",
+      "file_sha256": "67c2b12b2477abebbcab831cb8c21580d38bd1d4604ab3cd165c249bf2f287b5",
+      "start_line": 42,
+      "end_line": 47,
+      "source": "  for (int d = 0; d < D; d++) {\n    Act A = load_act(act + (size_t)d * n * 6, i);\n    for (int tt = 0; tt < 2; tt++) {\n      bool on_track = live && status == 1 && pit_state == 0;\n      R_ s_old = Sl.s[0];\n      if (on_track) tick1(P, T, trk_s, Sl, 0, 1, A, R_(1.0 / 60.0), 2);"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/fsim_race2.cu",
+      "file_sha256": "67c2b12b2477abebbcab831cb8c21580d38bd1d4604ab3cd165c249bf2f287b5",
+      "start_line": 63,
+      "end_line": 80,
+      "source": "      if (live && status == 1) {\n        t_race += R_(1.0 / 60.0);\n        if (pit_state == 0) {\n          R_ s1 = Sl.s[0], ds = s1 - s_old;\n          if (ds < -T.L / 2) ds += T.L; if (ds > T.L / 2) ds -= T.L;\n          dist += ds;\n          if (dist >= R_(lap + 1) * T.L) { lap += 1; if (lap >= RP.laps_total) { status = 2; finish_t = t_race; } }\n          R_ a0 = s_old - RP.pit_entry_s, a1 = s1 - RP.pit_entry_s;\n          if (preq && a0 < 0 && a1 >= 0 && ds > 0 && status == 1) { pit_state = 1; pit_t = 0; pit_cmp = pcmp; }\n        }\n        int tk = Sl.tick[0];\n        if (tk % 60 == 0) {\n          int slot = (tk / 60) % 30;\n          R_ old = Q.ring[slot * n + i];\n          if (t_race > 40 && pit_state == 0 && dist - old < 10) status = 4;\n          Q.ring[slot * n + i] = pit_state ? R_(-1e9) : dist;\n        }\n        if (t_race >= RP.end_time_s && status == 1) status = 3;"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/fsim_race2.cu",
+      "file_sha256": "67c2b12b2477abebbcab831cb8c21580d38bd1d4604ab3cd165c249bf2f287b5",
+      "start_line": 111,
+      "end_line": 118,
+      "source": "  // ---- observation (fixed layout, see race.py OBS2_NAMES), built on the GPU, feature-major [NOBS2][n]\n  if (obs2) {\n    R_ me_dist = dist, me_n = Sl.nn[0], me_v = sqrt(Sl.vx[0] * Sl.vx[0] + Sl.vy[0] * Sl.vy[0]);\n    R_ act_me = (live && status == 1) ? R_(1) : R_(0);\n    R_ me_lap = R_(lap);\n    OBS_T* o = obs2 + i;\n#define OO(k) o[(size_t)(k) * n]\n#define SETO(k, v) (OO(k) = TO_OBS(v))"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/fsim_race2.cu",
+      "file_sha256": "67c2b12b2477abebbcab831cb8c21580d38bd1d4604ab3cd165c249bf2f287b5",
+      "start_line": 165,
+      "end_line": 176,
+      "source": "      for (int r = 0; r < 9; r++) {\n        int b0 = 170 + r * 5; bool h = r < nr;\n        SETO(b0, h ? rg[r] : R_(0)); SETO(b0 + 1, h ? rdn[r] : R_(0)); SETO(b0 + 2, h ? rv[r] : R_(0)); SETO(b0 + 3, h ? rlap[r] : R_(0)); SETO(b0 + 4, h ? R_(1) : R_(0));\n      }\n    }\n#undef OO\n#undef SETO\n  }\n  if (live) {\n    loc_store(L, S, i, n, obs2 == nullptr);  // the obs2 tensor supersedes the 24-channel obs when requested\n    Q.status[i] = status; Q.pit_state[i] = pit_state; Q.lap[i] = lap; Q.compound[i] = compound; Q.pit_stops[i] = pit_stops;\n    Q.ncomp_mask[i] = mask; Q.pit_cmp[i] = pit_cmp; Q.dist[i] = dist; Q.pit_t[i] = pit_t; Q.t_race[i] = t_race; Q.finish_t[i] = finish_t;"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/fsim.cu",
+      "file_sha256": "70fa8224bcd866ce66418d295e3e36e38eeac45b4d6cf918e1c3ad9fa7552797",
+      "start_line": 240,
+      "end_line": 250,
+      "source": "  // powertrain\n  int gear = S.gear[i];\n  R_ v_kph = vx * R_(3.6);\n  R_ rpm = fmax(vx, R_(0)) / P.r_roll * P.gears[gear - 1] * R_(60) / R_(2 * M_PI);\n  R_ rpm_e = fmax(rpm, R_(7500));\n  R_ ice = S.ice[i];\n  R_ tau = th > ice ? R_(0.1) : R_(0.35);\n  ice += (th - ice) * h / (tau + h);\n  R_ derate = fmin(R_(0.35), fmax(R_(0), (S.pu_t[i] - R_(108)) * R_(0.03)));\n  const R_ p_fuel_max = R_(3000e6) / R_(3600);\n  R_ p_ice = ice * p_fuel_max * eta_ice(rpm_e) * (1 - derate);"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/fsim.cu",
+      "file_sha256": "70fa8224bcd866ce66418d295e3e36e38eeac45b4d6cf918e1c3ad9fa7552797",
+      "start_line": 325,
+      "end_line": 330,
+      "source": "  // energy\n  R_ p_batt = (p_e > 0 ? p_e / R_(0.97) : p_e * R_(0.97)) - p_regen * R_(0.97);\n  S.soc[i] = clampr(S.soc[i] - p_batt * h / R_(1e6), 0, 4);\n  S.lh[i] += ((p_e < 0 ? -p_e * R_(0.97) : R_(0)) + p_regen * R_(0.97)) * h;\n  R_ fr_rate = (P.fuel_per_throttle ? th : ice) * p_fuel_max / P.lhv;\n  S.fuel[i] = fmax(fuel - fr_rate * h, R_(0));"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/race.py",
+      "file_sha256": "3392e1bf077dc46e99fa5eb5ca66871293abd62d83996d3f5fe85c07a41ebab8",
+      "start_line": 103,
+      "end_line": 121,
+      "source": "    # ---------- batched GPU reset\n    def snapshot(self):\n        \"\"\"Store the current device state of every world as the reset template (call after set-up + push_race).\"\"\"\n        L = self.lib; L.fs_snapshot.restype = C.c_void_p; L.fs_bufR.restype = C.c_void_p; L.fs_bufI.restype = C.c_void_p\n        n = self.n; nr = n * (18 + 4 * 5 + 2 * 2 + 3 + self.nobs)\n        bufs = [(L.fs_bufR(self.h), nr, 0), (L.fs_bufI(self.h), n * 5, 1)]\n        for nm in self.names_i: bufs.append((self.rq[nm][1].value, n, 1))\n        for nm in self.names_r: bufs.append((self.rq[nm][1].value, 30 * n if nm == 'ring' else n, 0))\n        P = (C.c_void_p * len(bufs))(*[b[0] for b in bufs]); Ls = (C.c_size_t * len(bufs))(*[b[1] for b in bufs]); I = (C.c_int * len(bufs))(*[b[2] for b in bufs])\n        self.snap = C.c_void_p(L.fs_snapshot(len(bufs), P, Ls, I))\n        self.wmask_d = C.c_void_p(L.fs_malloc(C.c_size_t(4 * self.nw)))\n\n    def reset_worlds(self, mask=None, d_mask=None, stream=None):\n        \"\"\"Restore worlds to the snapshot: mask = numpy bool/int per world, or d_mask = device int32 pointer [nw].\"\"\"\n        if d_mask is None:\n            m = np.ascontiguousarray(np.asarray(mask, np.int32)); self.lib.fs_h2d(self.wmask_d, m.ctypes.data_as(C.c_void_p), C.c_size_t(m.nbytes)); d_mask = self.wmask_d\n        if isinstance(d_mask, int): d_mask = C.c_void_p(d_mask)\n        if isinstance(stream, int): stream = C.c_void_p(stream)\n        return self.lib.fs_reset_worlds(self.snap, self.n, self.C, d_mask, stream)"
+    },
+    {
+      "path_in_archive": "agx_racing_gpusim/sim/gpu/selftest.py",
+      "file_sha256": "a065c88fbaa1c254af18caae244017097567113318498c2cf0235119fa10f558",
+      "start_line": 12,
+      "end_line": 34,
+      "source": "  T = Track(TID); res = {}\n  for prec in ('f64', 'f32'):\n      sim = RaceSim(40, 1, MD.STARTER_DESIGN, T, 4, prec, dict(mu_f=1.17, mu_r=1.27, k_f=1.06, k_r=0.974)); car = sim.base_cars[0]\n      for w in range(4):\n          for j in range(10):\n              g = T.raw['start_grid'][j]; st = MD.new_state(car, g['x'], g['y'], g['yaw'], 0.0, t_surf=88.0); s, n, i = T.project(st.x, st.y); st.i_trk = i; st.s = s\n              k = w * 10 + j; sim.set_state(k, st, dict(wet=0.2 * w, air=24, trk_t=30)); sim.rq['status'][0][k] = 1; sim.rq['pit_cmp'][0][k] = -1; sim.rq['dist'][0][k] = s - T.L\n      sim.host['act'][:] = [[0.9 - 0.05 * (k % 10), 0, 0.0, 1 + k % 3, 0, 0] for k in range(sim.n)]\n      sim.upload(); sim.push_race(); sim.snapshot(); d0 = sim.rq['dist'][0].copy()\n      for _ in range(300): sim.race_step(2)\n      sim.download(); sim.pull_race(); o = sim.obs2()\n      res[prec] = dict(x=sim.host['x'][0].copy(), v=sim.host['vx'][0].copy(), dist=sim.rq['dist'][0].copy(), obs=o.copy())\n      sim.reset_worlds(np.ones(40, np.int32)); sim.pull_race(); res[prec]['reset_ok'] = bool(np.array_equal(sim.rq['dist'][0], d0))\n  fin = all(np.isfinite(r[k]).all() for r in res.values() for k in ('x', 'v', 'dist', 'obs'))\n  dx = np.abs(res['f32']['x'] - res['f64']['x']).max(); dv = np.abs(res['f32']['v'] - res['f64']['v']).max()\n  nmov = int(((res['f64']['dist'] - d0) > 30).sum()); moved = res['f64']['reset_ok'] and res['f32']['reset_ok']\n  print('  cars that moved > 30 m: %d / %d' % (nmov, len(d0)))\n  print('  min distance after 10 s %.1f m, reset restored: %s' % (res['f64']['dist'].min(), res['f64']['reset_ok'] and res['f32']['reset_ok']))\n  ok = fin and moved and nmov == len(d0) and dx < 0.1 and dv < 0.05  # 10 s, cars leave the road straight ahead (no steering): FP32 drift grows on rough off-road grade\n  ALL_OK &= ok\n  print(TID + ': finite %s, reset ok %s, FP32-FP64 after 10 s: max |dx| %.2e m, |dv| %.2e m/s -> %s' % (fin, moved, dx, dv, 'PASS' if ok else 'FAIL'))\n\nprint('SELFTEST', 'PASS' if ALL_OK else 'FAIL')"
+    }
+  ]
+}
