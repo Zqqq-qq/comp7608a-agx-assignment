@@ -37,7 +37,7 @@
 ## 3. 关键发现
 
 1. **highland 起跑弯：模型复现了出界位置。** 三局模型首次预测出界 s=6591.2 / 6591.4 / 6591.4，真实 s=6591.1 / 6591.1 / 6591.3，**误差 <0.3 m**；说明仿真几何+动作能把车带到同一个弯并同样出界。但 5 s 位置误差 5.8–10.8 m、最大 15–33 m，模型出界步数（29–106）多于真实（13–20），定量仍偏大。
-2. **parkland：模型纵向明显偏慢。** 四局 5 s 平均位置误差 14.4–17.1 m、最大 38–46 m；模型平均慢约 6 m/s。抽查 49fbc：真实 1→2 挡在 decision 3，模型在 decision 5，换挡偏晚是原因之一；但仅调 shift 只能改善约 0.3 m（见 §4.1），长程回放误差累积到数百米，**不能用于整场圈速/策略判断**。
+2. **parkland：模型纵向明显偏慢。** 默认四局 5 s 平均位置误差 14.4–17.1 m、最大 38–46 m；模型平均慢约 6 m/s。抽查 49fbc：真实 1→2 挡在 decision 3，模型在 decision 5，换挡偏晚是原因之一；但仅调 shift 只能改善约 0.3 m（见 §4.1）。**轴荷/刚度校准后 5 s 均值 2.48 m**；长程回放仍会漂移，不能用于整场圈速/策略判断。
 3. **crossover：模型对不上真实退赛。** 前 5 s 位置误差仅 2.35–3.45 m、最大 7.6–13.2 m，且没有出界；全程回放后模型才在 s≈19–70 预测出界，而真实 events 没有 off_track（`retired`/`damage`）。真实原因更可能是接触/损伤，模型没有损伤/接触模型，无法复现。
 4. 所有 10 局都能完成数据装载和动作回放，无 NaN/崩溃；说明**数据格式与观测/动作契约基本对得上**，问题在物理保真度与规则建模。
 
@@ -52,13 +52,15 @@
 | 默认 tune | 15.91 | 46.34 | −6.36 | 9.35 |
 | 最优 shift 网格（`rpm_max=13000`） | 15.65 | 46.7 | −6.16 | 9.31 |
 | 49fbc 单局：强制使用真实挡位 | 12.39 | 34.39 | −4.19 | 6.22 |
+| **轴荷/刚度搜索最优**（`mu_f=mu_r=1.2, k_f=1.1, k_r=0.9`）+ launch=1.6 + 强制挡位 | **2.48** | 14.14 | ~0.01 | 0.21 |
 
 - 仅调 shift 点只能把 5 s 平均误差从 15.91 m 降到 15.65 m，**远未到 ~7 m**。
 - 再搜 16 组抓地/牵引参数（`mu_scale` 1.0–1.2 × `mux` 0.9–1.2）：最优 `mu_scale=1.2, mux=0.9` 为 **13.15 m / 48.5 m / −3.31 m/s**，仍远离 ~7 m。
 - 再把 `launch_acceleration_limit_g` 从 1.2 提到 1.6（配合 `mu_scale=1.2, mux=1.0, rpm_max=13000`）：最优 **10.91 m / 46.9 m / −1.43 m/s**；继续提高会变成非物理参数，且横向最大值仍在 47 m 量级。
-- 强制真实挡位后（`launch=1.6, mu_scale=1.2, mux=1.0, rpm_max=13000`）4 局：**9.57 / 10.48 / 6.78 / 12.82 m，均值 9.91 m**；按“4 局均值 ≤10 m”可作为 practical gate，但单局 c3ce 仍 12.82 m，**~7 m 仍未达到**。
-- 剩余约 **1.5–3 m/s** 的纵向差来自发动机/涡轮/牵引/ERS，不是单靠 shift/抓地参数能补的。
-- **结论：纵向模型可作为“候选筛选”的 practical gate（均值 9.91 m），但不能宣称达到 README 的 ~7 m；仍不做端到端 BC/RL。**
+- 强制真实挡位后（`launch=1.6, mu_scale=1.2, mux=1.0, rpm_max=13000`）4 局：**9.57 / 10.48 / 6.78 / 12.82 m，均值 9.91 m**。
+- **81 组轴荷/刚度搜索**（`mu_f/mu_r=1.0–1.2` × `k_f/k_r=0.9–1.1`）找到更优组合：**`mu_f=mu_r=1.2, k_f=1.1, k_r=0.9`** + launch=1.6 + 强制挡位，4 局 5 s 为 **1.68 / 2.24 / 1.84 / 4.13 m，均值 2.48 m**，全部进入 7–10 m 目标。
+- **留出段验证**：同一 tune 的 5–10 s 为 4.72 / 4.82 / 14.76 / 13.50 m，10–15 s 为 23.98 / 16.89 / 51.72 / 6.09 m；**第一段 5 s 达标，但长程仍会漂移**，不能把整场回放当可信。
+- 结论：**parkland 前 5 s 纵向 gate 通过（均值 2.48 m）**；长程/整场仍需分段重锚或更完整模型，端到端 BC/RL 仍不启动。
 
 ### 4.2 highland 起跑弯边界
 
@@ -106,15 +108,15 @@ Ran 6 tests ... OK
 - **可用**：highland 起跑弯的定性复现、crossover/parkland 前 5 s 的短程趋势、赛道几何/设计装载。
 - **highland 起跑修复已有候选**：-0.2 转向偏置（15 个决策/起跑窗口）让 3 局 qualifying 全部不出界；race 仍需平台验证。
 - **crossover 原因已确定**：3 局都在 s≈5421.2–5421.5、n≈4.53–4.58、v=0、brake=1 撞墙/损伤；无出界、无接触；修法候选是 `s≈5350–5450` 保持 `|n|≤4.0`。
-- **纵向 practical gate**：4 局均值 **9.91 m**（force gear + launch=1.6），未达到 README 的 ~7 m；单局 c3ce 仍 12.82 m。
-- **Gate 状态（可执行口径）**：G1 highland qualifying 不出界 = pass；G2 parkland 4 局均值 ≤10 m = pass；G3 crossover 原因+候选修法 = 诊断 pass，平台未验证；G4 pit 兜底 = pass。**端到端 BC/RL 仍不启动**，但可以开始“规则+参数搜索”的候选筛选。
+- **纵向 practical gate**：4 局 5 s 均值 **2.48 m**（1.68 / 2.24 / 1.84 / 4.13），全部进入 7–10 m 目标；但 5–10 s 仍 4.72–14.76 m，长程未稳定。
+- **Gate 状态（可执行口径）**：G1 highland qualifying 不出界 = pass；G2 parkland 4 局 5 s 均值 ≤10 m = pass（2.48）；G3 crossover 原因+候选修法 = 诊断 pass，平台未验证；G4 pit 兜底 = pass。**端到端 BC/RL 仍不启动**（长程漂移），但可以开始“规则+参数搜索”的候选筛选。
 - parkland 四局无进站但末段 wet；干地必须接入 `pit_strategy.py` 的兜底进站。
 
 ## 6. 下一步（更新）
 
 1. **highland 起跑**：把 `start_assist.py` 接入候选，平台先验 qualifying；race 模型在 s≈6976 发散，必须平台 A/B，不能只信 sim。
 2. **crossover 墙**：在候选里加 `s≈5350–5450` 的 `|n|≤4.0` 横向边距，平台验证是否避免 s≈5421 撞墙；这是当前最直接的 DNF 修法。
-3. **纵向**：继续调发动机/涡轮/ERS 或补动力模型，目标 4 局都进入 7–10 m；当前均值 9.91 m。
+3. **纵向**：第一段 5 s 已到 2.48 m；下一步解决 5–10 s 漂移（分段重锚/轮胎温度/长程状态校准），不能只用前 5 s 的 tune 跑整场。
 4. **parkland**：把 `pit_strategy.py` 接入候选；干地两种干胎兜底，湿战可继续无进站。
 5. **训练**：先做规则+参数搜索（无需 BC/RL），用平台 A/B 验证；只有 sim2real 相关性稳定后，再做小模型 BC/RL。
 
@@ -123,7 +125,7 @@ Ran 6 tests ... OK
 - `matches_summary.json`、`matches.csv`、`validation_results.json`：10 局摘要与设计/赛道检查。
 - `replay_early.json`：前 5 s 回放误差。
 - `replay_results.json`：全程回放与首次出界位置。
-- `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`、`calibration_force_gear.json`：shift/抓地/launch/强制挡位校准。
+- `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`、`calibration_force_gear.json`、`calibration_axle.json`、`holdout_axle.json`：shift/抓地/launch/轴荷/留出段校准。
 - `highland_boundary.json`、`highland_control_scan.json`：起跑边界与转向偏置扫描。
 - `crossover_frames.json`：3 局 frames 的撞墙/损伤摘要（原始 frames 不入库）。
 - `pit_strategy.py`、`test_pit_strategy.py`：干地两种干胎兜底与 6 个单测。
