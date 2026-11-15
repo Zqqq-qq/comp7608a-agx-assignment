@@ -1,6 +1,6 @@
 # R004：crossover 撞墙修复（v4 → v5）
 
-状态：v5 已上传并通过准入（version 5）；**尚无比赛结果**，等待下一轮。
+状态：v5 已跑首场 parkland 湿地并完赛（P6，无 DNF）；crossover/highland 的 DNF 修复仍待验证。
 
 ## v4 实测失败
 
@@ -16,6 +16,17 @@
 - crossover `s=5300–5450`，`|n|>2.5` 时 `steer -= 1.0*(n-2.5)`；反向同理。
 - 真实动作回放：bcc max|n| **3.96**、72eb **3.83**，低于墙约 4.5。
 - 仍保留 highland 起跑 -0.2 偏置、干地两种干胎兜底。
+
+
+## v5 首场结果（2026-11-15 22:00）
+
+- `abb67d05-5cdf-4fb2-8403-39fe9791c7c6`，parkland，seat 6，wet。
+- training metadata：version `16500f0e…` / source hash `55c6f736…`，确认使用 v5。
+- 结果：**finished，classification P6，503.549 s，gap 46.673 s，4 圈，0 进站**；quali 129.807 s（P7），fastest lap 119.136 s。
+- 轮胎：soft 4 圈，结束 wear 0.06/0.05/0.19/0.17；wet waiver，无两种干胎问题。
+- 无 incident/retired；v5 在 parkland 可靠性通过。
+- 横向：race min edge gap **1.94–1.99 m**，base margin≈2.1；**不能再靠收 margin 提速**，否则有出界风险。
+- 不足：湿地 qualifying/pace 偏慢（P7 → P6，gap 46.7 s）；crossover/highland 的 DNF 修复仍未被这局覆盖。
 
 ## 平台身份
 
