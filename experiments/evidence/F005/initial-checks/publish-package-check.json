@@ -1,0 +1,14 @@
+{
+  "unit_tests": 53,
+  "unit_test_failures": 0,
+  "zip_crc": true,
+  "root_files": [
+    "agent.py"
+  ],
+  "source_matches_tested_sha256": "23d97a382851d89833da4a90e275b4a30568c59e256aae10eccf5855536b7a54",
+  "reproduction_prepare_only_passed": true,
+  "agx_validation": false,
+  "package_check_python": "3.14.0",
+  "unit_test_python": "3.12.12",
+  "reproduction_prepare_python": "3.12.12"
+}
