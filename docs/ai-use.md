@@ -51,5 +51,5 @@
   3. 指出 CUDA 后端在本组只有单人可验证，任何结论只能按「单人本地评估」记录。
 - 成员如何检查正确性：**待 HowseaonLink 确认**（本条由 agent 整理，按 AGENTS.md 第 11 条不代填成员已理解/已采纳）
 - 拒绝或未采纳的建议：暂未收到成员否决；若后续不采纳 v3.2 方向或 CUDA 路线，需在此补记理由
-- 实验结果与证据链接：诊断与数据见 [F002](../experiments/F002.md)；平台资料见 [平台资料复核](platform-resync-20261115.md)；FPS Lab 修复意见见 PR #25 评论。
+- 实验结果与证据链接：诊断与数据见 [F002](../experiments/F002.md)；平台资料见 [平台资料复核（PR #26）](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/26)；FPS Lab 修复意见见 PR #25 评论。
 - 验证边界：诊断为本人真实日志与公开事件的统计，不是官方引擎对拍；numpy/CUDA 建议尚未实现，现有 GPU 数字只是工具链基线，不是训练或性能结论。
