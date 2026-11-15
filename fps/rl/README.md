@@ -80,3 +80,34 @@ python eval_stage.py 2v2 ppo_2v2.pt "ppo:pool/ppo_duel.pt,baseline,official-v2"
 - OpenAI Five 奖励权重表（第三方整理）：<https://hci.iwr.uni-heidelberg.de/system/files/private/downloads/1058784497/steven_kollortz_openai5_report.pdf>
 - Jaderberg et al., *Human-level performance in 3D multiplayer games with population-based reinforcement learning*, Science 2019（FTW 的内部奖励相对权重）
 - Ng, Harada, Russell, *Policy invariance under reward transformations*, 1999（potential-based shaping）
+
+## 8. 行为克隆（BC）与分层策略
+
+### 8.1 BC 数据采集与训练
+
+```bash
+# 采 200 万条 (观测, 动作) 对：老师 = official-v2 / baseline，两个阵营都录
+python bc_collect.py --target 2000000 --workers 12 --teachers "official-v2,baseline" --out bc2m.npz
+# GPU 训练（8 epoch 约 10 秒）
+python bc_train.py --data bc2m.npz --epochs 8 --batch 8192 --out bc2m.pt
+```
+
+实测：50 万 → val NLL 0.70；200 万 → −1.15。导航指标（最近到达点位距离）47.2 m → **36.4 m**，
+下包动作 0 → **72** 次；但开火率仍只有 0.3%（老师的开火率本来就低）。
+
+### 8.2 分层策略
+
+`hiero.py`：`visible` 非空时用战斗网络（从零训练的决斗检查点），否则用 BC 导航网络。
+
+```bash
+python eval_hiero.py     # 对比 scripted / BC / 决斗 PPO / 分层
+```
+
+结果：完整 5v5 里可见步占比只有 0.2%，战斗分支几乎不生效；下包完成为 0。
+详见 [experiments/F003.md](../../experiments/F003.md) 第 10 节。
+
+### 8.3 已知负迁移
+
+用 BC 权重初始化 PPO 后，决斗课程 **0 击杀、value loss 发散**；从零训练同一课程反而 20 轮
+达到 97 击杀 / 23 阵亡。原因：BC 学到"几乎不开火"，PPO 难以恢复。结论：导航与战斗分开训练、
+运行时组合，不要把两者塞进同一个初始化。
