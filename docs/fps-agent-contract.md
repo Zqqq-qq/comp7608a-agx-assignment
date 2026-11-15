@@ -39,7 +39,7 @@ map_id, static_schema_hash, map
 
 注意：`map` **只在第一帧出现**（静态几何，体积大），之后必须自己缓存。
 
-### 3.2 `me`（40 个字段）
+### 3.2 `me`（41 个字段）
 
 ```
 x, y, z, yaw, pitch, vx, vy, vz, hp, armor, helmet, cash, alive, crouch,
@@ -58,7 +58,7 @@ walk, quiet, duck, zoom_level, ladder_id, movement_mode, shot_ready
 | `visible` | 每项 11 个字段：`seat, team, x, y, z, yaw, pitch, crouch, lean, parts, weapon` | **只含引擎判定"你确实看得见"的敌人** |
 | `teammates` | `seat, alive, cash, zone, equipment` | 只有自己队 |
 | `sounds` | `type, direction, distance_band` | **没有坐标**；方向只有 `left/right/center/unknown`，远近只有 `near(<8m)/mid(<20m)/far/unknown` |
-| `bomb` | `state, fuse_end_tick`，条件满足时再加 `id, carrier, site, position` | 见 3.4 的门控 |
+| `bomb` | 基础 `state, fuse_end_tick`；进攻方或能看见炸弹时再加 `id, carrier, site, position`（实测 6 个）；**安包者本人**额外多 `plant_progress`（实测，2d236000 出现）；拆包者应另有 `defuse_progress` / `defuse_duration`（本样本未出现） | 见 3.4 的门控 |
 
 `parts` 是**看得见的身体部位**（`head` / `chest` / `abdomen` 的子集）。只要有一个部位通过全部判定，该敌人就会出现在 `visible` 里——所以"只露头"的敌人会以 `["head"]` 出现。
 
