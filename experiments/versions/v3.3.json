@@ -1,0 +1,60 @@
+{
+  "label": "v3.3-152309",
+  "freeze_time_beijing": "2026-11-15T23:09:38.846021+08:00",
+  "date": "2026-11-15",
+  "game": "fps",
+  "platform_rules_version": "rsi-fps-5.5",
+  "source_baseline_zip": "baselines/fps/python-agent-v2.zip",
+  "source_baseline_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+  "source_baseline_commit": "31477e538c1b467ce3322c426478d4c37bb4e011",
+  "candidate_source_path": "fps/candidates/v3.3/agent.py",
+  "candidate_source_sha256": "bd8cfa0ad24582520d251b4729fd4c2993e391489c3dc31124108a7ab90df86d",
+  "candidate_source_bytes": 22899,
+  "candidate_code_commit": "29d0e8cf403909e1fa815fc46e829788d2ef06b1",
+  "dirty_at_freeze": true,
+  "zip_path": "fps/candidates/v3.3/AGX-FPS-v3.3-152309.zip",
+  "zip_bytes": 6716,
+  "zip_sha256": "60af41ad06ef2f7df2cc46b03dde1ed650e50c7edd69fca11d52b51627b2a273",
+  "zip_members": [
+    "agent.py"
+  ],
+  "local_submission_path": "/Users/sschy/Documents/Codex/AGX-submissions/FPS/v3.3-152309/AGX-FPS-v3.3-152309.zip",
+  "downloads_copy": "/Users/sschy/Downloads/AGX-FPS-v3.3-152309.zip",
+  "experiment_id": "F004",
+  "platform_submission_id": null,
+  "platform_version_id": null,
+  "admission_status": "not_submitted",
+  "activation_status": "not_activated",
+  "ranked_result": null,
+  "model_weights": null,
+  "training": "none",
+  "config": {
+    "combat": true,
+    "objectives": true,
+    "navigation": true,
+    "perception": true,
+    "economy": true
+  },
+  "params": {
+    "rifle_engage_m": 208.0768,
+    "pistol_engage_m": 104.0384,
+    "close_m": 7.0,
+    "stop_speed": 0.09,
+    "memory_ticks": 60,
+    "scan_angle": 0.22,
+    "stuck_ticks": 60,
+    "escape_ticks": 24,
+    "blocked_edge_ticks": 600,
+    "spawn_stagger_ticks": 12,
+    "defuse_margin_s": 0.35,
+    "safe_reload_distance_m": 10.0
+  },
+  "observations": "Only legal callback observations and bounded memory; no archive/replay/metadata seed inputs at runtime.",
+  "official_source": {
+    "url": "https://agx.cool/docs/agent/fps.zh.md",
+    "file_sha256": "63df75aef7cb1afd4803aef4fc7ebf015e54e51d488212913ddba45b10a1c1b1",
+    "downloaded_at_beijing": "2026-11-15T22:47:18.817271+08:00",
+    "transport": "HTTPS urllib; web open failed; actual response saved outside Git"
+  },
+  "source_at_commit_verified": true
+}

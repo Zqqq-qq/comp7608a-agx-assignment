@@ -12,6 +12,7 @@ def build():
     with zipfile.ZipFile(BASE) as z: original=z.read('agent.py').decode('utf-8')
     prefix=original.split('\n_player = Player()')[0].replace('class Player:', 'class BaselineV2:')
     result=prefix+'\n\n'+(HERE/'changes.py').read_text(encoding='utf-8')
-    (HERE/'agent.py').write_text(result,encoding='utf-8')
+    # Preserve LF/UTF-8 bytes even when rebuilding on Windows.
+    (HERE/'agent.py').write_bytes(result.encode('utf-8'))
     return result
 if __name__=='__main__':build()
