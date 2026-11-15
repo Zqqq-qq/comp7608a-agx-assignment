@@ -83,7 +83,8 @@
 
 - 3 局 **frames**（含全部车状态）显示：退赛点都在 **s=5421.2–5421.5、n=4.53–4.58、v=0、brake=1、status=retired**；该处半宽 6.09–6.12 m，**没有出界**；最近其他车 **25.7–39.0 m**，**不是接触**。
 - **结论：撞墙/损伤**（crossover 的墙在 n≈4.5 附近），不是出界、不是接触；模型没有墙/损伤模型，**无法复现**。
-- **修法候选**：crossover `s≈5350–5450` 保持 `|n| ≤ 4.0`（横向安全边距），避免贴墙；需平台验证。
+- **v4 边距不足**：v4 用 `|n|≤4.0`、增益 0.2，真实 race 动作回放 max|n| 仍 **5.21**（墙约 4.5），可能不够；扫描更强的 `|n|≤3.2`、增益 0.6 可把 max|n| 压到 **3.85**，准备 v5。
+- 平台验证前不要宣称已解决；v4 的下一轮结果优先。
 - 摘要见 `crossover_frames.json`；原始 frames 不入库。
 
 ### 4.4 干地两种干胎兜底
@@ -129,6 +130,7 @@ Ran 6 tests ... OK
 - `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`、`calibration_force_gear.json`、`calibration_axle.json`、`holdout_axle.json`、`holdout_reanchor.json`：shift/抓地/launch/轴荷/连续与 5 s 重锚校准。
 - `highland_boundary.json`、`highland_control_scan.json`：起跑边界与转向偏置扫描。
 - `crossover_frames.json`：3 局 frames 的撞墙/损伤摘要（原始 frames 不入库）。
+- `crossover_margin_scan.json`：crossover 横向阈值/增益扫描（v4 4.0/0.2 vs 更强 3.2/0.6）。
 - `pit_strategy.py`、`test_pit_strategy.py`：干地两种干胎兜底与 6 个单测。
 - `start_assist.py`、`test_start_assist.py`：highland 起跑转向偏置与 5 个单测。
 - `SOURCES.md`：原始 `training.jsonl` 的 hash/大小/来源，原始日志不入库。
