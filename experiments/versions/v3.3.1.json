@@ -10,7 +10,7 @@
   "candidate_source_path": "fps/candidates/v3.3.1/agent.py",
   "candidate_source_sha256": "5c094e8aeeff1a0d94fad448b9296b82d6fe4646de821cb7a0eaadd407d250ad",
   "candidate_source_bytes": 26239,
-  "candidate_code_commit": null,
+  "candidate_code_commit": "67909c19b0e9c73e07da08f5310d8c97631f458d",
   "dirty_at_freeze": true,
   "zip_path": "fps/candidates/v3.3.1/AGX-FPS-v3.3.1-152351.zip",
   "zip_bytes": 7621,
@@ -64,7 +64,7 @@
     "downloaded_at_beijing": "2026-11-15T22:47:18.817271+08:00",
     "transport": "HTTPS urllib; web open failed; actual response saved outside Git"
   },
-  "source_at_commit_verified": false,
+  "source_at_commit_verified": true,
   "parent_candidate_commit": "29d0e8cf403909e1fa815fc46e829788d2ef06b1",
   "peer_reference": "experiments/evidence/V33-peer-check/peer-sources.json"
 }
