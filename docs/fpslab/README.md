@@ -4,6 +4,8 @@
 
 ## 第一次运行
 
+最新审阅修复见 [Windows/日志完整性修复与84项回归](review-fixes-20261115.md)。初始69项与0.3演示证据保留为历史；新CI结果与同伴复验单列，不以Mac通过代替Windows/Linux通过。
+
 检出本 PR 分支，在仓库根目录：
 
 ```sh
@@ -25,6 +27,8 @@ python3 server.py --port 8765
 | 测试和数据 | 69 本地测试通过；十席导出/快照/网页已检查；五图仅极短加载调用 | [验证](../../tools/fpslab/docs/VALIDATION-v0.3.md)、[证据](../../tools/fpslab/docs/evidence-v0.3.json) |
 | CUDA / RL 训练器 | 尚未实现 | [CPU→CUDA→RL 验收路线](../rl/fpslab-plan-20261115.md) |
 | 来源/版本 | 原始五图、官方 v2、同伴 v3.1、参数与 hash | [导入清单](../../tools/fpslab/IMPORT_MANIFEST.json)、[同伴材料用途](../../tools/fpslab/data/reference/peer-data-use-v03.json) |
+
+HowseaonLink 后续已在 #25 报告本人持有两场训练日志并愿意提供受限共享；目前Codex尚未取得/核验，不能把此前“仓库未查到原件”理解为其没有数据。具体使用待逐场清单/身份/权限核实后另记，不冒称本轮已使用。
 
 PR #23 的 FPS Lab 设计、0.1/0.2/0.3 证据、失败反例与补数信息已迁入： [设计](../rl/fpslab-plan-20261115.md)、[校准](../rl/fpslab-calibration-20261115.md)、[最新功能](../rl/fpslab-features-20261115.md)、[AI 历史](pr23-ai-history.md)。旧材料中“源码未导入”是当时状态，当前以本页和导入目录为准。赛车实现不包含在本 PR。
 

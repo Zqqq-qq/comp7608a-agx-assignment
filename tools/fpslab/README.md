@@ -95,4 +95,12 @@ python3 -m unittest discover -s tests -v
 
 当前验证范围见 [验证记录](docs/VALIDATION.md)。本轮增加可运行烟闪／投掷、物品账本、分类音频与三角网查询入口；原始碰撞资产仍缺，自写算法仍需校准。下一步用新对局做独立验证，校准道具并补权威几何证据 → 测候选排序与线上结果是否对应 → 接向量化/GPU 后端与局部 RL。没有证据前不把本地 reward 或吞吐宣称为线上能力。
 
+2026-11-15 审阅修复后：84/84本地回归通过，详情见 [Windows与严格日志校验](../../docs/fpslab/review-fixes-20261115.md)。verify/audit/calibrate 共用严格解析器，校验失败的CLI返回非零；只支持明确列出的本地v1/AGX v2导出，其他schema需另行适配。结构和摘要通过不认证metadata、不证明比赛健康或物理一致。How提供的Windows补丁已采用并保留归属，新版Windows/Linux仍待CI或同伴复验。
+
+## 入库静态资料与数据盘
+
+五张公开mapdata合计 **2,354,034 B**，保留在Git是为了检出后可离线加载、固定来源和复现测试；它们不是私人对局日志或官方完整碰撞资产。当前静态地图目录预算为 **5 MiB**，新增更大资产须另写来源、必要性与存储方案供审阅。截图/精简证据另列，运行生成记录不随源码提交。`IMPORT_MANIFEST.json`固定初次导入身份，后续源码变化由commit/修复清单与逐局快照追踪，不覆盖原始导入hash。
+
+十场批次目录位于仓库外的本地数据盘/受限持久存储，见 [归档说明](../../docs/fpslab/ten-match-cycle.md)；不要把整批training/frames拖进Git或参赛ZIP。
+
 来源：五张 JSON 地图来自此前下载的 [AGX FPS Kit](https://agx.cool/docs/schema/kits/agx-fps-kit.zip)，身份见 [data/SOURCES.json](data/SOURCES.json)；`agents/official_v2.py` 是此前保存的官方 v2 原样参考；其余平台实现由 Codex 按需求生成，待小组审阅。

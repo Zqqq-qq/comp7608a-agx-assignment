@@ -34,7 +34,7 @@ def agent_list():
     rows.append({'id':'official-v2','name':'AGX 官方 v2 · 适配测试','description':'原样 Python 策略；仅检查本地兼容性，不代表官方引擎','kind':'python','trusted':True})
     rows.append({'id':'peer-how-v31','name':'HowseaonLink v3.1 · 兼容检查','description':'PR #22 原样候选，仅本地接口检查，不表示已用于该场比赛','kind':'python','trusted':True})
     for path in sorted(AGENTS.glob('*.json')):
-        try:rows.append(json.loads(path.read_text()))
+        try:rows.append(json.loads(path.read_text(encoding='utf-8')))
         except (ValueError,OSError):pass
     return rows
 
@@ -42,7 +42,7 @@ def agent_list():
 def summaries():
     rows=[]
     for p in MATCHES.glob('*/summary.json'):
-        try:rows.append(json.loads(p.read_text()))
+        try:rows.append(json.loads(p.read_text(encoding='utf-8')))
         except (ValueError,OSError):pass
     return sorted(rows,key=lambda r:r.get('completed_at',0),reverse=True)
 
@@ -61,7 +61,7 @@ def simulate(job_id,payload):
     except Exception as exc:
         state(job_id,status='failed',error=type(exc).__name__+': '+str(exc))
         (MATCHES/job_id).mkdir(exist_ok=True)
-        (MATCHES/job_id/'failure.log').write_text(traceback.format_exc())
+        (MATCHES/job_id/'failure.log').write_text(traceback.format_exc(), encoding='utf-8')
 
 
 def batch_run(job_id,payload):
@@ -87,7 +87,7 @@ def batch_run(job_id,payload):
         report={'id':job_id,'kind':'paired-batch','origin':'fpslab-local','approximation':True,
                 'config':cfg,'teams':payload.get('teams'),'rows':rows,'created_at':time.time(),
                 'status':'completed' if len(rows)==count else 'cancelled','scoring':'Team-0 candidate paired across sides; draws=0.5. Local proxy only.'}
-        (BATCHES/(job_id+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        (BATCHES/(job_id+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2), encoding='utf-8')
         state(job_id,status=report['status'],result=report)
     except Exception as exc:state(job_id,status='failed',error=str(exc))
 
@@ -139,10 +139,10 @@ class Handler(BaseHTTPRequestHandler):
         m=re.fullmatch(r'/api/matches/([a-f0-9-]{36})(?:/(replay|download))?',path)
         if m:
             folder=MATCHES/m[1];action=m[2]
-            if not action:return self.send(json.loads((folder/'summary.json').read_text()))
+            if not action:return self.send(json.loads((folder/'summary.json').read_text(encoding='utf-8')))
             if action=='replay':
-                with gzip.open(folder/'public-frames.jsonl.gz','rt') as f:frames=[json.loads(x) for x in f]
-                events=[json.loads(x) for x in (folder/'public-events.jsonl').read_text().splitlines()]
+                with gzip.open(folder/'public-frames.jsonl.gz', 'rt', encoding='utf-8') as f:frames=[json.loads(x) for x in f]
+                events=[json.loads(x) for x in (folder/'public-events.jsonl').read_text(encoding='utf-8').splitlines()]
                 return self.send({'frames':frames,'events':events,'approximation':True})
             name=parse_qs(u.query).get('file',['manifest.json'])[0]
             allowed={'manifest.json','summary.json','source-snapshot.zip','public-static.json','public-events.jsonl','public-frames.jsonl.gz'}|{'training-seat%d.jsonl.gz'%i for i in range(10)}
@@ -150,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send((folder/name).read_bytes(),content_type='application/octet-stream',filename=name)
         m=re.fullmatch(r'/api/batches/([a-f0-9-]{36})/download',path)
         if m:
-            report=json.loads((BATCHES/(m[1]+'.json')).read_text());buf=io.StringIO()
+            report=json.loads((BATCHES/(m[1]+'.json')).read_text(encoding='utf-8'));buf=io.StringIO()
             if report['rows']:
                 writer=csv.DictWriter(buf,fieldnames=list(report['rows'][0]));writer.writeheader();writer.writerows(report['rows'])
             return self.send(buf.getvalue().encode('utf-8-sig'),content_type='text/csv; charset=utf-8',filename='paired-batch.csv')
@@ -177,9 +177,9 @@ class Handler(BaseHTTPRequestHandler):
             tree=ast.parse(source)
             if not any(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name=='act' for n in tree.body):raise ValueError('A top-level act(observation) function is required')
             digest=hashlib.sha256(source.encode()).hexdigest();aid='local-'+digest[:16]
-            (AGENTS/(aid+'.py')).write_text(source)
+            (AGENTS/(aid+'.py')).write_text(source, encoding='utf-8')
             row={'id':aid,'name':str(payload.get('name','本地策略'))[:64],'description':'用户信任的本地 Python 文件；独立进程运行','kind':'python','trusted':True,'sha256':digest,'created_at':time.time()}
-            (AGENTS/(aid+'.json')).write_text(json.dumps(row,ensure_ascii=False));return self.send(row,201)
+            (AGENTS/(aid+'.json')).write_text(json.dumps(row,ensure_ascii=False), encoding='utf-8');return self.send(row,201)
         if path in ('/api/matches','/api/batches'):
             cfg=Config.from_dict(payload.get('config'))
             teams=payload.get('teams',['baseline','cautious'])

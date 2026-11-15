@@ -49,7 +49,7 @@ class Map:
         elif name=='arena':self.raw=self.arena()
         else:
             if name not in ('dust2','mirage','borgo','molo','nevaio'):raise ValueError('Unknown map')
-            self.raw=json.loads((ROOT/'data'/'maps'/('fps-'+name+'.mapdata.json')).read_text())
+            self.raw=json.loads((ROOT/'data'/'maps'/('fps-'+name+'.mapdata.json')).read_text(encoding='utf-8'))
         raw=self.raw;self.id=raw['map_id'];grid=raw['walkable_surface_candidates']
         self.origin=grid['origin_xy'];self.spacing=grid['cell_size_m']
         layers=defaultdict(set)
@@ -78,7 +78,7 @@ class Map:
         geometry_file=ROOT/'data/geometry'/(name+'.json')
         if raw_data is None and geometry_file.exists():
             record_bytes=geometry_file.read_bytes();record=json.loads(record_bytes);descriptor=record['map']
-            self.geometry_source_files[str(geometry_file.relative_to(ROOT))]=record_bytes
+            self.geometry_source_files[geometry_file.relative_to(ROOT).as_posix()]=record_bytes
             if descriptor['id']!=self.id:raise ValueError('Geometry map identity mismatch')
             self.source_geometry=descriptor
             asset_root=ROOT/'data/geometry/assets'

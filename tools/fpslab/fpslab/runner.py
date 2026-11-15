@@ -16,10 +16,11 @@ from .combat import PUBLIC_CATALOG_BYTES
 from .utilities import PROFILE_BYTES
 
 # Preserve the implementation loaded by this process, even if files are edited later.
-SOURCE_CONTENT={str(p.relative_to(ROOT)):p.read_bytes() for p in (ROOT/'fpslab').glob('*.py')}
+SOURCE_CONTENT={p.relative_to(ROOT).as_posix():p.read_bytes() for p in (ROOT/'fpslab').glob('*.py')}
 SOURCE_CONTENT['data/reference/catalog.json']=PUBLIC_CATALOG_BYTES
 SOURCE_CONTENT['data/reference/utility-profile.json']=PROFILE_BYTES
 SOURCE_HASHES={name:hashlib.sha256(data).hexdigest() for name,data in SOURCE_CONTENT.items()}
+assert 'fpslab/policies.py' in SOURCE_HASHES, 'SOURCE_HASHES keys must be posix-style'
 
 
 def wire(row):return json.dumps(row,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()+b'\n'
@@ -83,10 +84,10 @@ def run_match(config=None, team_agents=('baseline','cautious'), params=None, out
         (out/'manifest.json').write_text(json.dumps({'id':mid,'origin':'fpslab-local','approximation':True,'config':dataclasses.asdict(cfg),
             'agents':identities,'engine_version':RULES_VERSION,'map_id':game_map.id,'map_hash':game_map.hash,'physics_geometry':game_map.geometry_status,
             'source_hashes':source_hashes,'source_snapshot':'source-snapshot.zip',
-            'recorded_seats':list(range(10)) if record else []},ensure_ascii=False,indent=2))
+            'recorded_seats':list(range(10)) if record else []},ensure_ascii=False,indent=2), encoding='utf-8')
         if record:
             (out/'public-static.json').write_text(json.dumps({'type':'map','map':game_map.public(),
-                'physics_hz':60,'action_hz':20,'frame_hz':10,'approximation':True},ensure_ascii=False))
+                'physics_hz':60,'action_hz':20,'frame_hz':10,'approximation':True},ensure_ascii=False), encoding='utf-8')
             framefile=gzip.open(out/'public-frames.jsonl.gz','wb',compresslevel=1)
             framefile.write(wire(world.frame()))
         decisions=0;max_decisions=300000
@@ -128,7 +129,7 @@ def run_match(config=None, team_agents=('baseline','cautious'), params=None, out
                 'decisions':decisions,'seat_decisions':decisions*10,'seat_decisions_per_second':round(decisions*10/max(elapsed,.0001)),
                 'players':[{k:copy_value(p[k]) for k in ['seat','team','kills','deaths','assists','damage','faults']} for p in world.players],
                 'recorded':record,'map_diagnostics':{'component_count':game_map.component_count,'projection':game_map.projection,'native_collision':False}}
-        temp=out/'summary.tmp';temp.write_text(json.dumps(result,ensure_ascii=False));temp.replace(out/'summary.json')
+        temp=out/'summary.tmp';temp.write_text(json.dumps(result,ensure_ascii=False), encoding='utf-8');temp.replace(out/'summary.json')
         return result
     except BaseException:
         for writer in training:

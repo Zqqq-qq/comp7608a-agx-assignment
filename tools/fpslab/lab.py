@@ -2,8 +2,6 @@
 """CLI: run, verify exports, fit effective motion envelopes, or search policy parameters."""
 import argparse
 import concurrent.futures
-import gzip
-import hashlib
 import itertools
 import json
 import math
@@ -12,52 +10,33 @@ import uuid
 from pathlib import Path
 from fpslab.maps import ROOT
 from fpslab.runner import run_match
-
-
-def open_log(path,binary=False):
-    return gzip.open(path,'rb' if binary else 'rt') if str(path).endswith('.gz') else Path(path).open('rb' if binary else 'r')
-
-
-def verify(path):
-    h=hashlib.sha256();rows=0;size=0;footer=None;meta=None
-    with open_log(path,True) as f:
-        for raw in f:
-            row=json.loads(raw)
-            if row.get('type')=='metadata':meta=row
-            if 'observation' in row:h.update(raw);rows+=1;size+=len(raw)
-            if row.get('type')=='export_complete':footer=row
-    ok=bool(footer and footer.get('complete') is True and footer.get('rows')==rows and footer.get('raw_bytes')==size and footer.get('sha256')==h.hexdigest())
-    return {'passed':ok,'metadata':meta,'rows':rows,'raw_bytes':size,'sha256':h.hexdigest(),'footer':footer}
+from fpslab.training import TrainingLog, verify
 
 
 def fit_motion(path):
-    groups={};previous=None;digest=hashlib.sha256();meta=None
-    with open_log(path,True) as f:
-        for raw in f:
-            digest.update(raw);row=json.loads(raw)
-            if row.get('type')=='metadata':meta=row
-            if 'observation' not in row:continue
-            o=row['observation'];m=o['me'];a=row.get('applied_action',row.get('action',{}))
-            speed=math.hypot(m.get('vx',0),m.get('vy',0));key=o.get('map_id','unknown')
-            group=groups.setdefault(key,{'speed':[],'accel':[],'decel':[]})
-            eligible=o.get('phase')=='live' and m.get('alive') and m.get('grounded',True)
-            if eligible and not m.get('crouch') and not a.get('walk'):group['speed'].append(speed)
-            if previous and eligible:
-                old,old_action,old_speed=previous;dt=(o['match_tick']-old['match_tick'])/60
-                same=o['round_index']==old['round_index'] and old.get('phase')=='live' and old['me'].get('alive')
-                if same and 0<dt<=.15:
-                    change=(speed-old_speed)/dt;move=math.hypot(old_action.get('move_forward',0),old_action.get('move_right',0))
-                    if move<.01 and old_speed>.4 and change<-.05:group['decel'].append(-change)
-                    if move>.5 and change>.05 and not m.get('crouch'):group['accel'].append(change)
-            previous=(o,a,speed)
+    groups={};previous=None;log=TrainingLog(path)
+    for row in log.decisions():
+        o=row['observation'];m=o['me'];a=row.get('applied_action',row.get('action',{}))
+        speed=math.hypot(m.get('vx',0),m.get('vy',0));key=o.get('map_id','unknown')
+        group=groups.setdefault(key,{'speed':[],'accel':[],'decel':[]})
+        eligible=o.get('phase')=='live' and m.get('alive') and m.get('grounded',True)
+        if eligible and not m.get('crouch') and not a.get('walk'):group['speed'].append(speed)
+        if previous and eligible:
+            old,old_action,old_speed=previous;dt=(o['match_tick']-old['match_tick'])/60
+            same=o['round_index']==old['round_index'] and old.get('phase')=='live' and old['me'].get('alive')
+            if same and 0<dt<=.15:
+                change=(speed-old_speed)/dt;move=math.hypot(old_action.get('move_forward',0),old_action.get('move_right',0))
+                if move<.01 and old_speed>.4 and change<-.05:group['decel'].append(-change)
+                if move>.5 and change>.05 and not m.get('crouch'):group['accel'].append(change)
+        previous=(o,a,speed)
     def quantiles(values):
         if not values:return {'samples':0,'p50':None,'p90':None,'p99':None}
         xs=sorted(values)
         return {'samples':len(xs),**{'p%d'%q:round(xs[min(len(xs)-1,int((len(xs)-1)*q/100))],4) for q in (50,90,99)}}
-    return {'schema':'fpslab.motion-envelope.v1','source_file':Path(path).name,'file_sha256':digest.hexdigest(),
-        'metadata':meta,'physics_hz_assumption':60,'groups':{k:{key:quantiles(vals) for key,vals in v.items()} for k,v in groups.items()},
+    return {'schema':'fpslab.motion-envelope.v1','source_file':Path(path).name,'file_sha256':log.result()['decoded_file_sha256'],
+        'metadata':log.metadata,'physics_hz_assumption':60,'groups':{k:{key:quantiles(vals) for key,vals in v.items()} for k,v in groups.items()},
         'interpretation':'Effective observed envelopes, not identified physics. Collision, weapon, posture, and input timing confound these values. No automatic engine changes.',
-        'validation':verify(path)}
+        'validation':log.result()}
 
 
 def search_task(task):
@@ -87,7 +66,7 @@ def search(args):
     report={'kind':'local-parameter-grid','approximation':True,'map':args.map,'seed_start':args.seed,
         'seeds_per_candidate':args.seeds,'paired_sides':True,'ranking':ranked,'matches':rows,
         'warning':'Training/search seeds only. Re-evaluate on held-out seeds and maps, then on AGX; this is not a trained model or official win rate.'}
-    (folder/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    (folder/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2), encoding='utf-8')
     print(json.dumps({'results':str(folder/'results.json'),'best_training_candidate':ranked[0],'matches':len(rows)},ensure_ascii=False,indent=2))
 
 
@@ -114,15 +93,16 @@ def main():
     elif args.command=='audit-combat':
         from fpslab.calibration import audit_combat
         result=audit_combat(args.events,args.frames);args.output.parent.mkdir(parents=True,exist_ok=True)
-        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(args.output)
+        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n', encoding='utf-8');print(args.output)
     elif args.command=='audit':
         from fpslab.calibration import audit
         result=audit(args.log);args.output.parent.mkdir(parents=True,exist_ok=True)
-        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(args.output)
+        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n', encoding='utf-8');print(args.output)
         if not result['integrity']['passed']:raise SystemExit(1)
     elif args.command=='calibrate':
         result=fit_motion(args.log);args.output.parent.mkdir(parents=True,exist_ok=True)
-        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2));print(args.output)
+        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2), encoding='utf-8');print(args.output)
+        if not result['validation']['passed']:raise SystemExit(1)
     else:
         if not 1<=args.seeds<=20 or not 1<=args.workers<=8:p.error('seeds 1–20, workers 1–8')
         search(args)

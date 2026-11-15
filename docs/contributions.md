@@ -63,3 +63,4 @@
 
 | 2026-11-15 | Zqqq-qq（上传/拆PR/十场要求）；Codex 协助 | 导入 FPS Lab 0.3 实现/测试/来源与 PR23 FPS 历史，汇总运行/边界/十场模板；69项本地测试通过，未导入赛车实现或私有日志、未变更 AGX 版本，审阅待完成 | A-FPSLAB-IMPORT-20261115；docs/fpslab/README.md；tools/fpslab/IMPORT_MANIFEST.json | FPS 同伴优先，跨游戏方法同步全组 |
 | 2026-11-15 | Zqqq-qq（提供参考、明确数据校准要求）；Codex 协助 | 核对 cs2-web 固定提交与历史/现行 AGX 文档差异，新增模块对照、来源hash及复用边界；未移植、未训练或新增比赛结果，待同伴审阅 | PR #25；A-FPSLAB-CS2-REFERENCE-20261115；docs/fpslab/cs2-web-reference.md | HowseaonLink、Jun040504，确认待回复 |
+| 2026-11-15 | HowseaonLink（Windows诊断、补丁及本人实测）；Zqqq-qq要求处理，Codex在Mac集成/补修 | 采用How的UTF-8/路径补丁；Codex补全严格导出解析、跨平台策略管道、15个回归方法和CI矩阵，Mac84项及本地Dust2/既有真实日志检查通过；新Windows/Linux待复验，未新增AGX结果 | PR #25；A-FPSLAB-REVIEW-FIX-20261115；docs/fpslab/review-fixes-20261115.md | HowseaonLink、Jun040504复审；全局约定待全员确认 |

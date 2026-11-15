@@ -7,47 +7,40 @@ import math
 import statistics
 from pathlib import Path
 from .combat import CATALOG, clock_ticks, velocity, reload_commit_ticks
+from .training import TrainingLog
 
 
 def audit(path):
-    path=Path(path);digest=hashlib.sha256();rowhash=hashlib.sha256();count=size=0
+    path=Path(path);log=TrainingLog(path)
     previous=None;stops=[];shots={};reloads=set();switches=set();sounds=collections.Counter()
-    actions=collections.Counter();metadata=footer=None;rounds=set();faults=0
-    opener=gzip.open if path.suffix=='.gz' else open
-    with opener(path,'rb') as f:
-        for raw in f:
-            digest.update(raw);row=json.loads(raw)
-            if row.get('type')=='metadata':metadata=row
-            if row.get('type')=='export_complete':footer=row
-            if 'observation' not in row:continue
-            rowhash.update(raw);count+=1;size+=len(raw)
-            o=row['observation'];m=o['me'];a=row.get('applied_action') or row.get('action',{})
-            g=(m.get('weapons') or [None]*3)[m.get('active_slot',1)] or {}
-            faults+=bool(row.get('fault'));rounds.add(o['round_index'])
-            sounds.update(s.get('type','unknown') for s in o.get('sounds',[]))
-            actions.update(k for k,v in a.items() if v is True or k in ('use','throw') and v!='none')
-            if g.get('last_shot') is not None:
-                key=(o['round_index'],g.get('item_id'),g.get('id'),g['last_shot'])
-                shots[key]={'round_index':o['round_index'],'weapon':g['id'],
-                    'last_shot':g['last_shot'],'observed_interval_ticks':g['shot_ready']-g['last_shot']}
-            if g.get('reload_until'):reloads.add((o['round_index'],g.get('id'),g['reload_until']))
-            if m.get('switch_until',0)>o['match_tick']:switches.add((o['round_index'],m['switch_until']))
-            v=(m.get('vx',0),m.get('vy',0));speed=math.hypot(*v)
-            if previous:
-                old,om,oa,og,ov,old_speed=previous;dt=(o['match_tick']-old['match_tick'])/60
-                same=(o['round_index']==old['round_index'] and o['phase']==old['phase']=='live'
-                    and m['alive'] and om['alive'] and m.get('grounded') and om.get('grounded')
-                    and abs(m.get('vz',0))+abs(om.get('vz',0))<1e-6 and abs(dt-.05)<1e-8
-                    and m['hp']==om['hp'] and m['crouch']==om['crouch'] and g.get('id')==og.get('id')
-                    and oa.get('use','none')=='none' and not oa.get('move_forward') and not oa.get('move_right')
-                    and not oa.get('jump') and not oa.get('climb') and not row.get('fault')
-                    and not oa.get('sprint') and oa.get('ladder','none')=='none')
-                if same and old_speed>.8 and .1<speed<old_speed and sum(x*y for x,y in zip(v,ov))/(speed*old_speed)>.99999:
-                    stops.append({'round':o['round_index'],'weapon':g.get('id'),'old_v':ov,'new_v':v,
-                                  'deceleration':(old_speed-speed)/dt})
-            previous=(o,m,a,g,v,speed)
-    integrity=bool(footer and footer.get('complete') is True and footer.get('rows')==count
-        and footer.get('raw_bytes')==size and footer.get('sha256')==rowhash.hexdigest())
+    actions=collections.Counter();rounds=set();faults=0
+    for row in log.decisions():
+        o=row['observation'];m=o['me'];a=row.get('applied_action') or row.get('action',{})
+        g=(m.get('weapons') or [None]*3)[m.get('active_slot',1)] or {}
+        faults+=bool(row.get('fault'));rounds.add(o['round_index'])
+        sounds.update(s.get('type','unknown') for s in o.get('sounds',[]))
+        actions.update(k for k,v in a.items() if v is True or k in ('use','throw') and v!='none')
+        if g.get('last_shot') is not None:
+            key=(o['round_index'],g.get('item_id'),g.get('id'),g['last_shot'])
+            shots[key]={'round_index':o['round_index'],'weapon':g['id'],
+                'last_shot':g['last_shot'],'observed_interval_ticks':g['shot_ready']-g['last_shot']}
+        if g.get('reload_until'):reloads.add((o['round_index'],g.get('id'),g['reload_until']))
+        if m.get('switch_until',0)>o['match_tick']:switches.add((o['round_index'],m['switch_until']))
+        v=(m.get('vx',0),m.get('vy',0));speed=math.hypot(*v)
+        if previous:
+            old,om,oa,og,ov,old_speed=previous;dt=(o['match_tick']-old['match_tick'])/60
+            same=(o['round_index']==old['round_index'] and o['phase']==old['phase']=='live'
+                and m['alive'] and om['alive'] and m.get('grounded') and om.get('grounded')
+                and abs(m.get('vz',0))+abs(om.get('vz',0))<1e-6 and abs(dt-.05)<1e-8
+                and m['hp']==om['hp'] and m['crouch']==om['crouch'] and g.get('id')==og.get('id')
+                and oa.get('use','none')=='none' and not oa.get('move_forward') and not oa.get('move_right')
+                and not oa.get('jump') and not oa.get('climb') and not row.get('fault')
+                and not oa.get('sprint') and oa.get('ladder','none')=='none')
+            if same and old_speed>.8 and .1<speed<old_speed and sum(x*y for x,y in zip(v,ov))/(speed*old_speed)>.99999:
+                stops.append({'round':o['round_index'],'weapon':g.get('id'),'old_v':ov,'new_v':v,
+                              'deceleration':(old_speed-speed)/dt})
+        previous=(o,m,a,g,v,speed)
+    validation=log.result();metadata=log.metadata
     split=sorted(rounds)[max(1,len(rounds)*2//3)] if len(rounds)>1 else None
     fit=[s for s in stops if split is not None and s['round']<split]
     holdout=[s for s in stops if split is not None and s['round']>=split]
@@ -71,8 +64,9 @@ def audit(path):
         gun=CATALOG.get(shot['weapon'])
         expected=clock_ticks(gun['interval']) if gun else None
         clocks.append(dict(shot,expected_catalog_ticks=expected,matched=expected==shot['observed_interval_ticks']))
-    return {'schema':'fpslab.real-log-audit.v1','source_file':path.name,'decoded_file_sha256':digest.hexdigest(),
-        'metadata':metadata,'integrity':{'passed':integrity,'decision_rows':count,'raw_bytes':size,'sha256':rowhash.hexdigest()},
+    return {'schema':'fpslab.real-log-audit.v1','source_file':path.name,'decoded_file_sha256':validation['decoded_file_sha256'],
+        'metadata':metadata,'integrity':{'passed':validation['passed'],'decision_rows':validation['rows'],
+            'raw_bytes':validation['raw_bytes'],'sha256':validation['sha256'],'errors':validation['errors']},
         'fault_decisions':faults,'coverage':{'round_indices':sorted(rounds),'actions':dict(actions),'sound_types':dict(sounds),
             'distinct_shots':len(clocks),'observed_reload_endpoints':len(reloads),'observed_switch_endpoints':len(switches)},
         'shot_clock_check':{'checks':clocks,'matched':sum(c['matched'] for c in clocks),'total':len(clocks),
@@ -99,12 +93,12 @@ def audit_combat(events_path,frames_path):
     """
     from .combat import armor_damage
     events_path,frames_path=Path(events_path),Path(frames_path)
-    events=[json.loads(s) for s in events_path.open()]
+    events=[json.loads(s) for s in events_path.open(encoding='utf-8')]
     fires={(e['match_tick'],e['player']):e for e in events if e.get('type')=='fire'}
     hits=[e for e in events if e.get('type')=='hit' and e.get('kind')=='bullet']
     checks=[];excluded=collections.Counter();cache={};previous=None
     opener=gzip.open if frames_path.suffix=='.gz' else open
-    with opener(frames_path,'rt') as frames:
+    with opener(frames_path,'rt',encoding='utf-8') as frames:
         following=json.loads(next(frames,'null'))
         for hit in hits:
             while following and following['match_tick']<hit['match_tick']:

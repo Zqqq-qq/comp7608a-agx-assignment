@@ -1,0 +1,116 @@
+{
+  "schema": "fpslab.review-fix-evidence.v1",
+  "date": "2026-11-15",
+  "base_commit": "f3e0160f92999605d23f82b349133d251197e0b6",
+  "parent_diff_scope": "UTF-8, snapshot key portability, process pipe I/O, strict export validation and review docs; not physics/agent changes",
+  "windows_patch": {
+    "author": "HowseaonLink",
+    "source_review": "https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/25#pullrequestreview-5909420875",
+    "patch_sha256": "b6c2a70ed5998222b241f6ca9cf3525300d53a0165399449001ae93a656fe6ef",
+    "applied_cleanly_to_base": true,
+    "windows_before_after": "Reported by HowseaonLink; not independently run by Codex on Windows."
+  },
+  "source_files": [
+    {
+      "path": "tools/fpslab/fpslab/maps.py",
+      "sha256": "4f5202ba6bfce159b7d323ec6e4c9c010fbb592212fca2b0ed34188d844ff522"
+    },
+    {
+      "path": "tools/fpslab/fpslab/runner.py",
+      "sha256": "102616cc24238059b9d3b5e12a229f25b5725089aa0bba68daf39011600b8501"
+    },
+    {
+      "path": "tools/fpslab/fpslab/runtime.py",
+      "sha256": "d577f7f94661cb50b4100b8d57d67f5ab24ff5cfe547815693ded314ade26b7a"
+    },
+    {
+      "path": "tools/fpslab/fpslab/calibration.py",
+      "sha256": "ce9ab25abe92949370bdc69c6fb861031c433aaf1babbbd5dee4e5a21ffffafa"
+    },
+    {
+      "path": "tools/fpslab/fpslab/training.py",
+      "sha256": "f1ce89104c97e5176e47f426117737cd3f64ea76943f4dd3bb0836199d1444bb"
+    },
+    {
+      "path": "tools/fpslab/lab.py",
+      "sha256": "e5b25f861c087e5e2b580c234fa31fbf35d0c600aa926d9ca506b633d5a3c36c"
+    },
+    {
+      "path": "tools/fpslab/server.py",
+      "sha256": "eab0a8de0e0a28be41a16556b85e0cfcb011839aedece2f627c2be237c4d3fad"
+    },
+    {
+      "path": "tools/fpslab/tests/test_exports_portability.py",
+      "sha256": "115b8b5c7510f991884e28acb2029d47761d5beeaeaf06b06f0d5160d6ec7fe3"
+    },
+    {
+      "path": ".github/workflows/fpslab.yml",
+      "sha256": "7e340e53150ed3bd6b0d19aea8e81734f5ac831c1c27c90dcaf023d7ac63a4d6"
+    }
+  ],
+  "unchanged_against_base": [
+    "tools/fpslab/fpslab/engine.py",
+    "tools/fpslab/fpslab/combat.py",
+    "tools/fpslab/fpslab/utilities.py",
+    "tools/fpslab/agents/official_v2.py",
+    "tools/fpslab/agents/peer_how_v31.py",
+    "tools/fpslab/data/maps/fps-borgo.mapdata.json",
+    "tools/fpslab/data/maps/fps-dust2.mapdata.json",
+    "tools/fpslab/data/maps/fps-mirage.mapdata.json",
+    "tools/fpslab/data/maps/fps-molo.mapdata.json",
+    "tools/fpslab/data/maps/fps-nevaio.mapdata.json"
+  ],
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.16"
+  },
+  "unit_tests": {
+    "command": "python3 -X warn_default_encoding -W error::EncodingWarning -m unittest discover -s tests -v",
+    "passed": 84,
+    "failed": 0,
+    "new_methods": 15,
+    "seconds": 1.175
+  },
+  "local_quick_match": {
+    "map": "dust2",
+    "seed": 43,
+    "preset": "quick",
+    "status": "completed",
+    "round_wins": [
+      2,
+      2
+    ],
+    "faults": 0,
+    "wall_seconds": 14.996,
+    "seat_export_rows": 2936,
+    "valid_exports": 10,
+    "total_exports": 10,
+    "raw_outputs": "Temporary local run; only summary retained, not a reproducibility performance dataset."
+  },
+  "existing_real_export": {
+    "source": "Zqqq-qq previously provided training-e85b7249-0252-45be-a90f-05fc6e67d5fb.jsonl",
+    "decoded_file_sha256": "fb1342b46c7808883763afa42c552177022e14f61f1637e504d1f57a25082ac5",
+    "rows": 29287,
+    "decision_raw_bytes": 100774520,
+    "decision_sha256": "12d3a7fc2a5faedff59760075db9db3a485f52750ea970375c2570d43bcc0dd5",
+    "strict_verify_and_audit_passed": true,
+    "newly_downloaded": false,
+    "raw_log_committed": false
+  },
+  "ci": {
+    "matrix": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "python": "3.11",
+    "new_remote_result": "pending until actual workflow run; Mac success does not imply Windows/Linux pass"
+  },
+  "boundaries": {
+    "new_agx_matches": false,
+    "trained_model": false,
+    "agx_deployment": false,
+    "official_engine_conformance": false,
+    "general_os_security_sandbox": false
+  }
+}
