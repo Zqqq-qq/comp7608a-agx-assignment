@@ -59,8 +59,9 @@
 - 再把 `launch_acceleration_limit_g` 从 1.2 提到 1.6（配合 `mu_scale=1.2, mux=1.0, rpm_max=13000`）：最优 **10.91 m / 46.9 m / −1.43 m/s**；继续提高会变成非物理参数，且横向最大值仍在 47 m 量级。
 - 强制真实挡位后（`launch=1.6, mu_scale=1.2, mux=1.0, rpm_max=13000`）4 局：**9.57 / 10.48 / 6.78 / 12.82 m，均值 9.91 m**。
 - **81 组轴荷/刚度搜索**（`mu_f/mu_r=1.0–1.2` × `k_f/k_r=0.9–1.1`）找到更优组合：**`mu_f=mu_r=1.2, k_f=1.1, k_r=0.9`** + launch=1.6 + 强制挡位，4 局 5 s 为 **1.68 / 2.24 / 1.84 / 4.13 m，均值 2.48 m**，全部进入 7–10 m 目标。
-- **留出段验证**：同一 tune 的 5–10 s 为 4.72 / 4.82 / 14.76 / 13.50 m，10–15 s 为 23.98 / 16.89 / 51.72 / 6.09 m；**第一段 5 s 达标，但长程仍会漂移**，不能把整场回放当可信。
-- 结论：**parkland 前 5 s 纵向 gate 通过（均值 2.48 m）**；长程/整场仍需分段重锚或更完整模型，端到端 BC/RL 仍不启动。
+- **连续回放**：同一 tune 的 5–10 s 为 4.72 / 4.82 / 14.76 / 13.50 m，10–15 s 为 23.98 / 16.89 / 51.72 / 6.09 m；**不重锚的连续长程会漂移**。
+- **5 s 重锚窗口**（每段用真实 `observation.self` 重置，再回放 5 s）：4 局在 0/5/10 s 三个窗口的均值为 **1.08–6.39 m**，全部 ≤7–10 m；这说明可以按“5 s 短程 + 真实重锚”使用，而不是整场连续回放。
+- 结论：**parkland 5 s 重锚窗口纵向 gate 通过（全部 ≤6.4 m）**；整场连续回放仍需分段重锚或更完整模型，端到端 BC/RL 仍不启动。
 
 ### 4.2 highland 起跑弯边界
 
@@ -108,15 +109,15 @@ Ran 6 tests ... OK
 - **可用**：highland 起跑弯的定性复现、crossover/parkland 前 5 s 的短程趋势、赛道几何/设计装载。
 - **highland 起跑修复已有候选**：-0.2 转向偏置（15 个决策/起跑窗口）让 3 局 qualifying 全部不出界；race 仍需平台验证。
 - **crossover 原因已确定**：3 局都在 s≈5421.2–5421.5、n≈4.53–4.58、v=0、brake=1 撞墙/损伤；无出界、无接触；修法候选是 `s≈5350–5450` 保持 `|n|≤4.0`。
-- **纵向 practical gate**：4 局 5 s 均值 **2.48 m**（1.68 / 2.24 / 1.84 / 4.13），全部进入 7–10 m 目标；但 5–10 s 仍 4.72–14.76 m，长程未稳定。
-- **Gate 状态（可执行口径）**：G1 highland qualifying 不出界 = pass；G2 parkland 4 局 5 s 均值 ≤10 m = pass（2.48）；G3 crossover 原因+候选修法 = 诊断 pass，平台未验证；G4 pit 兜底 = pass。**端到端 BC/RL 仍不启动**（长程漂移），但可以开始“规则+参数搜索”的候选筛选。
+- **纵向 practical gate**：4 局 5 s 均值 **2.48 m**；按 5 s 重锚窗口，0/5/10 s 各段均值 **1.08–6.39 m**，全部进入 7–10 m；连续 5–10 s 不重锚仍 4.72–14.76 m。
+- **Gate 状态（可执行口径）**：G1 highland qualifying 不出界 = pass；G2 parkland 5 s 重锚窗口全部 ≤10 m = pass；G3 crossover 原因+候选修法 = 诊断 pass，平台未验证；G4 pit 兜底 = pass。**端到端 BC/RL 仍不启动**（整场连续漂移），但可以开始“规则+参数搜索 + 5 s 窗口评估”的候选筛选。
 - parkland 四局无进站但末段 wet；干地必须接入 `pit_strategy.py` 的兜底进站。
 
 ## 6. 下一步（更新）
 
 1. **highland 起跑**：把 `start_assist.py` 接入候选，平台先验 qualifying；race 模型在 s≈6976 发散，必须平台 A/B，不能只信 sim。
 2. **crossover 墙**：在候选里加 `s≈5350–5450` 的 `|n|≤4.0` 横向边距，平台验证是否避免 s≈5421 撞墙；这是当前最直接的 DNF 修法。
-3. **纵向**：第一段 5 s 已到 2.48 m；下一步解决 5–10 s 漂移（分段重锚/轮胎温度/长程状态校准），不能只用前 5 s 的 tune 跑整场。
+3. **纵向**：按 5 s 重锚窗口已全部 ≤6.4 m；下一步解决不重锚的连续漂移（轮胎温度/长程状态/分段重锚策略），不能只用前 5 s 的 tune 跑整场。
 4. **parkland**：把 `pit_strategy.py` 接入候选；干地两种干胎兜底，湿战可继续无进站。
 5. **训练**：先做规则+参数搜索（无需 BC/RL），用平台 A/B 验证；只有 sim2real 相关性稳定后，再做小模型 BC/RL。
 
@@ -125,7 +126,7 @@ Ran 6 tests ... OK
 - `matches_summary.json`、`matches.csv`、`validation_results.json`：10 局摘要与设计/赛道检查。
 - `replay_early.json`：前 5 s 回放误差。
 - `replay_results.json`：全程回放与首次出界位置。
-- `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`、`calibration_force_gear.json`、`calibration_axle.json`、`holdout_axle.json`：shift/抓地/launch/轴荷/留出段校准。
+- `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`、`calibration_force_gear.json`、`calibration_axle.json`、`holdout_axle.json`、`holdout_reanchor.json`：shift/抓地/launch/轴荷/连续与 5 s 重锚校准。
 - `highland_boundary.json`、`highland_control_scan.json`：起跑边界与转向偏置扫描。
 - `crossover_frames.json`：3 局 frames 的撞墙/损伤摘要（原始 frames 不入库）。
 - `pit_strategy.py`、`test_pit_strategy.py`：干地两种干胎兜底与 6 个单测。
