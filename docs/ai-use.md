@@ -44,7 +44,7 @@
 ## A006：FPS 接敌/感知问题的诊断与 CUDA 可行性评估
 
 - 日期、成员、工具：2026-11-15，HowseaonLink，DSH（DeepSeek Harness）
-- 输入：本人 2 场真实 `training.jsonl`（合计 71,208 条决策）、18 场公开 `events`/`static`、平台 `GET /api/openapi.json` 与三个官方包的实际字节、FPS Lab PR #25 head `f3e0160`
+- 输入：本人 2 场真实 `training.jsonl`（合计 71,779 条决策；按两场的 `export_complete` footer 重核：46,142 + 25,637）、18 场公开 `events`/`static`、平台 `GET /api/openapi.json` 与三个官方包的实际字节、FPS Lab PR #25 head `f3e0160`
 - AI 建议：
   1. 把「0 开火 / 0 伤害」定位到「全场最近可见敌人 23.07 m / 28.40 m、`visible` 非空仅 0.6%」，据此建议先修接敌/感知分支，而不是继续调枪械参数；
   2. FPS Lab 的性能剖析显示约 90% 时间在 `sight`/`prism_hit`（视线遮挡），建议先做 numpy 向量化后端、再考虑 CUDA，并要求与 CPU 参考逐事件对拍；
