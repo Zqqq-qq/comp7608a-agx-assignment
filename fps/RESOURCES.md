@@ -9,10 +9,11 @@
 | FPS 本地优化工具包 | [agx-fps-kit.zip](https://agx.cool/docs/schema/kits/agx-fps-kit.zip) | 示例策略、地图数据、日志标定、近似搜索和打包示例 |
 | FPS 地图与本地优化 | [fps.html](https://agx.cool/docs/schema/maps/fps.html) | 五张地图可视化，逐图下载 JSON、NPZ、SVG、PNG |
 
-两处本次均返回 HTTP 200。工具包为 763,453 B，SHA-256：
-`829210ffdeb345e90efb5d846e02027b14b588d2e813b44ae66b0bfe48ee1aac`。
+两处本次均返回 HTTP 200。**2026-11-13 快照**：工具包 763,453 B，SHA-256 `829210ffdeb345e90efb5d846e02027b14b588d2e813b44ae66b0bfe48ee1aac`。
 
-这是本次下载快照的身份，不保证以后同一 URL 的字节不变；再次下载应记日期与 hash。网页也可能更新，不把可变网址当成固定版本。
+**2026-11-15 复核：该包已更新** —— 764,016 B，SHA-256 `98e6d977efcfb2a51683c555c96c7d25061c73531d13effe3c4f77d34297de5c`；逐文件比对见 [平台资料复核](../docs/platform-resync-20261115.md)：五张地图与 `agent/agent.py` 的 hash 未变，变化在 README/SKILL/calibrate/sim/tools。
+
+同一 URL 的字节会变，引用时必须带下载日期与 hash，不把可变网址当成固定版本。
 
 ## 包里有什么？
 
