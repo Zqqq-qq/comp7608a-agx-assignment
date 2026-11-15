@@ -58,3 +58,5 @@ Zqqq-qq 明确要求上传源码、汇总 PR23 FPS Lab 信息并单开 PR、成�
 ## A-FPSLAB-REVIEW-FIX-20261115：处理同伴Windows与日志校验意见
 
 HowseaonLink在PR #25独立发现并给出Windows编码/路径补丁、Windows before/after测试；Zqqq-qq要求继续处理#25，Codex在Mac采用其补丁并补全UTF-8入口/几何快照路径，共用严格日志解析器，修复Windows不支持selector管道的问题，增加15个回归测试方法及Ubuntu/Windows CI。Mac共84/84通过、一场Dust2 quick十席0故障且导出严格校验通过、既有29,287行真实日志复查通过；无新的AGX比赛、训练或物理改善结论。具体来源/数据与未验范围见docs/fpslab/review-fixes-20261115.md。采纳同伴修法并保留归属；未直接采用“低可见率已证明全部输因”或“可立即开始RL”的推断。How报告已有两场私有日志，Codex尚未取得，数据与数量核对待补。新版Windows/Linux结果及全员确认待完成，不自批/不合并。
+
+本轮后续CI反例：7814bc3的Ubuntu通过，Windows一项CLI测试因中文metadata打印到旧编码stdout失败（run43691946422）；Codex补stdout UTF-8并用cp1252子进程固定复现，Mac84项再通过。保留失败，不以第一轮Mac成功推定跨平台成功，最终CI另查。

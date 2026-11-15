@@ -6,6 +6,7 @@ import itertools
 import json
 import math
 import statistics
+import sys
 import uuid
 from pathlib import Path
 from fpslab.maps import ROOT
@@ -71,6 +72,10 @@ def search(args):
 
 
 def main():
+    # JSON stdout is UTF-8 even when Windows console/redirected pipes default
+    # to a legacy encoding. File I/O encoding alone does not cover print().
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     r=sub.add_parser('run');r.add_argument('--map',default='arena');r.add_argument('--seed',type=int,default=42)
     r.add_argument('--preset',choices=['quick','standard'],default='quick');r.add_argument('--team0',default='baseline');r.add_argument('--team1',default='cautious')

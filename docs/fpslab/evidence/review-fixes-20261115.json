@@ -33,7 +33,7 @@
     },
     {
       "path": "tools/fpslab/lab.py",
-      "sha256": "e5b25f861c087e5e2b580c234fa31fbf35d0c600aa926d9ca506b633d5a3c36c"
+      "sha256": "7d1427547ddf0c3f1dae1ad5f2d84076ef56343f1b67d08ac592e228a0608547"
     },
     {
       "path": "tools/fpslab/server.py",
@@ -41,7 +41,7 @@
     },
     {
       "path": "tools/fpslab/tests/test_exports_portability.py",
-      "sha256": "115b8b5c7510f991884e28acb2029d47761d5beeaeaf06b06f0d5160d6ec7fe3"
+      "sha256": "2761caf87dce3f91e8dc0ca8c50e4e264cd2444d249a2ad00507a5b02f682b00"
     },
     {
       "path": ".github/workflows/fpslab.yml",
@@ -70,7 +70,8 @@
     "passed": 84,
     "failed": 0,
     "new_methods": 15,
-    "seconds": 1.175
+    "seconds": 1.175,
+    "stdout_fix_regression": "84/84 pass on Mac with CLI subprocesses forced to cp1252"
   },
   "local_quick_match": {
     "map": "dust2",
@@ -104,7 +105,16 @@
       "windows-latest"
     ],
     "python": "3.11",
-    "new_remote_result": "pending until actual workflow run; Mac success does not imply Windows/Linux pass"
+    "new_remote_result": "pending stdout-fix run; first failure retained",
+    "first_run": {
+      "commit": "7814bc34767c2c96ed6942c905218d3872f9ce1a",
+      "run_id": 43691946422,
+      "ubuntu": "success",
+      "windows": "failure",
+      "windows_tests_passed": 83,
+      "windows_errors": 1,
+      "cause": "CLI prints non-ASCII metadata to legacy-encoded stdout; fixed by explicit UTF-8 stdout and forced-cp1252 subprocess regression."
+    }
   },
   "boundaries": {
     "new_agx_matches": false,

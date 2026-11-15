@@ -3,6 +3,7 @@ import copy
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
@@ -148,7 +149,10 @@ class ExportChecks(unittest.TestCase):
                 args = [sys.executable, str(ROOT / 'lab.py'), command, str(p)]
                 output = Path(folder) / (command + '.json')
                 if command != 'verify': args.extend(['--output', str(output)])
-                result = subprocess.run(args, capture_output=True, timeout=15)
+                # Reproduce Windows JSON stdout failure on any host, rather
+                # than relying on the test runner's default locale.
+                env = dict(os.environ, PYTHONIOENCODING='cp1252')
+                result = subprocess.run(args, capture_output=True, timeout=15, env=env)
                 self.assertEqual(result.returncode, 1, result.stderr)
                 report = json.loads(result.stdout if command == 'verify' else output.read_bytes())
                 check = report if command == 'verify' else report['integrity' if command == 'audit' else 'validation']

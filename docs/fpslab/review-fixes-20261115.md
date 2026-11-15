@@ -21,6 +21,8 @@
 - 对 Zqqq-qq 此前提供的既有真实日志重新执行 verify/audit：29,287条决策、100,774,520决策原始字节，完整性通过；18个已观察武器时钟记录可继续分析。没有下载新对局、重拟合物理或训练。原始日志未入Git，文件身份在证据清单。
 - CI增加 Ubuntu/Windows matrix，关闭UTF-8模式并启用默认编码告警检查；尚无本次远端CI结果前不得称两平台已通过。Windows cp936路径另有本地注入测试，不能把它说成这台Mac真的运行了Windows。
 
+首次远端CI（commit `7814bc3`，[run 43691946422](https://github.com/Zqqq-qq/comp7608a-agx-assignment/actions/runs/43691946422)）：Ubuntu通过；Windows 83项通过、1项CLI测试错误。定位到包含中文metadata的JSON打印到非UTF-8 stdout会编码失败，导致没有JSON输出；已补命令行stdout显式UTF-8，并在所有主机强制cp1252输出环境复现该回归。保留此失败，新提交的Windows/Ubuntu最终状态另以实际run为准。
+
 HowseaonLink 报告 Windows 旧69项在补丁后通过及一场完整本地演示，这些贡献与其报告保留；本次还增加了共享解析与管道修复，因此仍请其对最新提交复验，不能把旧补丁的测试当成本次全部代码的Windows验收。
 
 ## 同伴新数据与后续边界
