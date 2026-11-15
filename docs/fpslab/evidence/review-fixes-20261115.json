@@ -105,7 +105,7 @@
       "windows-latest"
     ],
     "python": "3.11",
-    "new_remote_result": "pending stdout-fix run; first failure retained",
+    "new_remote_result": "success",
     "first_run": {
       "commit": "7814bc34767c2c96ed6942c905218d3872f9ce1a",
       "run_id": 43691946422,
@@ -114,6 +114,16 @@
       "windows_tests_passed": 83,
       "windows_errors": 1,
       "cause": "CLI prints non-ASCII metadata to legacy-encoded stdout; fixed by explicit UTF-8 stdout and forced-cp1252 subprocess regression."
+    },
+    "successful_run": {
+      "tested_commit": "a4eba6386330dc2c837f90aa1dbc067272408241",
+      "run_id": 43692497757,
+      "url": "https://github.com/Zqqq-qq/comp7608a-agx-assignment/actions/runs/43692497757",
+      "windows_job": 132745896329,
+      "ubuntu_job": 132745896570,
+      "windows": "success",
+      "ubuntu": "success",
+      "scope": "84 local regression tests; not AGX conformance, Windows GUI or GPU validation"
     }
   },
   "boundaries": {
