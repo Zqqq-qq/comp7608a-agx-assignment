@@ -15,3 +15,6 @@
 - CSV 摘要的 notes 可填 event_id、版本清单相对路径；同一版本跨账号参赛时分别记录。
 - 补录须写真实补录时间、可核实的原发生时间与来源，不倒填成当时已经记录。
 - 详见 [留痕指南](../docs/recordkeeping.md)。
+
+| r004-v4-result-20261115-01 | 2026-11-15T12:00:09Z 开始；qualifying 192.87 s 处 | racing / bcc44669-5482-4b79-afec-6c5a1be3cf30 / QiuQiu-xuan | QiuQiu-xuan / DSH | 正式对局结果：qualifying retired/damage | [R003](R003-candidate-v2.md) | `6aa147ef4bce9d9b171c062e3c8cd99f2bf15f34f21ccac4b7970e4f9a790826` | submission `e95ce555-f02f-4cb7-8f05-a0061a006437` / version v4 `e8b67ae0-0bfb-412d-af18-409d1c3b74c8` | crossover s=5421.3、n=4.53、v=0、damage；unclassified；position 5；v4 边距不足 | 由 [R004](R004-crossover-v5.md) 的 v5 取代 |
+| r004-v5-20261115-01 | 2026-11-15T12:30:45Z（上传；北京时间 20:30:45） | racing / rsi-racing-4.4 / QiuQiu-xuan | QiuQiu-xuan / DSH | 上传 + 准入通过 | [R004](R004-crossover-v5.md) | `55c6f7367c6c9a09ca17ff653315fc2be7cbcb4572a1dee62f714a3bb9dbc0dc` | submission `2cb2e66a-b39e-430f-a185-46e1e7c62035` / version v5 `16500f0e-56a0-4670-adc9-c9c511e9b2e6` | 准入 passed；平台页面称新对局使用最新上传；首场待确认 | — |
