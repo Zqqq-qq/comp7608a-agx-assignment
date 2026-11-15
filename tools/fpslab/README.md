@@ -87,6 +87,8 @@ python3 lab.py verify /绝对路径/training.jsonl
 
 ## 验证与后续
 
+公开第三方参考见 [cs2-web 对照与 AGX 校准边界](../../docs/fpslab/cs2-web-reference.md)。历史文档指向的提交只作来源线索和局部算法对照，不是完整官方引擎；当前实现仍需用 AGX 真实对局逐项校准，本次没有复制该项目代码或资产。
+
 ```sh
 python3 -m unittest discover -s tests -v
 ```

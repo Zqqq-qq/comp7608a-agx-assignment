@@ -62,3 +62,4 @@
 | 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
 
 | 2026-11-15 | Zqqq-qq（上传/拆PR/十场要求）；Codex 协助 | 导入 FPS Lab 0.3 实现/测试/来源与 PR23 FPS 历史，汇总运行/边界/十场模板；69项本地测试通过，未导入赛车实现或私有日志、未变更 AGX 版本，审阅待完成 | A-FPSLAB-IMPORT-20261115；docs/fpslab/README.md；tools/fpslab/IMPORT_MANIFEST.json | FPS 同伴优先，跨游戏方法同步全组 |
+| 2026-11-15 | Zqqq-qq（提供参考、明确数据校准要求）；Codex 协助 | 核对 cs2-web 固定提交与历史/现行 AGX 文档差异，新增模块对照、来源hash及复用边界；未移植、未训练或新增比赛结果，待同伴审阅 | PR #25；A-FPSLAB-CS2-REFERENCE-20261115；docs/fpslab/cs2-web-reference.md | HowseaonLink、Jun040504，确认待回复 |
