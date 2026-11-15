@@ -200,7 +200,7 @@ if p['team'] == attack_team or position_visible:
 
 - 平台文档：[FPS 开发指南](https://agx.cool/docs/agent/fps.zh.md)（observation / action 契约）
 - 官方工具包：`agx-fps-kit.zip` → `agent/agent.py`、`sim/optimize.py`、`tools/pack.py`、`tools/read_map.py`、`calibrate/fit.py`
-- 工具包身份与差异：[平台资料复核](platform-resync-20261115.md)（PR #26）
-- 本地近似实现：`tools/fpslab`（PR #25）
-- 本人对局记录：[F002](experiments/F002.md)、[逐场索引](experiments/MATCHES.md)（PR #27）
+- 工具包身份与差异：[PR #26 平台资料复核](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/26)（文档 `docs/platform-resync-20261115.md`，**该 PR 合并后才在仓库路径可用**）
+- 本地近似实现：[PR #25 FPS Lab](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/25)（`tools/fpslab`，**该 PR 合并后才在仓库路径可用**）
+- 本人对局记录：[PR #27 留痕补录](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/27)（含 F002 与逐场索引，**该 PR 合并后才在仓库路径可用**）
 - 取数接口：`GET /api/v1/python-submissions/recordings/{match_id}/{static|events|frames}`、`GET /api/v1/python-submissions/jobs/{job_id}/training.jsonl?seat=N`
