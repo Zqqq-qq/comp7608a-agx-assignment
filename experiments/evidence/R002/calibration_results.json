@@ -1,0 +1,650 @@
+{
+ "base": {
+  "mean_xy": 15.914339623317096,
+  "max_xy": 46.33988997014705,
+  "mean_dv": -6.356988774148232,
+  "max_abs_dv": 9.34908705969719
+ },
+ "best": [
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  }
+ ],
+ "all": [
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 13000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.651839695216042,
+   "max_xy": 46.72705637166368,
+   "mean_dv": -6.156774995163333,
+   "max_abs_dv": 9.314444444122522
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 14000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.830244634204,
+   "max_xy": 46.38929489303968,
+   "mean_dv": -6.293720384861622,
+   "max_abs_dv": 9.260413600260378
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.0,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.02,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.05,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 15000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 10
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 15
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  },
+  {
+   "tune": {
+    "shift_up_thr": 0.1,
+    "rpm_max": 16000.0,
+    "shift_interval_ticks": 20
+   },
+   "mean_xy": 15.914339623317096,
+   "max_xy": 46.33988997014705,
+   "mean_dv": -6.356988774148232,
+   "max_abs_dv": 9.34908705969719
+  }
+ ]
+}

@@ -1,0 +1,2390 @@
+[
+ {
+  "id": "32b25c03-afcb-492d-8927-0d38437839fe",
+  "track": "highland",
+  "track_len": 6999.367280545016,
+  "seat": 7,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.15,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": false,
+   "lap_time_s": null,
+   "reason": "off_track"
+  },
+  "finished": null,
+  "retired": {
+   "reason": "damage",
+   "lap": 0
+  },
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [
+   {
+    "reason": "off_track",
+    "s": 6591.071085376403
+   },
+   {
+    "reason": "off_track",
+    "s": 63.1499616062084
+   }
+  ],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6
+   }
+  ],
+  "grid": {
+   "order": [
+    1,
+    4,
+    5,
+    0,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "72ebc899-a889-435a-9cc4-4043ace8359a",
+  "track": "crossover",
+  "track_len": 5803.166698722436,
+  "seat": 5,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.55,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": false,
+   "lap_time_s": null,
+   "reason": "retired"
+  },
+  "finished": null,
+  "retired": {
+   "reason": "damage",
+   "lap": 0
+  },
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.299972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.150069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.649972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.8002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.550069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.799972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.6002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.600069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.949972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.4002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.55,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.850069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.1994
+   }
+  ],
+  "grid": {
+   "order": [
+    6,
+    8,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "49fbc7a5-92bc-449d-bc0a-40e05bfd0cda",
+  "track": "parkland",
+  "track_len": 5795.843091436305,
+  "seat": 2,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": true,
+   "lap_time_s": 104.23345,
+   "reason": null
+  },
+  "finished": {
+   "position": 5,
+   "total_time_s": 523.932,
+   "lap": 4
+  },
+  "retired": null,
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.549972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.6002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.250069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.9994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.749972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.150069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.7994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.399972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.8002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.300069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.799972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.6002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.949972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.4002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.350069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   }
+  ],
+  "grid": {
+   "order": [
+    0,
+    8,
+    2,
+    7,
+    1,
+    9,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "9dac20e7-be91-4201-bee9-09aa945a7bbd",
+  "track": "highland",
+  "track_len": 6999.367280545016,
+  "seat": 2,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.15,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": false,
+   "lap_time_s": null,
+   "reason": "off_track"
+  },
+  "finished": null,
+  "retired": {
+   "reason": "damage",
+   "lap": 0
+  },
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [
+   {
+    "reason": "off_track",
+    "s": 6591.080201868289
+   },
+   {
+    "reason": "off_track",
+    "s": 63.64387795568215
+   }
+  ],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.749972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.15,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   }
+  ],
+  "grid": {
+   "order": [
+    8,
+    0,
+    4,
+    6,
+    3,
+    7,
+    1,
+    2,
+    5,
+    9
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "9fff6350-c8ba-4e00-8a75-9dad242de111",
+  "track": "parkland",
+  "track_len": 5795.843091436305,
+  "seat": 2,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": true,
+   "lap_time_s": 105.263952,
+   "reason": null
+  },
+  "finished": {
+   "position": 5,
+   "total_time_s": 470.594,
+   "lap": 4
+  },
+  "retired": null,
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [
+   {
+    "reason": "contact",
+    "s": 1166.2508770535787
+   },
+   {
+    "reason": "contact",
+    "s": 2662.4989140017933
+   }
+  ],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.299972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.299972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.6002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.200069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.699972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.4002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.600069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.849972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.2002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.650069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.899972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.8002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   }
+  ],
+  "grid": {
+   "order": [
+    5,
+    0,
+    6,
+    4,
+    9,
+    2,
+    7,
+    3,
+    8,
+    1
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "b4b3f3e0-1514-4819-94c8-dea00ed9022a",
+  "track": "crossover",
+  "track_len": 5803.166698722436,
+  "seat": 3,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": false,
+   "lap_time_s": null,
+   "reason": "retired"
+  },
+  "finished": null,
+  "retired": {
+   "reason": "damage",
+   "lap": 0
+  },
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.299972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.150069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.7994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.399972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.8002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.300069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.799972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.6002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.600069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.849972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.2002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.450069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.949972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.4002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.850069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.1994
+   }
+  ],
+  "grid": {
+   "order": [
+    2,
+    4,
+    9,
+    0,
+    6,
+    5,
+    8,
+    1,
+    3,
+    7
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "7a0d7def-4383-4dcc-89f6-a88f10eba168",
+  "track": "highland",
+  "track_len": 6999.367280545016,
+  "seat": 3,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": false,
+   "lap_time_s": null,
+   "reason": "off_track"
+  },
+  "finished": null,
+  "retired": {
+   "reason": "damage",
+   "lap": 0
+  },
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [
+   {
+    "reason": "off_track",
+    "s": 6591.119801076718
+   },
+   {
+    "reason": "off_track",
+    "s": 63.0612662984535
+   }
+  ],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.150069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.7994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.399972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.8002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.300069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.549972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.6002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.450069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.699972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.4002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.600069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.900069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.900069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.949972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.4002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.850069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.200069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.3994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.449972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.4002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.250069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.9994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.300069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.549972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.6002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.450069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   }
+  ],
+  "grid": {
+   "order": [
+    9,
+    0,
+    1,
+    6,
+    2,
+    7,
+    8,
+    3,
+    4,
+    5
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "295b5393-e34a-430c-9336-355250d425a7",
+  "track": "parkland",
+  "track_len": 5795.843091436305,
+  "seat": 4,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": true,
+   "lap_time_s": 114.322822,
+   "reason": null
+  },
+  "finished": {
+   "position": 5,
+   "total_time_s": 503.029,
+   "lap": 4
+  },
+  "retired": null,
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.200069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.3994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.449972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.4002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.350069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.500069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.9994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.849972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.2002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.750069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.9994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.900069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.600069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.1994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.900069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   }
+  ],
+  "grid": {
+   "order": [
+    1,
+    5,
+    0,
+    9,
+    3,
+    4,
+    7,
+    2,
+    8,
+    6
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "7cb3ab23-73f5-4039-9f7e-a670f7213a53",
+  "track": "crossover",
+  "track_len": 5803.166698722436,
+  "seat": 5,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": false,
+   "lap_time_s": null,
+   "reason": "retired"
+  },
+  "finished": null,
+  "retired": {
+   "reason": "damage",
+   "lap": 0
+  },
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.150069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.899972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.8002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.900069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.949972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.4002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.750069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.9994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.949972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.4002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   }
+  ],
+  "grid": {
+   "order": [
+    8,
+    1,
+    2,
+    7,
+    4,
+    0,
+    3,
+    5,
+    6,
+    9
+   ]
+  },
+  "car_count": 10
+ },
+ {
+  "id": "c3ce138c-e7d6-49b8-9c41-0f48ed6adfec",
+  "track": "parkland",
+  "track_len": 5795.843091436305,
+  "seat": 3,
+  "design": {
+   "front_wing": 20.0,
+   "rear_wing": 22.0,
+   "ride_height_mm": [
+    40.0,
+    75.0
+   ],
+   "ballast_kg": 40.0,
+   "weight_front_pct": 45.0,
+   "gear_ratios": [
+    4.1,
+    2.95,
+    2.3,
+    1.9,
+    1.62,
+    1.38,
+    1.18,
+    1.0
+   ],
+   "final_drive": 5.4,
+   "brake_bias_front_pct": 59.0,
+   "radiator_opening": 0.7,
+   "fuel_load_kg": 12.0,
+   "ers_harvest_level": 5,
+   "start_compound": "soft"
+  },
+  "forecast": {
+   "condition": "dry",
+   "rain_probability": 0.35,
+   "rain_intensity": 0.0,
+   "track_wetness": 0.0,
+   "air_temp_c": 24.0,
+   "track_temp_c": 30.0
+  },
+  "qualifying": {
+   "valid": true,
+   "lap_time_s": 101.139543,
+   "reason": null
+  },
+  "finished": {
+   "position": 2,
+   "total_time_s": 495.867,
+   "lap": 4
+  },
+  "retired": null,
+  "pit_entries": [],
+  "pit_exits": [],
+  "incidents": [],
+  "weather_changes": [
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.249972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 28.0002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.049972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.6002
+   },
+   {
+    "condition": "dry",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 6.9e-05,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.9994
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.050069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 29.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.5,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.499972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 26.0002
+   },
+   {
+    "condition": "damp",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.300069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 27.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.500069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 25.9994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.799972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.6002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.900069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.7994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.800069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 23.5994
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.0,
+    "track_wetness": 0.999972,
+    "air_temp_c": 24.0,
+    "track_temp_c": 22.0002
+   },
+   {
+    "condition": "wet",
+    "rain_probability": 0.35,
+    "rain_intensity": 0.5,
+    "track_wetness": 0.700069,
+    "air_temp_c": 24.0,
+    "track_temp_c": 24.3994
+   }
+  ],
+  "grid": {
+   "order": [
+    2,
+    9,
+    3,
+    4,
+    8,
+    7,
+    0,
+    5,
+    6,
+    1
+   ]
+  },
+  "car_count": 10
+ }
+]

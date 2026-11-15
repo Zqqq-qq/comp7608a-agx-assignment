@@ -1,0 +1,11 @@
+id,date,track,seat,q_valid,q_lap_s,q_reason,race_pos,race_total_s,retired,incidents,wet_start,wet_end,pits
+32b25c03-afcb-492d-8927-0d38437839fe,2026-11-15 08:00Z,highland,7,False,,off_track,,,damage,off_track@6591.1; off_track@63.1,0.0,0.05,0
+72ebc899-a889-435a-9cc4-4043ace8359a,2026-11-15 06:00Z,crossover,5,False,,retired,,,damage,,0.0,0.85,0
+49fbc7a5-92bc-449d-bc0a-40e05bfd0cda,2026-11-15 04:00Z,parkland,2,True,104.23345,,5,523.932,,,0.0,0.5,0
+9dac20e7-be91-4201-bee9-09aa945a7bbd,2026-11-15 02:00Z,highland,2,False,,off_track,,,damage,off_track@6591.1; off_track@63.6,0.0,0.25,0
+9fff6350-c8ba-4e00-8a75-9dad242de111,2026-11-15 00:00Z,parkland,2,True,105.263952,,5,470.594,,contact@1166.3; contact@2662.5,0.0,0.8,0
+b4b3f3e0-1514-4819-94c8-dea00ed9022a,2026-11-14 22:00Z,crossover,3,False,,retired,,,damage,,0.0,0.85,0
+7a0d7def-4383-4dcc-89f6-a88f10eba168,2026-11-14 20:21Z,highland,3,False,,off_track,,,damage,off_track@6591.1; off_track@63.1,0.0,0.5,0
+295b5393-e34a-430c-9336-355250d425a7,2026-11-14 18:00Z,parkland,4,True,114.322822,,5,503.029,,,0.0,1.0,0
+7cb3ab23-73f5-4039-9f7e-a670f7213a53,2026-11-14 16:00Z,crossover,5,False,,retired,,,damage,,0.0,0.5,0
+c3ce138c-e7d6-49b8-9c41-0f48ed6adfec,2026-11-14 14:00Z,parkland,3,True,101.139543,,2,495.867,,,0.0,0.7,0

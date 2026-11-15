@@ -1,0 +1,40 @@
+{
+ "note": "4 parkland logs, first 150 decisions; mu_scale=1.2, mux=1.0, rpm_max=13000; REG launch limit varied",
+ "rows": [
+  {
+   "launch_g": 1.2,
+   "mean_xy": 13.54,
+   "max_xy": 51.7,
+   "mean_dv": -2.44,
+   "max_dv": 4.8
+  },
+  {
+   "launch_g": 1.3,
+   "mean_xy": 12.73,
+   "max_xy": 50.2,
+   "mean_dv": -2.05,
+   "max_dv": 4.0
+  },
+  {
+   "launch_g": 1.4,
+   "mean_xy": 12.05,
+   "max_xy": 49.3,
+   "mean_dv": -1.79,
+   "max_dv": 3.5
+  },
+  {
+   "launch_g": 1.5,
+   "mean_xy": 11.45,
+   "max_xy": 48.2,
+   "mean_dv": -1.58,
+   "max_dv": 3.0
+  },
+  {
+   "launch_g": 1.6,
+   "mean_xy": 10.91,
+   "max_xy": 46.9,
+   "mean_dv": -1.43,
+   "max_dv": 2.8
+  }
+ ]
+}
