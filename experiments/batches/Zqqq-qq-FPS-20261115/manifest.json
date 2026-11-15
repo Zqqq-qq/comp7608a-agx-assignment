@@ -1,0 +1,2328 @@
+{
+  "schema": "agx.team.archive.v1",
+  "generated_at": "2026-11-15T11:51:22.810808+00:00",
+  "account": "Zqqq-qq",
+  "scope": "FPS only; user explicitly selected FPS; snapshot of ended matches, not ongoing monitoring",
+  "snapshot_at": "2026-11-15T11:23:47.221016+00:00",
+  "match_list_url": "https://agx.cool/api/v1/matches?competition_id=2a97f94f-816a-52b7-b4b8-5925db160245&q=Zqqq-qq&limit=100&offset=0&include_test_period=true",
+  "match_list_total": 20,
+  "match_list_returned": 20,
+  "storage": {
+    "location": "/Users/sschy/Documents/Codex/AGX-data-archive/Zqqq-qq/2026-11-15",
+    "access": "local account owner only (archive directory mode 0700); not a team cloud URL",
+    "retrieve": "Zqqq-qq can provide requested match directories to authorized FPS teammates via an agreed restricted transfer; public recordings can also be fetched at listed URLs. Other accounts cannot export this owner private training log.",
+    "backup": "No off-device backup/cloud sharing has been performed; local durable archive only."
+  },
+  "summary": {
+    "ended_matches": 20,
+    "non_voided": 19,
+    "voided": 1,
+    "test_period_non_voided": 10,
+    "rated_period_non_voided": 9,
+    "public_files": 60,
+    "training_files": 20,
+    "all_files_passed": true,
+    "training_decisions": 678491,
+    "raw_data_bytes": 2850884525,
+    "maps": {
+      "borgo-r3-v54": 6,
+      "nevaio-r3-v54": 4,
+      "mirage-cs2-v54": 5,
+      "dust2-cs2-v54": 2,
+      "molo-r3-v54": 3
+    },
+    "batches": {
+      "diagnostic-voided": 1,
+      "Zqqq-qq-FPS-B001": 10,
+      "Zqqq-qq-FPS-B002": 9
+    }
+  },
+  "validator": {
+    "source_commit": "d486629a34ae4c200f264fbdb5b31c15e6cd1e70",
+    "source_path": "tools/fpslab/fpslab/training.py",
+    "scope": "JSONL structure, seat binding, job identity, decision footer rows/raw bytes/SHA-256 and seat calls; not full engine/metadata authenticity/strategy quality."
+  },
+  "versions": [
+    {
+      "platform_number": 3,
+      "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+      "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip",
+      "download_original_name": "agent.zip",
+      "bytes": 3017,
+      "sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "files": [
+        {
+          "name": "agent.py",
+          "bytes": 9299,
+          "sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5"
+        }
+      ],
+      "zip_crc_bad": null,
+      "access": "owner UI version-history download",
+      "retrieved_at": "2026-11-15T11:28:25.026988+00:00"
+    },
+    {
+      "platform_number": 2,
+      "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+      "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip",
+      "download_original_name": "agent (1).zip",
+      "bytes": 3017,
+      "sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "files": [
+        {
+          "name": "agent.py",
+          "bytes": 9299,
+          "sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5"
+        }
+      ],
+      "zip_crc_bad": null,
+      "access": "owner UI version-history download",
+      "retrieved_at": "2026-11-15T11:28:25.027785+00:00"
+    },
+    {
+      "platform_number": 1,
+      "bundle_id": "4ad7af30-fd04-4c09-944e-611b89f2931f",
+      "path": "versions/b9257e663eb16b307c4c6d258a17d5f5d9e64ea25d2e2c711354b30384c03f46/agent (2).zip",
+      "download_original_name": "agent (2).zip",
+      "bytes": 510,
+      "sha256": "b9257e663eb16b307c4c6d258a17d5f5d9e64ea25d2e2c711354b30384c03f46",
+      "files": [
+        {
+          "name": "agent.py",
+          "bytes": 396,
+          "sha256": "10f850947c22aea31b1d4d3b8fba1788e6f69bb7318a471e9b471598a72f6550"
+        }
+      ],
+      "zip_crc_bad": null,
+      "access": "owner UI version-history download",
+      "retrieved_at": "2026-11-15T11:28:25.028274+00:00"
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "a38adc19-a75b-4c5d-b6c6-252087de7b9e",
+      "created_at": "2026-11-13T12:00:01.570853+00:00",
+      "finished_at": "2026-11-13T12:17:25.991778+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 0,
+      "seat_ui_1_based": 1,
+      "team_initial": 0,
+      "map": "borgo-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": true,
+      "void_reason": "platform_terminated",
+      "outcome": "voided",
+      "round_wins_team_order": [
+        2,
+        13
+      ],
+      "round_wins_source": "public-events.match_end",
+      "rating_change": null,
+      "batch": "diagnostic-voided",
+      "platform_version_id": "580fb7c6-1bea-49ae-9b8a-69049b5448db",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "b9257e663eb16b307c4c6d258a17d5f5d9e64ea25d2e2c711354b30384c03f46",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 1,
+          "bundle_id": "4ad7af30-fd04-4c09-944e-611b89f2931f",
+          "path": "versions/b9257e663eb16b307c4c6d258a17d5f5d9e64ea25d2e2c711354b30384c03f46/agent (2).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "a38adc19-a75b-4c5d-b6c6-252087de7b9e",
+          "kind": "static",
+          "path": "matches/a38adc19-a75b-4c5d-b6c6-252087de7b9e/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+          "retrieved_at": "2026-11-15T11:29:48.454826+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a38adc19-a75b-4c5d-b6c6-252087de7b9e/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "a38adc19-a75b-4c5d-b6c6-252087de7b9e",
+          "kind": "events",
+          "path": "matches/a38adc19-a75b-4c5d-b6c6-252087de7b9e/public-events.jsonl",
+          "rows": 2697,
+          "passed": true,
+          "errors": [],
+          "bytes": 896985,
+          "sha256": "6a42ad0c1c5c1e80240d7c5570149c26d525fa817fcb5f97c6efbd2ee25ef2e1",
+          "retrieved_at": "2026-11-15T11:29:50.656507+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a38adc19-a75b-4c5d-b6c6-252087de7b9e/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "a38adc19-a75b-4c5d-b6c6-252087de7b9e",
+          "kind": "frames",
+          "path": "matches/a38adc19-a75b-4c5d-b6c6-252087de7b9e/public-frames.jsonl.gz",
+          "rows": 34025,
+          "passed": true,
+          "errors": [],
+          "bytes": 16877895,
+          "sha256": "a3fd0e4cbbeee4bd2993a565e61f796c4c96fb325752e2da53e592fdb3dbb60c",
+          "retrieved_at": "2026-11-15T11:30:06.288246+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a38adc19-a75b-4c5d-b6c6-252087de7b9e/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/a38adc19-a75b-4c5d-b6c6-252087de7b9e/training-a38adc19-a75b-4c5d-b6c6-252087de7b9e.jsonl",
+          "bytes": 82052126,
+          "sha256": "80dc2103cc4e100a1c732345f490f47b4ef240e5e6e7af5e70d8a579cd5e6a9a",
+          "rows": 28354,
+          "passed": true,
+          "decision_raw_bytes": 82051211,
+          "decision_sha256": "9ec6eaf4c9f481c8312d670690822c135ee23197280662ac6761c05aa39a2b27",
+          "retrieved_at": "2026-11-15T11:45:10.934127+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 0,
+        "hit_events": 0,
+        "hp_damage": 0,
+        "kills": 0,
+        "deaths": 6,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "411a8c40-111c-40f8-8b09-5ecea4247ae0",
+      "created_at": "2026-11-13T14:00:00.851328+00:00",
+      "finished_at": "2026-11-13T14:16:12.768252+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 9,
+      "seat_ui_1_based": 10,
+      "team_initial": 1,
+      "map": "nevaio-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        13,
+        3
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "411a8c40-111c-40f8-8b09-5ecea4247ae0",
+          "kind": "static",
+          "path": "matches/411a8c40-111c-40f8-8b09-5ecea4247ae0/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "retrieved_at": "2026-11-15T11:29:45.298418+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/411a8c40-111c-40f8-8b09-5ecea4247ae0/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "411a8c40-111c-40f8-8b09-5ecea4247ae0",
+          "kind": "events",
+          "path": "matches/411a8c40-111c-40f8-8b09-5ecea4247ae0/public-events.jsonl",
+          "rows": 4417,
+          "passed": true,
+          "errors": [],
+          "bytes": 1563189,
+          "sha256": "7f17cc6f1718a466d043e9a45f8cd7c4966e320b24cfdd704ccb198d1dd49d11",
+          "retrieved_at": "2026-11-15T11:29:48.067579+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/411a8c40-111c-40f8-8b09-5ecea4247ae0/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "411a8c40-111c-40f8-8b09-5ecea4247ae0",
+          "kind": "frames",
+          "path": "matches/411a8c40-111c-40f8-8b09-5ecea4247ae0/public-frames.jsonl.gz",
+          "rows": 38702,
+          "passed": true,
+          "errors": [],
+          "bytes": 30254877,
+          "sha256": "98db1ad8608caa4f9bac43c8d223452f3dbd8862ca73033338f9c1a1d0103182",
+          "retrieved_at": "2026-11-15T11:30:16.452828+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/411a8c40-111c-40f8-8b09-5ecea4247ae0/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/411a8c40-111c-40f8-8b09-5ecea4247ae0/training-411a8c40-111c-40f8-8b09-5ecea4247ae0.jsonl",
+          "bytes": 103349743,
+          "sha256": "561a66dadb31350584e29754f236d4f75444b07757bada797c106e2116d5d164",
+          "rows": 32251,
+          "passed": true,
+          "decision_raw_bytes": 103348827,
+          "decision_sha256": "960a6a9dc9f91d91bbf02233e8a4dd76c271bb4c92232f053708417d58fab060",
+          "retrieved_at": "2026-11-15T11:42:21.840203+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 90,
+        "hit_events": 74,
+        "hp_damage": 1884.8262774832453,
+        "kills": 16,
+        "deaths": 12,
+        "plant_starts": 2,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "a210a7bc-3654-4329-bc05-a1e1ccb713c9",
+      "created_at": "2026-11-13T16:00:00.989483+00:00",
+      "finished_at": "2026-11-13T16:21:16.668595+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 3,
+      "seat_ui_1_based": 4,
+      "team_initial": 0,
+      "map": "borgo-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        10,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "a210a7bc-3654-4329-bc05-a1e1ccb713c9",
+          "kind": "static",
+          "path": "matches/a210a7bc-3654-4329-bc05-a1e1ccb713c9/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+          "retrieved_at": "2026-11-15T11:29:35.053582+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a210a7bc-3654-4329-bc05-a1e1ccb713c9/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "a210a7bc-3654-4329-bc05-a1e1ccb713c9",
+          "kind": "events",
+          "path": "matches/a210a7bc-3654-4329-bc05-a1e1ccb713c9/public-events.jsonl",
+          "rows": 7644,
+          "passed": true,
+          "errors": [],
+          "bytes": 2495112,
+          "sha256": "4a82faac145b60876626d83ffee2fa3c9caa3a8ab874f44f5f66f193f40e83f7",
+          "retrieved_at": "2026-11-15T11:29:36.730642+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a210a7bc-3654-4329-bc05-a1e1ccb713c9/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "a210a7bc-3654-4329-bc05-a1e1ccb713c9",
+          "kind": "frames",
+          "path": "matches/a210a7bc-3654-4329-bc05-a1e1ccb713c9/public-frames.jsonl.gz",
+          "rows": 58472,
+          "passed": true,
+          "errors": [],
+          "bytes": 37660927,
+          "sha256": "c92c018a1b9782a264ff18237e864b83c787480708b2564be1a02ebe92671ff3",
+          "retrieved_at": "2026-11-15T11:30:05.617017+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a210a7bc-3654-4329-bc05-a1e1ccb713c9/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/a210a7bc-3654-4329-bc05-a1e1ccb713c9/training-a210a7bc-3654-4329-bc05-a1e1ccb713c9.jsonl",
+          "bytes": 158180228,
+          "sha256": "b1059d7910a4de81ecf494c090ed5272e6c5dadaa1d3920f401bca1fbbdf6535",
+          "rows": 48726,
+          "passed": true,
+          "decision_raw_bytes": 158179311,
+          "decision_sha256": "f3a7f09ebbf5c029b77e22ac03eea958d928ff3df144a75123092608c196e7dd",
+          "retrieved_at": "2026-11-15T11:42:15.399624+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 219,
+        "hit_events": 106,
+        "hp_damage": 3535.032787352662,
+        "kills": 28,
+        "deaths": 11,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "e85b7249-0252-45be-a90f-05fc6e67d5fb",
+      "created_at": "2026-11-13T18:00:01.700615+00:00",
+      "finished_at": "2026-11-13T18:13:20.887855+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 4,
+      "seat_ui_1_based": 5,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        13,
+        0
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "e85b7249-0252-45be-a90f-05fc6e67d5fb",
+          "kind": "static",
+          "path": "matches/e85b7249-0252-45be-a90f-05fc6e67d5fb/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 489297,
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "retrieved_at": "2026-11-15T11:29:25.471083+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/e85b7249-0252-45be-a90f-05fc6e67d5fb/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "e85b7249-0252-45be-a90f-05fc6e67d5fb",
+          "kind": "events",
+          "path": "matches/e85b7249-0252-45be-a90f-05fc6e67d5fb/public-events.jsonl",
+          "rows": 1618,
+          "passed": true,
+          "errors": [],
+          "bytes": 504726,
+          "sha256": "f0842692d106aae31fc4c72128ba98d2418a34fbb236ff05a1abdbfbe39cb112",
+          "retrieved_at": "2026-11-15T11:29:26.283958+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/e85b7249-0252-45be-a90f-05fc6e67d5fb/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "e85b7249-0252-45be-a90f-05fc6e67d5fb",
+          "kind": "frames",
+          "path": "matches/e85b7249-0252-45be-a90f-05fc6e67d5fb/public-frames.jsonl.gz",
+          "rows": 35146,
+          "passed": true,
+          "errors": [],
+          "bytes": 25631837,
+          "sha256": "bda6ca857af6e09132900cc5ef68c637c52649b9f62f37a136bc54e6f7d2406d",
+          "retrieved_at": "2026-11-15T11:29:46.759880+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/e85b7249-0252-45be-a90f-05fc6e67d5fb/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/e85b7249-0252-45be-a90f-05fc6e67d5fb/training-e85b7249-0252-45be-a90f-05fc6e67d5fb.jsonl",
+          "bytes": 100775436,
+          "sha256": "fb1342b46c7808883763afa42c552177022e14f61f1637e504d1f57a25082ac5",
+          "rows": 29287,
+          "passed": true,
+          "decision_raw_bytes": 100774520,
+          "decision_sha256": "12d3a7fc2a5faedff59760075db9db3a485f52750ea970375c2570d43bcc0dd5",
+          "retrieved_at": "2026-11-13T19:13:13.769743+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 18,
+        "hit_events": 17,
+        "hp_damage": 700.6518793985365,
+        "kills": 7,
+        "deaths": 4,
+        "plant_starts": 4,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "e85b7249 private log was supplied earlier and used in FPS Lab calibration; not independent heldout"
+    },
+    {
+      "match_id": "b2063163-239e-45a0-8ab9-3d1b07e43202",
+      "created_at": "2026-11-13T20:00:01.202683+00:00",
+      "finished_at": "2026-11-13T20:18:30.772277+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 2,
+      "seat_ui_1_based": 3,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        13,
+        2
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "b2063163-239e-45a0-8ab9-3d1b07e43202",
+          "kind": "static",
+          "path": "matches/b2063163-239e-45a0-8ab9-3d1b07e43202/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 489297,
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "retrieved_at": "2026-11-15T11:28:59.149909+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/b2063163-239e-45a0-8ab9-3d1b07e43202/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "b2063163-239e-45a0-8ab9-3d1b07e43202",
+          "kind": "events",
+          "path": "matches/b2063163-239e-45a0-8ab9-3d1b07e43202/public-events.jsonl",
+          "rows": 2221,
+          "passed": true,
+          "errors": [],
+          "bytes": 730920,
+          "sha256": "7e598be2269f50545e58e9aa7cc4b4874c3b376abf6b893c9f70d5bcba1718b3",
+          "retrieved_at": "2026-11-15T11:29:00.040322+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/b2063163-239e-45a0-8ab9-3d1b07e43202/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "b2063163-239e-45a0-8ab9-3d1b07e43202",
+          "kind": "frames",
+          "path": "matches/b2063163-239e-45a0-8ab9-3d1b07e43202/public-frames.jsonl.gz",
+          "rows": 44162,
+          "passed": true,
+          "errors": [],
+          "bytes": 30089504,
+          "sha256": "6d05ae734a4a89956b040afe412e2e8498fe9a917d8a174459c6ef9bf4cd4a9a",
+          "retrieved_at": "2026-11-15T11:29:34.240223+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/b2063163-239e-45a0-8ab9-3d1b07e43202/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/b2063163-239e-45a0-8ab9-3d1b07e43202/training-b2063163-239e-45a0-8ab9-3d1b07e43202.jsonl",
+          "bytes": 120897057,
+          "sha256": "7926b3158b58c5048de5433a553b7f196d5e56fc1dfcec5717eed6bbab2e6977",
+          "rows": 36801,
+          "passed": true,
+          "decision_raw_bytes": 120896141,
+          "decision_sha256": "4f129f7c66c3cab076e53b0e5f2c9717c79744f504ae0e4d8ed168edefaef18b",
+          "retrieved_at": "2026-11-15T11:40:56.476890+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 38,
+        "hit_events": 31,
+        "hp_damage": 886.9281556741448,
+        "kills": 8,
+        "deaths": 7,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "545311d9-03e9-4c56-ae11-bec46d5d180c",
+      "created_at": "2026-11-13T22:00:00.870515+00:00",
+      "finished_at": "2026-11-13T22:23:53.102618+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 1,
+      "seat_ui_1_based": 2,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        9,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "545311d9-03e9-4c56-ae11-bec46d5d180c",
+          "kind": "static",
+          "path": "matches/545311d9-03e9-4c56-ae11-bec46d5d180c/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 489297,
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "retrieved_at": "2026-11-15T11:28:53.148010+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/545311d9-03e9-4c56-ae11-bec46d5d180c/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "545311d9-03e9-4c56-ae11-bec46d5d180c",
+          "kind": "events",
+          "path": "matches/545311d9-03e9-4c56-ae11-bec46d5d180c/public-events.jsonl",
+          "rows": 3625,
+          "passed": true,
+          "errors": [],
+          "bytes": 1233790,
+          "sha256": "721c1edbf8598fbc00b1a814f658ba0778b2f99ac4c3a623a13e4e2b6208cff0",
+          "retrieved_at": "2026-11-15T11:28:54.819429+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/545311d9-03e9-4c56-ae11-bec46d5d180c/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "545311d9-03e9-4c56-ae11-bec46d5d180c",
+          "kind": "frames",
+          "path": "matches/545311d9-03e9-4c56-ae11-bec46d5d180c/public-frames.jsonl.gz",
+          "rows": 63930,
+          "passed": true,
+          "errors": [],
+          "bytes": 40142345,
+          "sha256": "f38d6de437f31edf3fc72376a94dfb764e2f6902bb1e374150ee9f9b9912fbcd",
+          "retrieved_at": "2026-11-15T11:29:44.526784+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/545311d9-03e9-4c56-ae11-bec46d5d180c/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/545311d9-03e9-4c56-ae11-bec46d5d180c/training-545311d9-03e9-4c56-ae11-bec46d5d180c.jsonl",
+          "bytes": 167264329,
+          "sha256": "2141e5ce24e013cb55a68340ce5b27cc2cac55c95f9307dfdc1f6223e370a808",
+          "rows": 53274,
+          "passed": true,
+          "decision_raw_bytes": 167263413,
+          "decision_sha256": "3ad71a02c1e74112a0f10aeeabf6cd5bad69feb8895ef7f8eba086f48c4a2192",
+          "retrieved_at": "2026-11-15T11:40:48.641435+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 104,
+        "hit_events": 53,
+        "hp_damage": 989.6434435242762,
+        "kills": 9,
+        "deaths": 12,
+        "plant_starts": 2,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "a3f0d48c-5ac5-4177-8bd0-b5b016cd8062",
+      "created_at": "2026-11-14T00:00:01.064546+00:00",
+      "finished_at": "2026-11-14T00:15:04.582430+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 3,
+      "seat_ui_1_based": 4,
+      "team_initial": 0,
+      "map": "nevaio-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        7,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "a3f0d48c-5ac5-4177-8bd0-b5b016cd8062",
+          "kind": "static",
+          "path": "matches/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "retrieved_at": "2026-11-15T11:28:40.257670+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "a3f0d48c-5ac5-4177-8bd0-b5b016cd8062",
+          "kind": "events",
+          "path": "matches/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/public-events.jsonl",
+          "rows": 5480,
+          "passed": true,
+          "errors": [],
+          "bytes": 1863760,
+          "sha256": "6ec29519d1325bb1fa91537364e5d3af768b39d04873a8b1a5fef69abc27b06b",
+          "retrieved_at": "2026-11-15T11:28:41.414558+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "a3f0d48c-5ac5-4177-8bd0-b5b016cd8062",
+          "kind": "frames",
+          "path": "matches/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/public-frames.jsonl.gz",
+          "rows": 38564,
+          "passed": true,
+          "errors": [],
+          "bytes": 39861068,
+          "sha256": "16de81b8d9b02992a50d8af6324ed3ff493f6712479d61ed6bf9b8d5903ed31e",
+          "retrieved_at": "2026-11-15T11:29:23.195975+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/a3f0d48c-5ac5-4177-8bd0-b5b016cd8062/training-a3f0d48c-5ac5-4177-8bd0-b5b016cd8062.jsonl",
+          "bytes": 99109929,
+          "sha256": "2efe5d4873dbb9c6eb4276bd1957adeaa38479588c3c22335aaf6fdacb0498fb",
+          "rows": 32136,
+          "passed": true,
+          "decision_raw_bytes": 99109014,
+          "decision_sha256": "54332c8b674aa791103f692d18f9681f29b72cbef9e57e2c074e75edba06f299",
+          "retrieved_at": "2026-11-15T11:40:42.890917+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 147,
+        "hit_events": 68,
+        "hp_damage": 2037.2535952698468,
+        "kills": 15,
+        "deaths": 14,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "4cb42000-98eb-4774-96ee-6241e6149a3e",
+      "created_at": "2026-11-14T02:00:01.325329+00:00",
+      "finished_at": "2026-11-14T02:15:29.380372+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 1,
+      "seat_ui_1_based": 2,
+      "team_initial": 0,
+      "map": "borgo-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        2,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "4cb42000-98eb-4774-96ee-6241e6149a3e",
+          "kind": "static",
+          "path": "matches/4cb42000-98eb-4774-96ee-6241e6149a3e/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+          "retrieved_at": "2026-11-15T11:28:25.669075+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/4cb42000-98eb-4774-96ee-6241e6149a3e/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "4cb42000-98eb-4774-96ee-6241e6149a3e",
+          "kind": "events",
+          "path": "matches/4cb42000-98eb-4774-96ee-6241e6149a3e/public-events.jsonl",
+          "rows": 3384,
+          "passed": true,
+          "errors": [],
+          "bytes": 1086787,
+          "sha256": "3265f738ef5e84ab0614f76aa18fdd97fab655d6a9cdf8f1b078d7fdb1082caa",
+          "retrieved_at": "2026-11-15T11:28:27.460181+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/4cb42000-98eb-4774-96ee-6241e6149a3e/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "4cb42000-98eb-4774-96ee-6241e6149a3e",
+          "kind": "frames",
+          "path": "matches/4cb42000-98eb-4774-96ee-6241e6149a3e/public-frames.jsonl.gz",
+          "rows": 41945,
+          "passed": true,
+          "errors": [],
+          "bytes": 28932118,
+          "sha256": "937fcda8624395c2c9166dce7fc0aebfc3652364287920613969a51961b2e9cf",
+          "retrieved_at": "2026-11-15T11:28:51.523916+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/4cb42000-98eb-4774-96ee-6241e6149a3e/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/4cb42000-98eb-4774-96ee-6241e6149a3e/training-4cb42000-98eb-4774-96ee-6241e6149a3e.jsonl",
+          "bytes": 108648409,
+          "sha256": "0de3bbc24686031fd5e17124e242f0800dd279dfe336193a6d95258b2bcc8c85",
+          "rows": 34953,
+          "passed": true,
+          "decision_raw_bytes": 108647493,
+          "decision_sha256": "447b320173ce498cfc0ab2f7b4b8a8688ecbfe92851dc87615be1e23b8906ffb",
+          "retrieved_at": "2026-11-15T11:39:02.007066+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 174,
+        "hit_events": 77,
+        "hp_damage": 2354.300126406138,
+        "kills": 16,
+        "deaths": 12,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "633b4a9d-c271-444b-9155-14f67e96aae0",
+      "created_at": "2026-11-14T04:00:01.332432+00:00",
+      "finished_at": "2026-11-14T04:17:55.072460+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 2,
+      "seat_ui_1_based": 3,
+      "team_initial": 0,
+      "map": "nevaio-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        10,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "633b4a9d-c271-444b-9155-14f67e96aae0",
+          "kind": "static",
+          "path": "matches/633b4a9d-c271-444b-9155-14f67e96aae0/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "retrieved_at": "2026-11-15T11:28:19.848155+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/633b4a9d-c271-444b-9155-14f67e96aae0/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "633b4a9d-c271-444b-9155-14f67e96aae0",
+          "kind": "events",
+          "path": "matches/633b4a9d-c271-444b-9155-14f67e96aae0/public-events.jsonl",
+          "rows": 5831,
+          "passed": true,
+          "errors": [],
+          "bytes": 1921326,
+          "sha256": "bfa82cc8ff07d3226b50a0e1fa1433c5464dfbfb99fadd353499ffc44ac8c071",
+          "retrieved_at": "2026-11-15T11:28:24.323902+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/633b4a9d-c271-444b-9155-14f67e96aae0/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "633b4a9d-c271-444b-9155-14f67e96aae0",
+          "kind": "frames",
+          "path": "matches/633b4a9d-c271-444b-9155-14f67e96aae0/public-frames.jsonl.gz",
+          "rows": 48156,
+          "passed": true,
+          "errors": [],
+          "bytes": 39254157,
+          "sha256": "b7f6de24b4210ab42fc22d71149c8e96e7fafd1091eca294e46909a467e5b25f",
+          "retrieved_at": "2026-11-15T11:28:58.133393+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/633b4a9d-c271-444b-9155-14f67e96aae0/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/633b4a9d-c271-444b-9155-14f67e96aae0/training-633b4a9d-c271-444b-9155-14f67e96aae0.jsonl",
+          "bytes": 131766786,
+          "sha256": "05f414cfe6f93dd699c35f46610d7aefb79cfba1b5b133b5c2cac7a58422bca5",
+          "rows": 40129,
+          "passed": true,
+          "decision_raw_bytes": 131765869,
+          "decision_sha256": "50a8c77b358d7de6ed29d5a252d04a42efe4085b4c20acf6f72577032552a196",
+          "retrieved_at": "2026-11-15T11:38:52.536756+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 226,
+        "hit_events": 105,
+        "hp_damage": 2826.9500266163827,
+        "kills": 22,
+        "deaths": 17,
+        "plant_starts": 2,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "1ca76bc1-7d09-44b7-93a9-613df17dfc29",
+      "created_at": "2026-11-14T06:00:01.700549+00:00",
+      "finished_at": "2026-11-14T06:13:57.769625+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 5,
+      "seat_ui_1_based": 6,
+      "team_initial": 1,
+      "map": "borgo-r3-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        13,
+        5
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "c18aa6e3-6a68-4cd3-9d2b-6fa612f0c4e0",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "1ca76bc1-7d09-44b7-93a9-613df17dfc29",
+          "kind": "static",
+          "path": "matches/1ca76bc1-7d09-44b7-93a9-613df17dfc29/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+          "retrieved_at": "2026-11-15T11:28:15.417582+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/1ca76bc1-7d09-44b7-93a9-613df17dfc29/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "1ca76bc1-7d09-44b7-93a9-613df17dfc29",
+          "kind": "events",
+          "path": "matches/1ca76bc1-7d09-44b7-93a9-613df17dfc29/public-events.jsonl",
+          "rows": 4454,
+          "passed": true,
+          "errors": [],
+          "bytes": 1549416,
+          "sha256": "bdb81ff1fc2370b2b8e536f9724027d5a1e93819bc6bf0efec5f7c059ace99b4",
+          "retrieved_at": "2026-11-15T11:28:18.917380+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/1ca76bc1-7d09-44b7-93a9-613df17dfc29/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "1ca76bc1-7d09-44b7-93a9-613df17dfc29",
+          "kind": "frames",
+          "path": "matches/1ca76bc1-7d09-44b7-93a9-613df17dfc29/public-frames.jsonl.gz",
+          "rows": 36644,
+          "passed": true,
+          "errors": [],
+          "bytes": 25875532,
+          "sha256": "132facdcb2d061898c24aa79221a74370821b213759eace5891a0cd6ecc11522",
+          "retrieved_at": "2026-11-15T11:28:38.495566+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/1ca76bc1-7d09-44b7-93a9-613df17dfc29/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/1ca76bc1-7d09-44b7-93a9-613df17dfc29/training-1ca76bc1-7d09-44b7-93a9-613df17dfc29.jsonl",
+          "bytes": 97897756,
+          "sha256": "54b4f9848bc5381591e987a43c2b7eb6299d45e40f9c2486074089fde7288f7a",
+          "rows": 30536,
+          "passed": true,
+          "decision_raw_bytes": 97896841,
+          "decision_sha256": "727eb21162494d1e1e72f2fe5fc2cce5b39f8da71d3da91218699425a5424d00",
+          "retrieved_at": "2026-11-15T11:44:11.156855+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 84,
+        "hit_events": 21,
+        "hp_damage": 550.4548078263634,
+        "kills": 3,
+        "deaths": 14,
+        "plant_starts": 0,
+        "defuse_starts": 1
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "dd6e3dc0-b29d-4731-b8c8-1949e42e6c67",
+      "created_at": "2026-11-14T10:00:02.497071+00:00",
+      "finished_at": "2026-11-14T10:20:06.027705+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 3,
+      "seat_ui_1_based": 4,
+      "team_initial": 0,
+      "map": "dust2-cs2-v54",
+      "status": "succeeded",
+      "test_period": true,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        13,
+        6
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": null,
+      "batch": "Zqqq-qq-FPS-B001",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "dd6e3dc0-b29d-4731-b8c8-1949e42e6c67",
+          "kind": "static",
+          "path": "matches/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 461959,
+          "sha256": "2f69d330ffb8caddc418801697a75b13e109f88fdfe6482ab57107d9a0b6bdec",
+          "retrieved_at": "2026-11-15T11:27:44.350446+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "dd6e3dc0-b29d-4731-b8c8-1949e42e6c67",
+          "kind": "events",
+          "path": "matches/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/public-events.jsonl",
+          "rows": 3333,
+          "passed": true,
+          "errors": [],
+          "bytes": 1030870,
+          "sha256": "376a68d52bc1f28189978d6e72c30286a61ee368a676088803831a8f6a6ff1dc",
+          "retrieved_at": "2026-11-15T11:27:46.195528+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "dd6e3dc0-b29d-4731-b8c8-1949e42e6c67",
+          "kind": "frames",
+          "path": "matches/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/public-frames.jsonl.gz",
+          "rows": 48623,
+          "passed": true,
+          "errors": [],
+          "bytes": 37314351,
+          "sha256": "5477e882ef6c9c2e6f2d35ab521b38747eb8e35cdee07f934049df84ac0b70f7",
+          "retrieved_at": "2026-11-15T11:28:25.219000+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/dd6e3dc0-b29d-4731-b8c8-1949e42e6c67/training-dd6e3dc0-b29d-4731-b8c8-1949e42e6c67.jsonl",
+          "bytes": 133839751,
+          "sha256": "4e6a8f4aff5444f2403df7d96772ef27900466c99a8968fa5b673e806169f173",
+          "rows": 40518,
+          "passed": true,
+          "decision_raw_bytes": 133838835,
+          "decision_sha256": "a5049f81ebb3282220bdb406da634f47d2d10a8bb3019db8284b74ef28570248",
+          "retrieved_at": "2026-11-15T11:36:47.458786+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 57,
+        "hit_events": 37,
+        "hp_damage": 882.2070689356656,
+        "kills": 9,
+        "deaths": 6,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "60915624-8ab5-42ab-8253-380436a8ad60",
+      "created_at": "2026-11-14T18:00:02.337038+00:00",
+      "finished_at": "2026-11-14T18:15:20.833508+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 2,
+      "seat_ui_1_based": 3,
+      "team_initial": 0,
+      "map": "borgo-r3-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        7,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1000.0,
+        "after": 988.302,
+        "delta": -11.697999999999979
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "60915624-8ab5-42ab-8253-380436a8ad60",
+          "kind": "static",
+          "path": "matches/60915624-8ab5-42ab-8253-380436a8ad60/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+          "retrieved_at": "2026-11-15T11:27:41.408006+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/60915624-8ab5-42ab-8253-380436a8ad60/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "60915624-8ab5-42ab-8253-380436a8ad60",
+          "kind": "events",
+          "path": "matches/60915624-8ab5-42ab-8253-380436a8ad60/public-events.jsonl",
+          "rows": 5031,
+          "passed": true,
+          "errors": [],
+          "bytes": 1589062,
+          "sha256": "785749da336eca0a75e1557cb744bbb96810010461f1567d92836a04673a1e15",
+          "retrieved_at": "2026-11-15T11:27:42.628966+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/60915624-8ab5-42ab-8253-380436a8ad60/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "60915624-8ab5-42ab-8253-380436a8ad60",
+          "kind": "frames",
+          "path": "matches/60915624-8ab5-42ab-8253-380436a8ad60/public-frames.jsonl.gz",
+          "rows": 34316,
+          "passed": true,
+          "errors": [],
+          "bytes": 32920399,
+          "sha256": "8febd5222f9206bd0beda356d02f20cd94d82910ccb5a4b4b04cd5262bec5ffa",
+          "retrieved_at": "2026-11-15T11:28:18.314960+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/60915624-8ab5-42ab-8253-380436a8ad60/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/60915624-8ab5-42ab-8253-380436a8ad60/training-60915624-8ab5-42ab-8253-380436a8ad60.jsonl",
+          "bytes": 92783789,
+          "sha256": "78b6827923a6e71cac25c2f1b110aa48c3b6444bce8b559a7db19e5d3a189170",
+          "rows": 28596,
+          "passed": true,
+          "decision_raw_bytes": 92782874,
+          "decision_sha256": "ebcd6963ed6109da60b75fea1b62e99a56d0d1a9c65d69d6835bf57321693cd0",
+          "retrieved_at": "2026-11-15T11:36:38.559933+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 31,
+        "hit_events": 22,
+        "hp_damage": 930.8756110871834,
+        "kills": 7,
+        "deaths": 13,
+        "plant_starts": 4,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "30ed85f6-e2f2-452b-a404-42252a97b0d6",
+      "created_at": "2026-11-14T20:00:01.627466+00:00",
+      "finished_at": "2026-11-14T20:16:45.837588+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 3,
+      "seat_ui_1_based": 4,
+      "team_initial": 0,
+      "map": "molo-r3-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        13,
+        7
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 988.302,
+        "after": 1052.664,
+        "delta": 64.36199999999997
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "30ed85f6-e2f2-452b-a404-42252a97b0d6",
+          "kind": "static",
+          "path": "matches/30ed85f6-e2f2-452b-a404-42252a97b0d6/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 23969,
+          "sha256": "d8ce573ea7cdc915d6cb297843c0f60984e671c8d17358301009ff93d387e9a9",
+          "retrieved_at": "2026-11-15T11:27:34.224950+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/30ed85f6-e2f2-452b-a404-42252a97b0d6/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "30ed85f6-e2f2-452b-a404-42252a97b0d6",
+          "kind": "events",
+          "path": "matches/30ed85f6-e2f2-452b-a404-42252a97b0d6/public-events.jsonl",
+          "rows": 5685,
+          "passed": true,
+          "errors": [],
+          "bytes": 2132103,
+          "sha256": "ddafccebcd90d854bd9b69772fe62368513f35ee34bb21a5d0681631f505b90f",
+          "retrieved_at": "2026-11-15T11:27:38.118801+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/30ed85f6-e2f2-452b-a404-42252a97b0d6/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "30ed85f6-e2f2-452b-a404-42252a97b0d6",
+          "kind": "frames",
+          "path": "matches/30ed85f6-e2f2-452b-a404-42252a97b0d6/public-frames.jsonl.gz",
+          "rows": 33894,
+          "passed": true,
+          "errors": [],
+          "bytes": 31806187,
+          "sha256": "2b138a5939dd4f00b240b8c2bfa692872194a3ad9df528bd53f4d3e22554bb4e",
+          "retrieved_at": "2026-11-15T11:28:14.804015+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/30ed85f6-e2f2-452b-a404-42252a97b0d6/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/30ed85f6-e2f2-452b-a404-42252a97b0d6/training-30ed85f6-e2f2-452b-a404-42252a97b0d6.jsonl",
+          "bytes": 94354794,
+          "sha256": "f87b3ade8ca647ed1286da2ede43af4c4feb496ef96d2622e6c35dab7153f4ad",
+          "rows": 28245,
+          "passed": true,
+          "decision_raw_bytes": 94353879,
+          "decision_sha256": "6880f6cc0247f301415442deaab815b2bd316e94548ca751e3ec45fd12d2b9f0",
+          "retrieved_at": "2026-11-15T11:34:43.520968+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 149,
+        "hit_events": 66,
+        "hp_damage": 1320.6072008994772,
+        "kills": 11,
+        "deaths": 11,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852",
+      "created_at": "2026-11-14T22:00:01.731050+00:00",
+      "finished_at": "2026-11-14T22:17:00.789368+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 8,
+      "seat_ui_1_based": 9,
+      "team_initial": 1,
+      "map": "borgo-r3-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        13,
+        5
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1052.664,
+        "after": 1041.842,
+        "delta": -10.821999999999889
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852",
+          "kind": "static",
+          "path": "matches/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+          "retrieved_at": "2026-11-15T11:26:59.445989+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852",
+          "kind": "events",
+          "path": "matches/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/public-events.jsonl",
+          "rows": 5357,
+          "passed": true,
+          "errors": [],
+          "bytes": 1861324,
+          "sha256": "0a081f7bb3e985df5e45fa14f23415da360cbbed72146c91dfb5d346bdbaa911",
+          "retrieved_at": "2026-11-15T11:27:05.848107+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852",
+          "kind": "frames",
+          "path": "matches/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/public-frames.jsonl.gz",
+          "rows": 35830,
+          "passed": true,
+          "errors": [],
+          "bytes": 35980960,
+          "sha256": "5f8d7be1e332f94fde90f56d780941f74a5fb7014ad63f6b6ce6371437ffb6a4",
+          "retrieved_at": "2026-11-15T11:27:43.184236+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852/training-c5c7a8f2-67df-4cf0-bdb5-0c71a3d61852.jsonl",
+          "bytes": 100544502,
+          "sha256": "b9a230ea32423cfe18594bd18a5c15889d940f3bdc3eb6938e4db89c6bb2dd0b",
+          "rows": 29858,
+          "passed": true,
+          "decision_raw_bytes": 100543586,
+          "decision_sha256": "932078784dc949bb9b4f0990b6e4db5a9aa228da191da3068169fd2fed7fdaf3",
+          "retrieved_at": "2026-11-15T11:34:39.696458+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 135,
+        "hit_events": 54,
+        "hp_damage": 2061.0897017286316,
+        "kills": 15,
+        "deaths": 13,
+        "plant_starts": 2,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "c91dd1ba-2e27-4cd9-99ec-edf97902b611",
+      "created_at": "2026-11-15T00:00:01.959982+00:00",
+      "finished_at": "2026-11-15T00:12:59.521042+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 4,
+      "seat_ui_1_based": 5,
+      "team_initial": 0,
+      "map": "nevaio-r3-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        13,
+        3
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1041.842,
+        "after": 1116.155,
+        "delta": 74.31299999999987
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "c91dd1ba-2e27-4cd9-99ec-edf97902b611",
+          "kind": "static",
+          "path": "matches/c91dd1ba-2e27-4cd9-99ec-edf97902b611/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "retrieved_at": "2026-11-15T11:26:56.211483+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/c91dd1ba-2e27-4cd9-99ec-edf97902b611/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "c91dd1ba-2e27-4cd9-99ec-edf97902b611",
+          "kind": "events",
+          "path": "matches/c91dd1ba-2e27-4cd9-99ec-edf97902b611/public-events.jsonl",
+          "rows": 4323,
+          "passed": true,
+          "errors": [],
+          "bytes": 1419547,
+          "sha256": "40878d25b127f60929d75eebe14ee62cd525cdab115694caf73929ab2a268bfb",
+          "retrieved_at": "2026-11-15T11:26:57.842789+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/c91dd1ba-2e27-4cd9-99ec-edf97902b611/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "c91dd1ba-2e27-4cd9-99ec-edf97902b611",
+          "kind": "frames",
+          "path": "matches/c91dd1ba-2e27-4cd9-99ec-edf97902b611/public-frames.jsonl.gz",
+          "rows": 28389,
+          "passed": true,
+          "errors": [],
+          "bytes": 31578665,
+          "sha256": "e92f89c3f5503ba55d0a54bdda1a98fb7b587b8b65c1ebac8993cd2b039ebc1b",
+          "retrieved_at": "2026-11-15T11:27:40.885137+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/c91dd1ba-2e27-4cd9-99ec-edf97902b611/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/c91dd1ba-2e27-4cd9-99ec-edf97902b611/training-c91dd1ba-2e27-4cd9-99ec-edf97902b611.jsonl",
+          "bytes": 80881092,
+          "sha256": "e2e701da47ee6834d58bc53497416d36fc18833b532e952c1960122a90f33fe6",
+          "rows": 23657,
+          "passed": true,
+          "decision_raw_bytes": 80880177,
+          "decision_sha256": "52a645176ae45ec01898a1f80a6e265a239ce44033b4da6748390314eac316f6",
+          "retrieved_at": "2026-11-15T11:33:19.389739+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 144,
+        "hit_events": 72,
+        "hp_damage": 2316.3843460511202,
+        "kills": 20,
+        "deaths": 5,
+        "plant_starts": 2,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f",
+      "created_at": "2026-11-15T02:00:01.946315+00:00",
+      "finished_at": "2026-11-15T02:17:48.937744+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 3,
+      "seat_ui_1_based": 4,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        13,
+        3
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1116.155,
+        "after": 1169.249,
+        "delta": 53.09400000000005
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f",
+          "kind": "static",
+          "path": "matches/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 489297,
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "retrieved_at": "2026-11-15T11:26:54.221514+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f",
+          "kind": "events",
+          "path": "matches/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/public-events.jsonl",
+          "rows": 2976,
+          "passed": true,
+          "errors": [],
+          "bytes": 966371,
+          "sha256": "08b9399daff0604ec712fde697dc3f96a23a74051725f83311f52add690efeb0",
+          "retrieved_at": "2026-11-15T11:26:55.730495+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f",
+          "kind": "frames",
+          "path": "matches/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/public-frames.jsonl.gz",
+          "rows": 36509,
+          "passed": true,
+          "errors": [],
+          "bytes": 27550968,
+          "sha256": "9c67f8374b01b7ed3df4706b40b489bcce43a934a3338bbccec951cd4c486739",
+          "retrieved_at": "2026-11-15T11:27:33.376492+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f/training-7c3a580f-3ad3-4e4f-a9a3-8fd212d0c80f.jsonl",
+          "bytes": 99341318,
+          "sha256": "300bda504faf690d4601d541617b8ecdce6d6e2bac75cfd01681b385422b9bd7",
+          "rows": 30424,
+          "passed": true,
+          "decision_raw_bytes": 99340403,
+          "decision_sha256": "0c202126193eb0b57352b7acc343b854be225c5989864d12da6f451724917524",
+          "retrieved_at": "2026-11-15T11:33:15.911895+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 32,
+        "hit_events": 17,
+        "hp_damage": 360.39265116541435,
+        "kills": 3,
+        "deaths": 5,
+        "plant_starts": 1,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "1d16a0e9-a446-452a-822c-f1de79b31676",
+      "created_at": "2026-11-15T04:00:02.202340+00:00",
+      "finished_at": "2026-11-15T04:13:34.074653+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 6,
+      "seat_ui_1_based": 7,
+      "team_initial": 1,
+      "map": "molo-r3-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        7,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1169.249,
+        "after": 1233.723,
+        "delta": 64.47399999999993
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "1d16a0e9-a446-452a-822c-f1de79b31676",
+          "kind": "static",
+          "path": "matches/1d16a0e9-a446-452a-822c-f1de79b31676/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 23969,
+          "sha256": "d8ce573ea7cdc915d6cb297843c0f60984e671c8d17358301009ff93d387e9a9",
+          "retrieved_at": "2026-11-15T11:26:40.610620+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/1d16a0e9-a446-452a-822c-f1de79b31676/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "1d16a0e9-a446-452a-822c-f1de79b31676",
+          "kind": "events",
+          "path": "matches/1d16a0e9-a446-452a-822c-f1de79b31676/public-events.jsonl",
+          "rows": 4911,
+          "passed": true,
+          "errors": [],
+          "bytes": 1596301,
+          "sha256": "223361d97b8c807c8d4c8a0b65b486a4c73613d046491e2a45597e3cba80d4f5",
+          "retrieved_at": "2026-11-15T11:26:46.145679+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/1d16a0e9-a446-452a-822c-f1de79b31676/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "1d16a0e9-a446-452a-822c-f1de79b31676",
+          "kind": "frames",
+          "path": "matches/1d16a0e9-a446-452a-822c-f1de79b31676/public-frames.jsonl.gz",
+          "rows": 28238,
+          "passed": true,
+          "errors": [],
+          "bytes": 23455936,
+          "sha256": "fcc5e02cf8ae9a0fd6a2e57ca62fcd971176daff02c2ababfe0a59bad69c49f4",
+          "retrieved_at": "2026-11-15T11:34:53.592681+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/1d16a0e9-a446-452a-822c-f1de79b31676/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/1d16a0e9-a446-452a-822c-f1de79b31676/training-1d16a0e9-a446-452a-822c-f1de79b31676.jsonl",
+          "bytes": 75046857,
+          "sha256": "ca6baf39bddb9f5f1c3aeeba56e02a67a42d86aba031b3b9ffda67704d0b0a45",
+          "rows": 23531,
+          "passed": true,
+          "decision_raw_bytes": 75045942,
+          "decision_sha256": "bdcfac9c830d2e82eb53005b5af62aa584cedab0e9e68c7290ee14470d8b30ab",
+          "retrieved_at": "2026-11-15T11:31:19.936042+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 172,
+        "hit_events": 109,
+        "hp_damage": 2557.396518639866,
+        "kills": 21,
+        "deaths": 12,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "d23bd822-b394-4d86-8dea-2f1e552e89f0",
+      "created_at": "2026-11-15T06:00:03.085755+00:00",
+      "finished_at": "2026-11-15T06:23:17.069386+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 5,
+      "seat_ui_1_based": 6,
+      "team_initial": 1,
+      "map": "mirage-cs2-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        5,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1233.723,
+        "after": 1292.313,
+        "delta": 58.590000000000146
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "d23bd822-b394-4d86-8dea-2f1e552e89f0",
+          "kind": "static",
+          "path": "matches/d23bd822-b394-4d86-8dea-2f1e552e89f0/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 489297,
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "retrieved_at": "2026-11-15T11:26:18.285426+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/d23bd822-b394-4d86-8dea-2f1e552e89f0/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "d23bd822-b394-4d86-8dea-2f1e552e89f0",
+          "kind": "events",
+          "path": "matches/d23bd822-b394-4d86-8dea-2f1e552e89f0/public-events.jsonl",
+          "rows": 3321,
+          "passed": true,
+          "errors": [],
+          "bytes": 982386,
+          "sha256": "17f65e5c3e020d0e9d171e1a28351b1accfa6b7aabb0ec90bad987b2727b6dbb",
+          "retrieved_at": "2026-11-15T11:26:19.779463+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/d23bd822-b394-4d86-8dea-2f1e552e89f0/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "d23bd822-b394-4d86-8dea-2f1e552e89f0",
+          "kind": "frames",
+          "path": "matches/d23bd822-b394-4d86-8dea-2f1e552e89f0/public-frames.jsonl.gz",
+          "rows": 46620,
+          "passed": true,
+          "errors": [],
+          "bytes": 34593263,
+          "sha256": "d16365f18a87a2daa5e6d1675f8913acf68cce9567a4e3e6d1d3b848508516de",
+          "retrieved_at": "2026-11-15T11:26:54.660243+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/d23bd822-b394-4d86-8dea-2f1e552e89f0/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/d23bd822-b394-4d86-8dea-2f1e552e89f0/training-d23bd822-b394-4d86-8dea-2f1e552e89f0.jsonl",
+          "bytes": 120039791,
+          "sha256": "4fbafb4177fa8355b2c2d092cd5014a6125e881573c8b42a49da119a8b7cf62c",
+          "rows": 38849,
+          "passed": true,
+          "decision_raw_bytes": 120038875,
+          "decision_sha256": "93414e6790a1bee8a46529e69eda70c26ac1637e0919a04d8b54f62533dc2b77",
+          "retrieved_at": "2026-11-15T11:33:06.987202+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 155,
+        "hit_events": 27,
+        "hp_damage": 670.6782619059944,
+        "kills": 5,
+        "deaths": 12,
+        "plant_starts": 1,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "da784f26-9ac5-4c07-b1d6-ad21795bb247",
+      "created_at": "2026-11-15T08:00:02.897363+00:00",
+      "finished_at": "2026-11-15T08:22:09.139182+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 5,
+      "seat_ui_1_based": 6,
+      "team_initial": 1,
+      "map": "dust2-cs2-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "loss",
+      "round_wins_team_order": [
+        13,
+        11
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1292.313,
+        "after": 1284.465,
+        "delta": -7.848000000000184
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "da784f26-9ac5-4c07-b1d6-ad21795bb247",
+          "kind": "static",
+          "path": "matches/da784f26-9ac5-4c07-b1d6-ad21795bb247/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 461959,
+          "sha256": "2f69d330ffb8caddc418801697a75b13e109f88fdfe6482ab57107d9a0b6bdec",
+          "retrieved_at": "2026-11-15T11:26:10.154339+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/da784f26-9ac5-4c07-b1d6-ad21795bb247/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "da784f26-9ac5-4c07-b1d6-ad21795bb247",
+          "kind": "events",
+          "path": "matches/da784f26-9ac5-4c07-b1d6-ad21795bb247/public-events.jsonl",
+          "rows": 4446,
+          "passed": true,
+          "errors": [],
+          "bytes": 1295669,
+          "sha256": "1456955c53a94bc10def7b0ef31dcc06495b8c9909de51d73b5a8ecf69072734",
+          "retrieved_at": "2026-11-15T11:26:13.680775+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/da784f26-9ac5-4c07-b1d6-ad21795bb247/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "da784f26-9ac5-4c07-b1d6-ad21795bb247",
+          "kind": "frames",
+          "path": "matches/da784f26-9ac5-4c07-b1d6-ad21795bb247/public-frames.jsonl.gz",
+          "rows": 51414,
+          "passed": true,
+          "errors": [],
+          "bytes": 36146490,
+          "sha256": "b0837be4b5ea0e3aa0cf3e6cec8b4b8014d6c73020b57a38f16b432c31ac2dff",
+          "retrieved_at": "2026-11-15T11:26:57.050273+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/da784f26-9ac5-4c07-b1d6-ad21795bb247/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/da784f26-9ac5-4c07-b1d6-ad21795bb247/training-da784f26-9ac5-4c07-b1d6-ad21795bb247.jsonl",
+          "bytes": 136571700,
+          "sha256": "7707c99e9371792e00f5645c9b2fd6ab4be7078c64a80d3c385c3f7f67ad9201",
+          "rows": 42844,
+          "passed": true,
+          "decision_raw_bytes": 136570783,
+          "decision_sha256": "b6513eb2876c5ffa9e69c7839c8ada2071737885c7224a7467f7dbde0bcb3ee6",
+          "retrieved_at": "2026-11-15T11:31:54.964793+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 177,
+        "hit_events": 120,
+        "hp_damage": 3625.9670829277707,
+        "kills": 25,
+        "deaths": 16,
+        "plant_starts": 1,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    },
+    {
+      "match_id": "9543b27d-5dd5-4543-8548-faa858f7c6bf",
+      "created_at": "2026-11-15T10:00:03.516606+00:00",
+      "finished_at": "2026-11-15T10:13:46.873232+00:00",
+      "game_id": "fps",
+      "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+      "account": "Zqqq-qq",
+      "seat_api_0_based": 6,
+      "seat_ui_1_based": 7,
+      "team_initial": 1,
+      "map": "molo-r3-v54",
+      "status": "succeeded",
+      "test_period": false,
+      "voided": false,
+      "void_reason": null,
+      "outcome": "win",
+      "round_wins_team_order": [
+        5,
+        13
+      ],
+      "round_wins_source": "matches.result",
+      "rating_change": {
+        "before": 1284.465,
+        "after": 1320.594,
+        "delta": 36.12900000000013
+      },
+      "batch": "Zqqq-qq-FPS-B002",
+      "platform_version_id": "0dbffec5-46c6-42a3-a292-713cc32ecc58",
+      "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+      "zip_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "version_evidence": "owner training metadata; SHA-256 equals archived ZIP bytes; metadata is not cryptographically authenticated",
+      "matching_downloaded_bundles": [
+        {
+          "number": 3,
+          "bundle_id": "a73962ed-b2cc-4131-b20e-a46b66e235fd",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent.zip"
+        },
+        {
+          "number": 2,
+          "bundle_id": "de7890a2-6de8-4238-ba32-9bf98721fdee",
+          "path": "versions/79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa/agent (1).zip"
+        }
+      ],
+      "bundle_uuid_per_match": "not inferred when same ZIP matches multiple bundles; version UUID above remains exact",
+      "files": [
+        {
+          "match_id": "9543b27d-5dd5-4543-8548-faa858f7c6bf",
+          "kind": "static",
+          "path": "matches/9543b27d-5dd5-4543-8548-faa858f7c6bf/public-static.jsonl",
+          "rows": 1,
+          "passed": true,
+          "errors": [],
+          "bytes": 23969,
+          "sha256": "d8ce573ea7cdc915d6cb297843c0f60984e671c8d17358301009ff93d387e9a9",
+          "retrieved_at": "2026-11-15T11:26:09.278003+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/9543b27d-5dd5-4543-8548-faa858f7c6bf/static",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-static.jsonl\""
+        },
+        {
+          "match_id": "9543b27d-5dd5-4543-8548-faa858f7c6bf",
+          "kind": "events",
+          "path": "matches/9543b27d-5dd5-4543-8548-faa858f7c6bf/public-events.jsonl",
+          "rows": 5008,
+          "passed": true,
+          "errors": [],
+          "bytes": 1746753,
+          "sha256": "c7759eb9028b403ef4f2c1ea514728e56358cbb0941de63fa1a7bb81dcb26631",
+          "retrieved_at": "2026-11-15T11:26:10.258698+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/9543b27d-5dd5-4543-8548-faa858f7c6bf/events",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-events.jsonl\""
+        },
+        {
+          "match_id": "9543b27d-5dd5-4543-8548-faa858f7c6bf",
+          "kind": "frames",
+          "path": "matches/9543b27d-5dd5-4543-8548-faa858f7c6bf/public-frames.jsonl.gz",
+          "rows": 30627,
+          "passed": true,
+          "errors": [],
+          "bytes": 29092534,
+          "sha256": "8160a230cd8473d12a6c3118a4930aa4a29801009c3b3794e061fa75d96616b8",
+          "retrieved_at": "2026-11-15T11:26:39.758619+00:00",
+          "url": "https://agx.cool/api/v1/python-submissions/recordings/9543b27d-5dd5-4543-8548-faa858f7c6bf/frames",
+          "access": "anonymous public recording",
+          "content_disposition": "attachment; filename=\"public-frames.jsonl.gz\""
+        },
+        {
+          "kind": "training",
+          "path": "matches/9543b27d-5dd5-4543-8548-faa858f7c6bf/training-9543b27d-5dd5-4543-8548-faa858f7c6bf.jsonl",
+          "bytes": 80315436,
+          "sha256": "5138bd951694c5e9aa569c0692b6dc89497baaf3d1ba27f6806c839c413c7af5",
+          "rows": 25522,
+          "passed": true,
+          "decision_raw_bytes": 80314521,
+          "decision_sha256": "5deef2f6d105029c957f77199c5c2596965d9ee5bc19319e813f93cbf3944e14",
+          "retrieved_at": "2026-11-15T11:27:07.801245+00:00",
+          "access": "owner signed-in UI download; local account owner only"
+        }
+      ],
+      "fault_decisions": 0,
+      "statistics": {
+        "fire_events": 87,
+        "hit_events": 32,
+        "hp_damage": 821.2728617429707,
+        "kills": 6,
+        "deaths": 10,
+        "plant_starts": 0,
+        "defuse_starts": 0
+      },
+      "dataset_split": "unassigned; prior analysis/calibration use must be checked before any heldout designation",
+      "known_prior_use": "not certified unused; check past investigations before assigning heldout"
+    }
+  ],
+  "known_failures_and_recovery": [
+    "1d16a0e9 public frames SSL EOF on first attempt; retry succeeded; previous failure retained in frames-download.json.",
+    "Browser export wait timeout observed for 60915624 and initial voided a38adc19; complete originals later obtained and validated.",
+    "Some first browser role=button detail locators did not match HTML summary; replaced with observed accessibility index/text; not a platform data-loss claim."
+  ],
+  "not_performed": [
+    "strategy changes",
+    "upload",
+    "version activation",
+    "training",
+    "simulator calibration on this new full batch",
+    "cloud upload or widening access",
+    "merging PRs"
+  ]
+}
