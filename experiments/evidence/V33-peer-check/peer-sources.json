@@ -1,0 +1,22 @@
+{
+  "peer_diagnosis": {
+    "pr": 33,
+    "head_commit": "66b34c719c11ec223f016729b007c726260261aa",
+    "path": "docs/fps-v31-diagnosis-and-ai-plan.md",
+    "sha256": "cfdcae8d58cb7de9d0fd07323525861daa0601f61e454f4845191ca34b428f7b",
+    "statistics": "Author-reported 14-match summary; raw private logs not accessed or independently recounted; most version identities are inferred. Hit/fire event ratio is not a validated unconditional accuracy estimate."
+  },
+  "peer_code": {
+    "commit": "16ca31b116569627bc0ca25e1ecab24e2b934035",
+    "path": "fps/agent/agent.py",
+    "sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+    "zip_path": "baselines/fps/python-agent-v31-141105.zip",
+    "zip_sha256": "33043ac85d63df69ac78fab5c574ef7ab6bf2c0b93be8a53c592088b7324d6c9"
+  },
+  "our_parent": {
+    "commit": "29d0e8cf403909e1fa815fc46e829788d2ef06b1",
+    "source_path": "fps/candidates/v3.3/agent.py",
+    "source_sha256": "bd8cfa0ad24582520d251b4729fd4c2993e391489c3dc31124108a7ab90df86d"
+  },
+  "data_scope": "Only own 19 nonvoid v2 archives for replay; peer published diagnosis and code for comparison, no peer private training data loaded."
+}

@@ -10,7 +10,8 @@ OUT=Path(sys.argv[2]).resolve()
 sys.path.insert(0,str(LAB))
 from fpslab.runner import run_match
 
-source=(ROOT/'fps/candidates/v3.3/agent.py').read_bytes()
+CANDIDATE=ROOT/(sys.argv[3] if len(sys.argv)>3 else 'fps/candidates/v3.3')
+source=(CANDIDATE/'agent.py').read_bytes()
 sha=hashlib.sha256(source).hexdigest();name='local-'+sha[:16]
 folder=LAB/'data/agents';folder.mkdir(parents=True,exist_ok=True)
 (folder/(name+'.py')).write_bytes(source)

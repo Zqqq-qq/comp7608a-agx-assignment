@@ -15,7 +15,8 @@ import time
 ROOT=Path(__file__).resolve().parents[2]
 ARCHIVE=Path(sys.argv[1])
 OUT=Path(sys.argv[2])
-spec=importlib.util.spec_from_file_location('candidate',ROOT/'fps/candidates/v3.3/agent.py')
+CANDIDATE=ROOT/(sys.argv[3] if len(sys.argv)>3 else 'fps/candidates/v3.3')
+spec=importlib.util.spec_from_file_location('candidate',CANDIDATE/'agent.py')
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 BASE='79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa'
 VARIANTS=['v2','v33']+['without_'+k for k in mod.CONFIG]
@@ -71,6 +72,6 @@ for match in manifest['matches']:
         if values:counts[variant]['sampled_p99_ns']=values[min(len(values)-1,int(len(values)*.99))]
     result={'match_id':match['match_id'],'training_sha256':next(f['sha256'] for f in match['files'] if f['kind']=='training'),'map':match['map'],'decisions':steps,'v2_recorded_action_mismatches':mismatch,'variants':{v:dict(c) for v,c in counts.items()},'errors':errors}
     matches.append(result)
-    OUT.write_text(json.dumps({'scope':'Fixed historical legal inputs; strategy execution/contract checks only, no engine state changes or win estimates','source_zip_sha256':BASE,'candidate_source_sha256':hashlib.sha256((ROOT/'fps/candidates/v3.3/agent.py').read_bytes()).hexdigest(),'matches':matches,'complete':False},ensure_ascii=False,indent=2))
+    OUT.write_text(json.dumps({'scope':'Fixed historical legal inputs; strategy execution/contract checks only, no engine state changes or win estimates','candidate_directory':str(CANDIDATE.relative_to(ROOT)),'source_zip_sha256':BASE,'candidate_source_sha256':hashlib.sha256((CANDIDATE/'agent.py').read_bytes()).hexdigest(),'matches':matches,'complete':False},ensure_ascii=False,indent=2))
     print(match['match_id'][:8],steps,'v2_mismatch',mismatch,'errors',sum(c.get('errors',0) for c in counts.values()),'v33_cpu_s',round(counts['v33']['strategy_cpu_ns']/1e9,4),flush=True)
 data=json.loads(OUT.read_text());data.update(complete=True,wall_s=time.time()-wall,variants=VARIANTS);OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2))

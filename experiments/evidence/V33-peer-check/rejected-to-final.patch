@@ -1,0 +1,17 @@
+--- rejected/changes.py
++++ final/changes.py
+@@ -188,11 +188,9 @@
+                 action.update(move_forward=0.0,
+                               move_right=PARAMS['combat_lateral']*direction,
+                               crouch=False)
+-                # Intentionally relocate between short aim windows at range.
+-                # During aim windows an aligned return shot is never suppressed
+-                # merely because velocity hasn't yet decayed (v3's old bug).
+-                if not close and not hurt and relocating:
+-                    action['fire']=False
++                # Keep aligned legal return-fire requests while relocating.
++                # A fixed strafe timer must not become another firing gate;
++                # engine movement spread still makes this a tradeoff to test.
+         # Do not suppress an aligned return shot solely because we're braking.
+         # Movement settles under engine friction; no fake counter-strafe model.
+         return action

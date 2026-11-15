@@ -1,0 +1,7 @@
+{
+  "scope": "Isolated python -I; one root agent.py only; init plus first three real legal observations; not AGX admission",
+  "zip_sha256": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+  "candidate_source_sha256": "5c094e8aeeff1a0d94fad448b9296b82d6fe4646de821cb7a0eaadd407d250ad",
+  "decision_calls": 3,
+  "passed": true
+}

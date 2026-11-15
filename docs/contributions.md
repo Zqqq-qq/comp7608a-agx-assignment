@@ -50,6 +50,8 @@
 
 ## 贡献日志
 
+2026-11-15，Zqqq-qq要求对照同伴v3.1/HowseaonLink诊断修正本人的v3.3；Codex核对代码与来源，补交火周期横移、受伤/忙碌响应和受限声音扫视，保留被拒绝禁火初稿与全量离线证据，另存v3.3.1冻结包并在PR #34迭代。HowseaonLink原有诊断贡献按[来源](../experiments/evidence/V33-peer-check/peer-sources.json)引用，未读取其私人日志或冒称由其编写本次候选。39项检查、八变体回放和五图本地兼容已执行；本人理解/同伴技术复核待确认，未上线、训练或合并。[完整记录](../experiments/F004-v33-offline.md)、[新版说明](../fps/candidates/v3.3.1/README.md)。
+
 2026-11-15，Zqqq-qq明确提出本人v2→v3.3的迭代需求；Codex完成本人19场轨迹诊断、规则核对、候选实现、29项合成检查、七种策略全量固定输入回放和五图短局兼容检查，保存被否决时钟门槛与测试输入错误，打包单文件ZIP供用户手动提交。本人及同伴理解/复核待确认，未代写人类贡献；未上传、启用、训练或合并。证据：[F004](../experiments/F004-v33-offline.md)、[版本清单](../experiments/versions/v3.3.json)、[完整说明](../fps/candidates/v3.3/README.md)。
 
 | 日期 | 成员 | 具体工作与判断 | commit/PR/实验/文档证据 | 协作对象 |
