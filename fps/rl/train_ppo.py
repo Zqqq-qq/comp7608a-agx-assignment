@@ -1,0 +1,199 @@
+"""PPO trainer for the FPS Lab env.
+
+Rollout collection runs on CPU in N worker processes; the policy update runs on the
+GPU (RTX 5060 Ti / sm_120). Nothing here touches AGX: every number is local.
+
+usage:
+  python train_ppo.py --updates 20 --workers 10 --episodes-per-worker 1
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+os.environ.setdefault("PYTHONPATH", str(HERE.parent / "pylibs"))
+
+ENV_CFG = dict(map_name="molo", win_target=3, live_seconds=45.0,
+               npc_pool=("official-v2", "baseline", "cautious"), terminate_on_death=True)
+
+
+def make_cfg(curriculum="full", duel_gap=6.0):
+    cfg = dict(ENV_CFG)
+    cfg["curriculum"] = curriculum
+    cfg["duel_gap"] = duel_gap
+    if curriculum == "duel":
+        cfg["win_target"] = 5
+    return cfg
+
+
+# ---------------------------------------------------------------- rollout worker
+def collect(args):
+    import sys as _sys
+    from pathlib import Path as _P
+    _sys.path.insert(0, str(_P(__file__).resolve().parent))
+    import numpy as _np
+    import torch as _torch
+    from fps_env import Env
+    from policy_net import PolicyNet, act_one
+
+    weights_path, seed, episodes, cfg = args
+    pol = PolicyNet()
+    pol.load_state_dict(_torch.load(weights_path, map_location="cpu", weights_only=True))
+    pol.eval()
+    env = Env(seed=seed, **cfg)
+
+    OBS, ACT, LGP, VAL, REW, DONE = [], [], [], [], [], []
+    stats = dict(episodes=0, wins=0, decisions=0, ret=0.0, kills=0, deaths=0, damage=0.0)
+    for ep in range(episodes):
+        obs, info = env.reset(seed=seed + ep * 7)
+        ep_ret = 0.0
+        while True:
+            a, act_vec, lp, val = act_one(pol, obs, deterministic=False)
+            nobs, r, done, info = env.step(a)
+            OBS.append(obs); ACT.append(act_vec); LGP.append(lp); VAL.append(val)
+            REW.append(r); DONE.append(1.0 if done else 0.0)
+            ep_ret += r
+            obs = nobs
+            if done:
+                break
+        stats["episodes"] += 1
+        stats["decisions"] += info["decisions"]
+        stats["ret"] += ep_ret
+        stats["kills"] += info["kills"]; stats["deaths"] += info["deaths"]
+        stats["damage"] += info["damage"]
+        w = info.get("wins")
+        if w and w[0] > w[1]:
+            stats["wins"] += 1
+    env.close()
+    return dict(
+        obs=_np.asarray(OBS, dtype=_np.float32), act=_np.asarray(ACT, dtype=_np.float32),
+        logp=_np.asarray(LGP, dtype=_np.float32), val=_np.asarray(VAL, dtype=_np.float32),
+        rew=_np.asarray(REW, dtype=_np.float32), done=_np.asarray(DONE, dtype=_np.float32),
+        stats=stats,
+    )
+
+
+# ---------------------------------------------------------------- gae + ppo loss
+def gae(rew, val, done, gamma=0.995, lam=0.95):
+    adv = np.zeros_like(rew)
+    last = 0.0
+    for t in reversed(range(len(rew))):
+        nv = 0.0 if done[t] else (val[t + 1] if t + 1 < len(rew) else 0.0)
+        nnt = 1.0 - done[t]
+        delta = rew[t] + gamma * nv * nnt - val[t]
+        last = delta + gamma * lam * nnt * last
+        adv[t] = last
+    return adv, adv + val
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--updates", type=int, default=20)
+    ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--episodes-per-worker", type=int, default=1)
+    ap.add_argument("--epochs", type=int, default=4)
+    ap.add_argument("--minibatch", type=int, default=1024)
+    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--clip", type=float, default=0.2)
+    ap.add_argument("--entropy", type=float, default=0.01)
+    ap.add_argument("--value-coef", type=float, default=0.5)
+    ap.add_argument("--out", default="ppo_ckpt.pt")
+    ap.add_argument("--log", default="ppo_log.jsonl")
+    ap.add_argument("--curriculum", default="full")
+    ap.add_argument("--npc-pool", default="")
+    ap.add_argument("--duel-gap", type=float, default=6.0)
+    a = ap.parse_args()
+
+    import torch
+    from policy_net import PolicyNet, logprob_of, entropy_of, act_one
+
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"torch {torch.__version__} | device {dev}")
+    if dev.type == "cuda":
+        p = torch.cuda.get_device_properties(0)
+        print(f"  {p.name} sm_{p.major}{p.minor} | {p.total_memory/2**30:.1f} GiB")
+
+    pol = PolicyNet().to(dev)
+    opt = torch.optim.Adam(pol.parameters(), lr=a.lr)
+    weights_tmp = HERE / "_weights_for_workers.pt"
+    logf = open(HERE / a.log, "a", encoding="utf-8")
+
+    ENV = make_cfg(a.curriculum, a.duel_gap)
+    if a.npc_pool:
+        ENV["npc_pool"] = tuple(a.npc_pool.split(","))
+    print("env cfg:", ENV)
+    jobs = [(str(weights_tmp), 2000 + i * 131, a.episodes_per_worker, ENV) for i in range(a.workers)]
+    pool = ProcessPoolExecutor(max_workers=a.workers)
+    t_start = time.perf_counter()
+    try:
+        for upd in range(1, a.updates + 1):
+            torch.save({k: v.detach().cpu() for k, v in pol.state_dict().items()}, weights_tmp)
+            t0 = time.perf_counter()
+            results = list(pool.map(collect, jobs))
+            t_collect = time.perf_counter() - t0
+
+            obs = np.concatenate([r["obs"] for r in results])
+            act = np.concatenate([r["act"] for r in results])
+            logp = np.concatenate([r["logp"] for r in results])
+            val = np.concatenate([r["val"] for r in results])
+            rew = np.concatenate([r["rew"] for r in results])
+            done = np.concatenate([r["done"] for r in results])
+            n = len(obs)
+            stats = {k: sum(r["stats"][k] for r in results) for k in results[0]["stats"]}
+
+            adv, ret = gae(rew, val, done)
+            adv_t = torch.as_tensor(adv, device=dev, dtype=torch.float32)
+            adv_t = (adv_t - adv_t.mean()) / (adv_t.std() + 1e-8)
+            obs_t = torch.as_tensor(obs, device=dev)
+            act_t = torch.as_tensor(act, device=dev)
+            logp_t = torch.as_tensor(logp, device=dev)
+            ret_t = torch.as_tensor(ret, device=dev, dtype=torch.float32)
+
+            t1 = time.perf_counter()
+            idx = np.arange(n)
+            for _ in range(a.epochs):
+                np.random.shuffle(idx)
+                for s in range(0, n, a.minibatch):
+                    b = idx[s:s + a.minibatch]
+                    out = pol(obs_t[b])
+                    lp = logprob_of(out, act_t[b])
+                    ratio = torch.exp(lp - logp_t[b])
+                    s1 = ratio * adv_t[b]
+                    s2 = torch.clamp(ratio, 1 - a.clip, 1 + a.clip) * adv_t[b]
+                    pg = -torch.min(s1, s2).mean()
+                    vf = ((out["value"] - ret_t[b]) ** 2).mean()
+                    ent = entropy_of(out).mean()
+                    loss = pg + a.value_coef * vf - a.entropy * ent
+                    opt.zero_grad(set_to_none=True)
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(pol.parameters(), 0.5)
+                    opt.step()
+            t_train = time.perf_counter() - t1
+
+            row = dict(update=upd, steps=n, collect_s=round(t_collect, 1), train_s=round(t_train, 1),
+                       episodes=stats["episodes"], wins=stats["wins"],
+                       winrate=round(stats["wins"] / max(1, stats["episodes"]), 3),
+                       mean_ret=round(stats["ret"] / max(1, stats["episodes"]), 2),
+                       kills=stats["kills"], deaths=stats["deaths"], damage=round(stats["damage"], 1),
+                       loss=round(float(loss.detach()), 4), total_s=round(time.perf_counter() - t_start, 1))
+            print(json.dumps(row, ensure_ascii=False), flush=True)
+            logf.write(json.dumps(row) + "\n"); logf.flush()
+            if upd % 5 == 0:
+                torch.save({k: v.detach().cpu() for k, v in pol.state_dict().items()}, HERE / a.out)
+    finally:
+        pool.shutdown(wait=False)
+        logf.close()
+    torch.save({k: v.detach().cpu() for k, v in pol.state_dict().items()}, HERE / a.out)
+    print("saved", HERE / a.out)
+
+
+if __name__ == "__main__":
+    main()
