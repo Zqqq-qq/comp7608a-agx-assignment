@@ -11,7 +11,7 @@
 
 两处本次均返回 HTTP 200。**2026-11-13 快照**：工具包 763,453 B，SHA-256 `829210ffdeb345e90efb5d846e02027b14b588d2e813b44ae66b0bfe48ee1aac`。
 
-**2026-11-15 复核：该包已更新** —— 764,016 B，SHA-256 `98e6d977efcfb2a51683c555c96c7d25061c73531d13effe3c4f77d34297de5c`；逐文件比对见 [平台资料复核](../docs/platform-resync-20261115.md)：五张地图与 `agent/agent.py` 的 hash 未变，变化在 README/SKILL/calibrate/sim/tools。
+**2026-11-15 复核：该包已更新** —— 764,016 B，SHA-256 `98e6d977efcfb2a51683c555c96c7d25061c73531d13effe3c4f77d34297de5c`；逐文件比对见 [平台资料复核](../docs/platform-resync-20261115.md)：五张地图与 `agent/agent.py` 的 hash 未变。**差异范围引自审阅**：仅 `README.md`、`SKILL.md`、`calibrate/fit.py` 三项变化，`sim/optimize.py`、`tools/pack.py`、`tools/read_map.py` 均未变（我未保存旧包字节，未独立重验）。
 
 同一 URL 的字节会变，引用时必须带下载日期与 hash，不把可变网址当成固定版本。
 
