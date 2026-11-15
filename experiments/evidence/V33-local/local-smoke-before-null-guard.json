@@ -1,0 +1,567 @@
+{
+  "scope": "Five short approximate-engine compatibility runs, NOT official matches or engine alignment, NOT a candidate strength estimate",
+  "candidate_source_sha256": "645a80869f75c4273cecda0b20a48a8cc536d89af158aea031bc8450cf342de9",
+  "lab_commit": "d486629a34ae4c200f264fbdb5b31c15e6cd1e70",
+  "runs": [
+    {
+      "id": "858b814a-3bed-4473-b518-2014635c5017",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "dust2",
+      "seed": 15330,
+      "preset": "quick",
+      "team_agents": [
+        "local-645a80869f75c427",
+        "official-v2"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 12.943,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        }
+      ]
+    },
+    {
+      "id": "46d81148-b32d-40d4-aff5-d24df99c4e87",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "mirage",
+      "seed": 15331,
+      "preset": "quick",
+      "team_agents": [
+        "official-v2",
+        "local-645a80869f75c427"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 20.929,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        }
+      ]
+    },
+    {
+      "id": "23de76e3-ecc0-4fde-ba23-f390665a3773",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "borgo",
+      "seed": 15332,
+      "preset": "quick",
+      "team_agents": [
+        "local-645a80869f75c427",
+        "official-v2"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 43.338,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 247.716,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 188.977,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 1,
+          "damage": 127.14,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 100.0,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 100.0,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 2,
+          "deaths": 3,
+          "assists": 0,
+          "damage": 237.122,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 100.0,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 165.018,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        }
+      ]
+    },
+    {
+      "id": "562dbc3a-bfc0-4efb-955f-7cbb1874c15c",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "molo",
+      "seed": 15333,
+      "preset": "quick",
+      "team_agents": [
+        "official-v2",
+        "local-645a80869f75c427"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 8.282,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1,
+          "damage": 162.7,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 1,
+          "damage": 247.357,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 3,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 199.451,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 2,
+          "damage": 27.329,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 1,
+          "deaths": 3,
+          "assists": 0,
+          "damage": 234.202,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 1,
+          "damage": 191.607,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 139.564,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 131.268,
+          "faults": 0
+        }
+      ]
+    },
+    {
+      "id": "261565c1-6fb8-478e-afaa-40eca43be232",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "nevaio",
+      "seed": 15334,
+      "preset": "quick",
+      "team_agents": [
+        "local-645a80869f75c427",
+        "official-v2"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 56.527,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 1,
+          "damage": 232.612,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 3,
+          "assists": 2,
+          "damage": 79.523,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1,
+          "damage": 19.538,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 4,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 424.559,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 74.23,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 2,
+          "deaths": 2,
+          "assists": 2,
+          "damage": 407.125,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 4,
+          "deaths": 2,
+          "assists": 0,
+          "damage": 488.049,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 73.998,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 0,
+          "deaths": 1,
+          "assists": 1,
+          "damage": 12.414,
+          "faults": 0
+        }
+      ]
+    }
+  ]
+}
