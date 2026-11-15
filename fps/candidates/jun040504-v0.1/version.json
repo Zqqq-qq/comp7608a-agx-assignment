@@ -2,8 +2,8 @@
   "version": "jun-v0.1",
   "owner": "Jun040504",
   "date": "2026-11-16",
-  "source_commit": null,
-  "source_commit_status": "Filled after Git import; local tests originally ran with uncommitted code",
+  "source_commit": "25fd8d6dc276c8e480f6734cf3f04d2c01a1ff0b",
+  "source_commit_status": "Exact tested source archived in this commit; later metadata commit does not alter agent bytes",
   "source_sha256": "23d97a382851d89833da4a90e275b4a30568c59e256aae10eccf5855536b7a54",
   "config": {
     "combat": true,
