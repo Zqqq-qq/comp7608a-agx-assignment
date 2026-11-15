@@ -45,4 +45,20 @@ class HieroPolicy:
         self.stats[branch] += 1
         pol = self.combat if branch == "combat" else self.nav
         a, _, _, _ = act_one(pol, obs, deterministic=True)
+        a = self._executor(a)
         return a, branch
+
+    @staticmethod
+    def _executor(a):
+        """Skill primitive: planting/defusing requires holding use while stationary.
+        The BC policy presses use but keeps walking, so it never completes; the
+        executor freezes movement while an objective interaction is requested."""
+        if a.get("use") in ("plant", "defuse"):
+            a = dict(a)
+            a["move_forward"] = 0.0
+            a["move_right"] = 0.0
+            a["yaw_rate"] = 0.0
+            a["pitch_rate"] = 0.0
+            a["crouch"] = True
+            a["fire"] = False
+        return a
