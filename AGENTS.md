@@ -127,7 +127,7 @@
 
 ## 10. 当前待核实
 
-- **~~比赛轮次间隔~~（2026-11-15 已核实）**：课程排期是**每 2 小时**。证据：`GET https://agx.cool/api/v1/competition-templates` 中 FPS 模板 `round_interval_seconds = 7200`；同日 `GET /api/v1/matches` 的实际对局按 2026-11-15 00:00 / 02:00 / 04:00 UTC 每 2 小时一批创建。此前疑虑来自 `GET /api/v1/competitions` 的 `match_interval_seconds = 600`，该字段**不是**轮次间隔，两者不要混用。详见 [平台资料复核](docs/platform-resync-20261115.md)。
+- **~~比赛轮次间隔~~（2026-11-15 已核实）**：课程排期是**每 2 小时**。证据：`GET https://agx.cool/api/v1/competition-templates` 中 FPS 模板 `round_interval_seconds = 7200`；同日 `GET /api/v1/matches` 的实际对局按 2026-11-15 00:00 / 02:00 / 04:00 UTC 每 2 小时一批创建。本次模板与对局观察到的排期是每 2 小时，与讲义一致；历史 `GET /api/v1/competitions` 返回的 `match_interval_seconds = 600` 其**具体调度用途仍未核实**，不能据它解读本次轮次排期，未来以平台实际排期为准。详见 [平台资料复核](docs/platform-resync-20261115.md)。
 - **组员与登记**：课程组拟由 `Zqqq-qq`、`HowseaonLink`、`QiuQiu-xuan`、`Jun040504`、`Yuxiao-Liu233` 五位成员组成；GitHub 邀请/加入/权限状态与课程共享表登记状态分别按实际页面核实，不能用仓库人数判断课程登记完成。
 - **课程登记**：共享表入口与精确截止时刻（第 4 节目前只有日期）。
 - **排名结算**：排名分公式中的 N（有排名结果的课程队伍数）由谁统计、何时结算。
