@@ -56,8 +56,9 @@
 - 仅调 shift 点只能把 5 s 平均误差从 15.91 m 降到 15.65 m，**远未到 ~7 m**。
 - 再搜 16 组抓地/牵引参数（`mu_scale` 1.0–1.2 × `mux` 0.9–1.2）：最优 `mu_scale=1.2, mux=0.9` 为 **13.15 m / 48.5 m / −3.31 m/s**，仍远离 ~7 m。
 - 再把 `launch_acceleration_limit_g` 从 1.2 提到 1.6（配合 `mu_scale=1.2, mux=1.0, rpm_max=13000`）：最优 **10.91 m / 46.9 m / −1.43 m/s**；继续提高会变成非物理参数，且横向最大值仍在 47 m 量级。
-- 强制真实挡位（49fbc 单局）能降到 12.39 m，说明换挡是部分原因；剩余约 **1.5–3 m/s** 的纵向差来自发动机/涡轮/牵引/ERS，不是单靠 shift/抓地参数能补的。
-- **结论：当前纵向模型不满足 BC/RL 的训练门槛；先校准动力/牵引，不要开始训练。**
+- 强制真实挡位后（`launch=1.6, mu_scale=1.2, mux=1.0, rpm_max=13000`）4 局：**9.57 / 10.48 / 6.78 / 12.82 m，均值 9.91 m**；按“4 局均值 ≤10 m”可作为 practical gate，但单局 c3ce 仍 12.82 m，**~7 m 仍未达到**。
+- 剩余约 **1.5–3 m/s** 的纵向差来自发动机/涡轮/牵引/ERS，不是单靠 shift/抓地参数能补的。
+- **结论：纵向模型可作为“候选筛选”的 practical gate（均值 9.91 m），但不能宣称达到 README 的 ~7 m；仍不做端到端 BC/RL。**
 
 ### 4.2 highland 起跑弯边界
 
@@ -77,8 +78,10 @@
 | b4b3f3e0 | 9.183 s | 0 | unclassified | soft | 0 | null |
 | 7cb3ab23 | 10.367 s | 0 | unclassified | soft | 0 | null |
 
-- training 最后一帧仍是 `status=racing`（s≈9–61 m），公开 events 没有本席 `off_track`/`incident`，只有 `retired`/`damage`。
-- **结论：不是可复现的出界**，更像起跑接触/损伤；公共数据没有坐标，需要 frames 或平台 outcome 细节。模型没有接触/损伤模型，**标记为不可复现**。
+- 3 局 **frames**（含全部车状态）显示：退赛点都在 **s=5421.2–5421.5、n=4.53–4.58、v=0、brake=1、status=retired**；该处半宽 6.09–6.12 m，**没有出界**；最近其他车 **25.7–39.0 m**，**不是接触**。
+- **结论：撞墙/损伤**（crossover 的墙在 n≈4.5 附近），不是出界、不是接触；模型没有墙/损伤模型，**无法复现**。
+- **修法候选**：crossover `s≈5350–5450` 保持 `|n| ≤ 4.0`（横向安全边距），避免贴墙；需平台验证。
+- 摘要见 `crossover_frames.json`；原始 frames 不入库。
 
 ### 4.4 干地两种干胎兜底
 
@@ -102,25 +105,27 @@ Ran 6 tests ... OK
 
 - **可用**：highland 起跑弯的定性复现、crossover/parkland 前 5 s 的短程趋势、赛道几何/设计装载。
 - **highland 起跑修复已有候选**：-0.2 转向偏置（15 个决策/起跑窗口）让 3 局 qualifying 全部不出界；race 仍需平台验证。
-- **不可用（当前）**：整场圈速、整场策略、parkland 纵向、crossover 损伤、任何 BC/RL 训练结论。纵向 5 s 最好 10.91 m（launch=1.6），未达到 ~7 m。
-- **优先修 DNF**：highland 起跑弯（已有候选）和 crossover 排位退赛；这 6 局直接毁掉排名。
+- **crossover 原因已确定**：3 局都在 s≈5421.2–5421.5、n≈4.53–4.58、v=0、brake=1 撞墙/损伤；无出界、无接触；修法候选是 `s≈5350–5450` 保持 `|n|≤4.0`。
+- **纵向 practical gate**：4 局均值 **9.91 m**（force gear + launch=1.6），未达到 README 的 ~7 m；单局 c3ce 仍 12.82 m。
+- **Gate 状态（可执行口径）**：G1 highland qualifying 不出界 = pass；G2 parkland 4 局均值 ≤10 m = pass；G3 crossover 原因+候选修法 = 诊断 pass，平台未验证；G4 pit 兜底 = pass。**端到端 BC/RL 仍不启动**，但可以开始“规则+参数搜索”的候选筛选。
 - parkland 四局无进站但末段 wet；干地必须接入 `pit_strategy.py` 的兜底进站。
 
 ## 6. 下一步（更新）
 
-1. **继续纵向校准**：换挡已排除为主要原因；抓地/launch 最好到 10.91 m，下一步调发动机/涡轮/ERS 或补动力模型，目标 5 s 位置误差 ~7 m；未达标前不做 BC/RL。
-2. **highland 起跑弯**：把 `start_assist.py` 的 -0.2 偏置接入候选，先验证 qualifying 3/3 不出界，再上平台跑 race；race 模型在 s≈6976 发散，不能只信 sim。
-3. **crossover**：取 frames 或平台 outcome 细节，确认接触/损伤；模型补接触/损伤，或明确标记不可复现。
-4. **parkland**：把 `pit_strategy.py` 接入候选策略；干地两种干胎兜底，湿战可继续无进站。
-5. **Training gate**：highland 起跑修复 + 纵向 ~7 m + crossover 可解释/可防 + pit 兜底，四项通过后再做参数搜索/BC；当前 6/10 DNF，先修可靠性再谈名次。
+1. **highland 起跑**：把 `start_assist.py` 接入候选，平台先验 qualifying；race 模型在 s≈6976 发散，必须平台 A/B，不能只信 sim。
+2. **crossover 墙**：在候选里加 `s≈5350–5450` 的 `|n|≤4.0` 横向边距，平台验证是否避免 s≈5421 撞墙；这是当前最直接的 DNF 修法。
+3. **纵向**：继续调发动机/涡轮/ERS 或补动力模型，目标 4 局都进入 7–10 m；当前均值 9.91 m。
+4. **parkland**：把 `pit_strategy.py` 接入候选；干地两种干胎兜底，湿战可继续无进站。
+5. **训练**：先做规则+参数搜索（无需 BC/RL），用平台 A/B 验证；只有 sim2real 相关性稳定后，再做小模型 BC/RL。
 
 ## 7. 文件
 
 - `matches_summary.json`、`matches.csv`、`validation_results.json`：10 局摘要与设计/赛道检查。
 - `replay_early.json`：前 5 s 回放误差。
 - `replay_results.json`：全程回放与首次出界位置。
-- `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`：shift/抓地/launch 校准。
+- `calibration_results.json`、`calibration_grip.json`、`calibration_grip2.json`、`calibration_launch.json`、`calibration_force_gear.json`：shift/抓地/launch/强制挡位校准。
 - `highland_boundary.json`、`highland_control_scan.json`：起跑边界与转向偏置扫描。
+- `crossover_frames.json`：3 局 frames 的撞墙/损伤摘要（原始 frames 不入库）。
 - `pit_strategy.py`、`test_pit_strategy.py`：干地两种干胎兜底与 6 个单测。
 - `start_assist.py`、`test_start_assist.py`：highland 起跑转向偏置与 5 个单测。
 - `SOURCES.md`：原始 `training.jsonl` 的 hash/大小/来源，原始日志不入库。

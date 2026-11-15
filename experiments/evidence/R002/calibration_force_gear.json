@@ -1,0 +1,33 @@
+{
+ "note": "4 parkland logs, first 150 decisions; launch=1.6, mu_scale=1.2, mux=1.0, rpm_max=13000, forced actual gear; delta=recorded action",
+ "rows": [
+  {
+   "id": "49fbc7a5-92bc-449d-bc0a-40e05bfd0cda",
+   "mean_xy": 9.57,
+   "max_xy": 36.4,
+   "mean_dv": 0.71
+  },
+  {
+   "id": "9fff6350-c8ba-4e00-8a75-9dad242de111",
+   "mean_xy": 10.48,
+   "max_xy": 39.0,
+   "mean_dv": 0.72
+  },
+  {
+   "id": "295b5393-e34a-430c-9336-355250d425a7",
+   "mean_xy": 6.78,
+   "max_xy": 28.0,
+   "mean_dv": 0.69
+  },
+  {
+   "id": "c3ce138c-e7d6-49b8-9c41-0f48ed6adfec",
+   "mean_xy": 12.82,
+   "max_xy": 45.9,
+   "mean_dv": 0.74
+  }
+ ],
+ "summary": {
+  "mean_xy": 9.91,
+  "max_xy": 45.9
+ }
+}
