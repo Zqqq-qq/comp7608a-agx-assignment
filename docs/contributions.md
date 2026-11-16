@@ -60,3 +60,5 @@
 | 2026-11-13 | Zqqq-qq（明确要求）；Codex 协助整理 | 确认本人后续聚焦 FPS 策略迭代，明确同组审阅/全局与迁移全员确认、进度共享和留痕职责；其他成员确认待回复 | PR #11；docs/team-review.md | 全组 |
 | 2026-11-13 | Jun040504、Yuxiao-Liu233（各自确认）；Codex 协助补录 | 按本人评论录入 FPS 与赛车选择，纠正表格漏记：FPS 3/3、赛车 2/2；同步 Qiu 最新模块待协商说明。归组齐全不代表最新协作约定已全员确认或已 Approve | #11 评论 6851680338、6851856204、6851493170 | 全组 |
 | 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
+| 2026-11-13 | Zqqq-qq（学习反馈与需求，Codex 协助） | 提出 FPS 优先意向并要求面向零基础组员的完整指南；AI 起草、核对来源，人类复核待完成 | docs/fps-beginner-guide；fps/README.md；A003 | 待全组讨论 |
+| 2026-11-14 | Zqqq-qq（要求修订）；Codex 协助 | 按 HowseaonLink、Jun 的审阅纠正 FPS 指南硬件归属/分工/编号/字段边界，同步 main 并保留官方资源、留痕及各成员记录；同伴复审待完成 | PR #3；A003 修订；fps/README.md | HowseaonLink、Jun040504 提出审阅意见 |
