@@ -161,7 +161,7 @@ class Env:
     def __init__(self, map_name="molo", seed=0, learner_seat=0,
                  npc_pool=("official-v2", "baseline", "cautious"),
                  win_target=2, live_seconds=30.0, terminate_on_death=True,
-                 sound_model="spatial", curriculum="full", duel_gap=6.0, duel_gap_range=None,
+                 sound_model="spatial", curriculum="full", duel_gap=6.0, duel_gap_range=None, fire_gate=None,
                  force_carrier=False,
                  weight_profile=None, rng=None):
         self.map_name = map_name
@@ -180,6 +180,9 @@ class Env:
         self.duel_gap = duel_gap
         self.weight_profile = weight_profile or ("combat" if curriculum != "full" else "objective")
         self.duel_gap_range = duel_gap_range
+        self.fire_gate = fire_gate
+        self.trigger_tap = False
+        self._fire_latch = False
         self.force_carrier = force_carrier
         self._last_round = -1
         self.world = None
@@ -299,6 +302,27 @@ class Env:
                 return True
             best = (ax, ay, bx, by)
         return False
+
+    def _gate_fire(self, action, raw):
+        """Suppress fire unless the aim error to the nearest visible enemy is small."""
+        if not self.fire_gate or not action.get("fire"):
+            return action
+        tol_yaw, tol_pitch = self.fire_gate
+        me = raw["me"]
+        vis = raw.get("visible") or []
+        if not vis:
+            return action
+        e = min(vis, key=lambda v: (v["x"] - me["x"]) ** 2 + (v["y"] - me["y"]) ** 2)
+        dx, dy = e["x"] - me["x"], e["y"] - me["y"]
+        dist = math.hypot(dx, dy)
+        yaw_err = abs((math.atan2(-dy, dx) - me["yaw"] + math.pi) % (2 * math.pi) - math.pi)
+        z = e["z"] + (1.18 * (0.6 if e.get("crouch") else 1.0))
+        eye = me["z"] + (0.95 if me.get("crouch") else 1.62)
+        pitch_err = abs(math.atan2(z - eye, max(0.1, dist)) - me["pitch"])
+        if yaw_err > tol_yaw or pitch_err > tol_pitch:
+            action = dict(action)
+            action["fire"] = False
+        return action
 
     def _hp_snapshot(self):
         return {q["seat"]: (q["hp"], q["alive"], q["team"]) for q in self.world.players}
@@ -446,6 +470,17 @@ class Env:
                 actions.append(action)
             else:
                 actions.append(self._npc_action(seat, obs_all[seat]))
+        learner_action = self._gate_fire(actions[self.learner_seat], obs_all[self.learner_seat])
+        if self.trigger_tap and learner_action.get("fire"):
+            if self._fire_latch:
+                learner_action = dict(learner_action)
+                learner_action["fire"] = False      # release the trigger for one decision
+                self._fire_latch = False
+            else:
+                self._fire_latch = True
+        else:
+            self._fire_latch = False
+        actions[self.learner_seat] = learner_action
         before = self._hp_snapshot()
         world.step(actions)
         self.decisions += 1
@@ -479,6 +514,10 @@ class Env:
         my_hits = sum(1 for e in new_events if e.get("type") == "hit" and e.get("player") == seat)
         if my_fires or my_hits:
             r_heads["dmg"] += 0.02 * my_hits - 0.006 * my_fires
+        my_heads = sum(1 for e in new_events
+                       if e.get("type") == "hit" and e.get("player") == seat and e.get("part") == "head")
+        if my_heads:
+            r_heads["dmg"] += 0.5 * my_heads
         if action.get("fire") and not (obs_all[seat].get("visible") or []):
             r_heads["dmg"] -= 0.0005        # ammo discipline
 
