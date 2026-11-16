@@ -4,6 +4,8 @@
 
 **供 Zqqq-qq 手动上传的待实测候选。** 未上传、准入、启用或产生新成绩；不是训练得到的模型。由本人的 [v3.3](../v3.3/README.md) 继续修改，原 v3.3 冻结源码和 ZIP 保留，官方 v2、同伴 v3.1 均未覆盖。讨论和审阅统一在 [PR #34](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/34)。
 
+**尚未证明优于 v3.1 或提高 AGX 胜率。** 下文“预期改善”均为待检验假设；周期移动与声音扫视的收益仍需真实对局和合适的独立对照验证。
+
 ## 先看哪些资料、用了谁的数据？
 
 - 同伴代码：`fps/agent/agent.py`，main commit `16ca31b116569627bc0ca25e1ecab24e2b934035`；对应 `baselines/fps/python-agent-v31-141105.zip`。
@@ -42,9 +44,11 @@
 ```sh
 python3 fps/candidates/v3.3.1/build.py
 python3 -m unittest discover -s tests/v331 -v
-python3 tests/v33/replay_archive.py <本人归档目录> <新输出JSON> fps/candidates/V3.2
-python3 tests/v33/smoke_lab.py <FPSLab根目录> <仓库外新输出目录> fps/candidates/V3.2
+python3 tests/v33/replay_archive.py <本人归档目录> <新输出JSON> fps/candidates/v3.3.1
+python3 tests/v33/smoke_lab.py <FPSLab根目录> <仓库外新输出目录> fps/candidates/v3.3.1
 ```
+
+`V3.2` 是展示名称，`fps/candidates/v3.2/` 只放说明与同字节 ZIP；以上两条命令实际读取 `<候选目录>/agent.py`，因此传入保留冻结源码的 `fps/candidates/v3.3.1`。源码 SHA-256 为 `5c094e8aeeff1a0d94fad448b9296b82d6fe4646de821cb7a0eaadd407d250ad`，与当前 V3.2 包及清单一致；不要传不存在的大小写路径，也不要直接把只有 ZIP 的目录当成源码目录。
 
 build先核对官方v2包hash，再生成仅含单文件运行所需内容的agent.py；不要修改旧冻结ZIP，任何变化都应生成新标签/清单。回放脚本会输出逐场ID、原日志hash、变体动作合同和函数CPU；原始私人日志不提交Git。
 
