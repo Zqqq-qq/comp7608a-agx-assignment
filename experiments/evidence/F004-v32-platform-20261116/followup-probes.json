@@ -1,0 +1,551 @@
+{
+  "scope": "Legal own observations only. Proximity is not official plant eligibility. Weapon/speed inaccuracy grouping is descriptive, not a causal effect.",
+  "analyzer_sha256": "335363870da8123e8aa18ab630fdb44ac13495d3dca4f3d90a57f532c183a43c",
+  "sources": [
+    {
+      "match_id": "b375b9a7-2056-4f5f-b20c-e070144943cf",
+      "sha256": "c3dc653f0b107b7440a15cf4489fd1fad17d117a170f765ce8de52ba8ddbdb7b"
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "sha256": "ce796e3f923aa4f1eee7075baadb243699c94f181adf356414a20af01025045a"
+    },
+    {
+      "match_id": "50d812b0-9b7b-4491-83bc-7da6062176fe",
+      "sha256": "f953f8a4a80d9e8fc4ab5c8e50791675dab7a85ae9921396746f25f4fa2234a2"
+    },
+    {
+      "match_id": "77ea2269-a18c-4e02-820b-ec7c914c131b",
+      "sha256": "659cda2afb813c36fd569b869938021833e728aa02127bac0414b3bc439cf0a8"
+    },
+    {
+      "match_id": "658e6cc8-d475-4143-9d19-36dde3f2d530",
+      "sha256": "a1bc1d1b067e50891780dbfeb2ccc0e67ae929abd9c33adfabac455020199bb5"
+    }
+  ],
+  "near_other_site_cases": [
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18471,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 2.397624872311168,
+      "selected_distance_3d": 89.38045741987662,
+      "speed": 4.095778528084519,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7332987744982641,
+        "move_right": -0.15739411462740277,
+        "yaw_rate": 0.03040399692803971,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18474,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 2.1928366186126462,
+      "selected_distance_3d": 89.2407109093827,
+      "speed": 4.095780887066137,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7340139189460917,
+        "move_right": -0.15402456555173394,
+        "yaw_rate": 0.03609772035627401,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18477,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.988048542651258,
+      "selected_distance_3d": 89.10132322898068,
+      "speed": 4.095782583292124,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7348540256330192,
+        "move_right": -0.14996519933286576,
+        "yaw_rate": 0.041528117862427535,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18480,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.783260795004014,
+      "selected_distance_3d": 88.96228723879909,
+      "speed": 4.095783398932868,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7358049842202836,
+        "move_right": -0.1452274946302809,
+        "yaw_rate": 0.04663152068077103,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18483,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.5784735495070488,
+      "selected_distance_3d": 88.8235933832464,
+      "speed": 4.095783075874768,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.736851030804019,
+        "move_right": -0.13982331137208306,
+        "yaw_rate": 0.051323529943723877,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18486,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.373687015877618,
+      "selected_distance_3d": 88.68522898849285,
+      "speed": 4.095781303491204,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7379752584196678,
+        "move_right": -0.13376291698533058,
+        "yaw_rate": 0.055481394498316426,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18489,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.1689014646096507,
+      "selected_distance_3d": 88.54717713945307,
+      "speed": 4.0957777102948585,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7391604114311099,
+        "move_right": -0.12705072283537885,
+        "yaw_rate": 0.05890599540385585,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18492,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.964117279835803,
+      "selected_distance_3d": 88.40941476689291,
+      "speed": 4.095771890106867,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.06942811819026201,
+        "move_right": -0.746779576852875,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18495,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.7863596787518463,
+      "selected_distance_3d": 88.32334442753498,
+      "speed": 3.6005503465556328,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.15100863188739877,
+        "move_right": -0.7346403154575006,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18498,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.6576295519760593,
+      "selected_distance_3d": 88.3024991635305,
+      "speed": 3.61242899024126,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.2374277214564241,
+        "move_right": -0.7114267896867609,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18501,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.6029639097556685,
+      "selected_distance_3d": 88.33321864226478,
+      "speed": 3.867113255977562,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.3252740679668749,
+        "move_right": -0.6757934452983995,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18504,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.6451814006840646,
+      "selected_distance_3d": 88.4046431208229,
+      "speed": 4.1875144356415115,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.4114286613814009,
+        "move_right": -0.6270777117661801,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18507,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.7701782824131024,
+      "selected_distance_3d": 88.50459513288608,
+      "speed": 4.326566277767609,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.4929136909953211,
+        "move_right": -0.5652752367027668,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18510,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 0.9352217582726482,
+      "selected_distance_3d": 88.6169908645291,
+      "speed": 4.252613906272185,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.5669343323452057,
+        "move_right": -0.49100454459026743,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18513,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.1196391846285938,
+      "selected_distance_3d": 88.73903246188506,
+      "speed": 4.203164095729101,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.6311015848204589,
+        "move_right": -0.40522930500780063,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18516,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.313520882915036,
+      "selected_distance_3d": 88.86855828920821,
+      "speed": 4.1699301089714345,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.6832328871226329,
+        "move_right": -0.30934256408401295,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18519,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.5122040284716434,
+      "selected_distance_3d": 89.00388203410168,
+      "speed": 4.1474155150339715,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7214064897226293,
+        "move_right": -0.20511625139435918,
+        "yaw_rate": 1.0,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18522,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.71341845172877,
+      "selected_distance_3d": 89.14367298702177,
+      "speed": 4.1319989617217665,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.744004309650208,
+        "move_right": -0.09464453086109822,
+        "yaw_rate": 0.7113754898476662,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18525,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 1.9155327842697134,
+      "selected_distance_3d": 89.28601975608558,
+      "speed": 4.1074573471238045,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7498863994112306,
+        "move_right": -0.013053274610620988,
+        "yaw_rate": 0.08147820712013143,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18528,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 2.1180481858794264,
+      "selected_distance_3d": 89.42875642508555,
+      "speed": 4.096238216578886,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7499984685142725,
+        "move_right": -0.0015156603332437543,
+        "yaw_rate": 0.07667079273423916,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18531,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 2.3208095380443035,
+      "selected_distance_3d": 89.57090260541109,
+      "speed": 4.0961436032170395,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.7499392564053315,
+        "move_right": 0.009545245005680773,
+        "yaw_rate": 0.07582356358435997,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "round_index": 3,
+      "match_tick": 18534,
+      "nearest_site": "B",
+      "selected_site": "A",
+      "nearest_distance_3d": 2.523765109597917,
+      "selected_distance_3d": 89.71253347218479,
+      "speed": 4.096059033017464,
+      "grounded": true,
+      "bomb_state": "held",
+      "visible_count": 0,
+      "action": {
+        "weapon_slot": 0,
+        "move_forward": 0.749715618581191,
+        "move_right": 0.020651664713097068,
+        "yaw_rate": 0.07383931207354404,
+        "pitch_rate": 5e-323,
+        "walk": false
+      }
+    }
+  ],
+  "fire_request_inaccuracy_by_active_gun_and_speed": {
+    "usp / speed>1.2": {
+      "n": 59,
+      "inaccuracy_sum": 0.69437315048446
+    },
+    "usp / speed<=1.2": {
+      "n": 17,
+      "inaccuracy_sum": 0.30791754196505683
+    },
+    "m4a1 / speed>1.2": {
+      "n": 440,
+      "inaccuracy_sum": 3.6182772733574238
+    },
+    "m4a1 / speed<=1.2": {
+      "n": 52,
+      "inaccuracy_sum": 0.4613153277381457
+    },
+    "pistol / speed>1.2": {
+      "n": 121,
+      "inaccuracy_sum": 2.4155192754575876
+    },
+    "ak47 / speed>1.2": {
+      "n": 550,
+      "inaccuracy_sum": 5.338978241341775
+    },
+    "ak47 / speed<=1.2": {
+      "n": 71,
+      "inaccuracy_sum": 0.6267993446334794
+    },
+    "pistol / speed<=1.2": {
+      "n": 3,
+      "inaccuracy_sum": 0.09894804878156963
+    }
+  },
+  "defuse_opportunities": {
+    "b375b9a7-2056-4f5f-b20c-e070144943cf": {
+      "counts": {},
+      "minimum_known_bomb_distance_3d": null
+    },
+    "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6": {
+      "counts": {},
+      "minimum_known_bomb_distance_3d": null
+    },
+    "50d812b0-9b7b-4491-83bc-7da6062176fe": {
+      "counts": {
+        "known_planted_live_callbacks": 17,
+        "distance_lt2_6": 0,
+        "near_and_enough_time": 0,
+        "near_enough_slow_grounded": 0
+      },
+      "minimum_known_bomb_distance_3d": 11.747829576846074
+    },
+    "77ea2269-a18c-4e02-820b-ec7c914c131b": {
+      "counts": {},
+      "minimum_known_bomb_distance_3d": null
+    },
+    "658e6cc8-d475-4143-9d19-36dde3f2d530": {
+      "counts": {},
+      "minimum_known_bomb_distance_3d": null
+    }
+  }
+}

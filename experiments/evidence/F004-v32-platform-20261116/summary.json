@@ -1,0 +1,659 @@
+{
+  "generated_at": "2026-11-16T10:59:22.536233+00:00",
+  "package_sha256": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+  "analyzer_sha256": "87e6ac1eb379db3487d765ce63646dbb0f8797ab69116c2f0311c6512294530a",
+  "validator_sha256": "f1ce89104c97e5176e47f426117737cd3f64ea76943f4dd3bb0836199d1444bb",
+  "scope": "Latest five completed owner FPS matches at collection time; all source hashes checked. Descriptive, not controlled A/B. All now diagnostic, not heldout.",
+  "results": [
+    {
+      "match_id": "658e6cc8-d475-4143-9d19-36dde3f2d530",
+      "created_at": "2026-11-16T02:00:04.424938+00:00",
+      "finished_at": "2026-11-16T02:15:56.996118+00:00",
+      "rated": true,
+      "test_period": false,
+      "map_id": "nevaio-r3-v54",
+      "seat_0_based": 8,
+      "initial_team": 1,
+      "platform_version_id": "988114e7-bd4e-4a0d-b1a4-3a5b9f0f65df",
+      "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+      "own_round_wins": 2,
+      "opponent_round_wins": 13,
+      "outcome": "loss",
+      "counts": {
+        "decisions": 30635,
+        "fault_decisions": 0,
+        "live_alive": 14135,
+        "visible_live_alive": 340,
+        "attack_live_alive": 11951,
+        "defend_live_alive": 2184,
+        "carrying_live_alive": 808,
+        "fire_requests": 152,
+        "fire_requests_speed_gt1_2": 134,
+        "fire_requests_visible_farther25": 152,
+        "plant_requests": 60,
+        "defuse_requests": 0,
+        "pickup_requests": 0,
+        "plant_progress_callbacks": 760,
+        "defuse_progress_callbacks": 0,
+        "carrying_within_any_site_radius_3d": 73,
+        "carrying_within_any_site_065radius_3d": 66,
+        "carrier_near_other_site_selected_far": 0,
+        "low_progress_10s_windows": 13,
+        "plant_start": 1,
+        "plant_complete_detail": 1,
+        "defuse_start": 0,
+        "defuse_complete_detail": 0,
+        "actual_fire_events": 104,
+        "fire_events_aligned_le2ticks": 104,
+        "fire_events_speed_gt1_2": 93,
+        "hit_events": 20,
+        "hp_damage": 455.144985992892,
+        "kills_in_attackers": 2,
+        "deaths": 14,
+        "kills_primary_kill_reward": 2
+      },
+      "visible_distance_before_fire": {
+        "gt25": 104
+      },
+      "min_carrier_site_distance_3d": 1.9168322427057634,
+      "navigation_windows": 34,
+      "low_progress_examples": [
+        {
+          "round_index": 2,
+          "start_tick": 13683,
+          "end_tick": 14283,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.7474
+        },
+        {
+          "round_index": 7,
+          "start_tick": 47562,
+          "end_tick": 48162,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 7,
+          "start_tick": 48165,
+          "end_tick": 48765,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 7,
+          "start_tick": 48768,
+          "end_tick": 49368,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 7,
+          "start_tick": 49371,
+          "end_tick": 49971,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 7,
+          "start_tick": 49974,
+          "end_tick": 50574,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 7,
+          "start_tick": 50577,
+          "end_tick": 51177,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 7,
+          "start_tick": 51180,
+          "end_tick": 51780,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        }
+      ],
+      "round_reasons": {
+        "elimination": 6,
+        "defuse": 1,
+        "bomb_explode": 2,
+        "timeout": 6
+      },
+      "purchases": {
+        "armor": 13,
+        "ak47": 9,
+        "defusekit": 3,
+        "m4a1": 1
+      },
+      "decoded_frames": 36762,
+      "files": [
+        {
+          "kind": "public-events",
+          "path": "matches/658e6cc8-d475-4143-9d19-36dde3f2d530/public-events.jsonl",
+          "bytes": 1191273,
+          "sha256": "138a7140852b417094be4252e34bf5c51c8a3aeba67796c16d3b753eac513815"
+        },
+        {
+          "kind": "public-frames",
+          "path": "matches/658e6cc8-d475-4143-9d19-36dde3f2d530/public-frames.jsonl.gz",
+          "bytes": 26185186,
+          "sha256": "04d483b29a8438b0ef12ee81da2642cb4771dd669ec193ebb5e1ffd050f7b0b6"
+        },
+        {
+          "kind": "public-static",
+          "path": "matches/658e6cc8-d475-4143-9d19-36dde3f2d530/public-static.jsonl",
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386"
+        },
+        {
+          "kind": "training",
+          "path": "matches/658e6cc8-d475-4143-9d19-36dde3f2d530/training-658e6cc8-d475-4143-9d19-36dde3f2d530.jsonl",
+          "bytes": 89827432,
+          "sha256": "a1bc1d1b067e50891780dbfeb2ccc0e67ae929abd9c33adfabac455020199bb5"
+        }
+      ],
+      "validation": {
+        "passed": true,
+        "rows": 30635,
+        "decision_sha256": "cc94cce6d464154a63d2034e7abb05238fe783ce015ac12eb3301514efa90419",
+        "errors": []
+      }
+    },
+    {
+      "match_id": "77ea2269-a18c-4e02-820b-ec7c914c131b",
+      "created_at": "2026-11-16T04:00:02.067285+00:00",
+      "finished_at": "2026-11-16T04:20:23.644998+00:00",
+      "rated": true,
+      "test_period": false,
+      "map_id": "nevaio-r3-v54",
+      "seat_0_based": 2,
+      "initial_team": 0,
+      "platform_version_id": "988114e7-bd4e-4a0d-b1a4-3a5b9f0f65df",
+      "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+      "own_round_wins": 8,
+      "opponent_round_wins": 13,
+      "outcome": "loss",
+      "counts": {
+        "decisions": 36040,
+        "fault_decisions": 0,
+        "live_alive": 15998,
+        "visible_live_alive": 757,
+        "attack_live_alive": 6666,
+        "defend_live_alive": 9332,
+        "carrying_live_alive": 1292,
+        "fire_requests": 352,
+        "fire_requests_speed_gt1_2": 314,
+        "fire_requests_visible_farther25": 352,
+        "plant_requests": 60,
+        "defuse_requests": 0,
+        "pickup_requests": 0,
+        "plant_progress_callbacks": 859,
+        "defuse_progress_callbacks": 0,
+        "low_progress_10s_windows": 1,
+        "carrying_within_any_site_radius_3d": 72,
+        "carrying_within_any_site_065radius_3d": 66,
+        "carrier_near_other_site_selected_far": 0,
+        "plant_start": 1,
+        "plant_complete_detail": 1,
+        "defuse_start": 0,
+        "defuse_complete_detail": 0,
+        "actual_fire_events": 216,
+        "fire_events_aligned_le2ticks": 216,
+        "fire_events_speed_gt1_2": 191,
+        "hit_events": 55,
+        "hp_damage": 1548.013832740385,
+        "kills_in_attackers": 11,
+        "deaths": 18,
+        "kills_primary_kill_reward": 9
+      },
+      "visible_distance_before_fire": {
+        "gt25": 216
+      },
+      "min_carrier_site_distance_3d": 1.8766204894496672,
+      "navigation_windows": 31,
+      "low_progress_examples": [
+        {
+          "round_index": 3,
+          "start_tick": 16956,
+          "end_tick": 17556,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.9108
+        }
+      ],
+      "round_reasons": {
+        "bomb_explode": 8,
+        "elimination": 7,
+        "timeout": 3,
+        "defuse": 3
+      },
+      "purchases": {
+        "defusekit": 11,
+        "armor": 14,
+        "m4a1": 9,
+        "ak47": 7
+      },
+      "decoded_frames": 43248,
+      "files": [
+        {
+          "kind": "public-events",
+          "path": "matches/77ea2269-a18c-4e02-820b-ec7c914c131b/public-events.jsonl",
+          "bytes": 1965980,
+          "sha256": "f40f0b105fc8fdc65d3abb030082d8f7f6dbe97439e1b457a822d505a6ab14e8"
+        },
+        {
+          "kind": "public-frames",
+          "path": "matches/77ea2269-a18c-4e02-820b-ec7c914c131b/public-frames.jsonl.gz",
+          "bytes": 34736378,
+          "sha256": "d6ad5e5d3d44ab064b1f2c73d4b3cb37c10bf74a361b47bb290b2ab0866eb8fa"
+        },
+        {
+          "kind": "public-static",
+          "path": "matches/77ea2269-a18c-4e02-820b-ec7c914c131b/public-static.jsonl",
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386"
+        },
+        {
+          "kind": "training",
+          "path": "matches/77ea2269-a18c-4e02-820b-ec7c914c131b/training-77ea2269-a18c-4e02-820b-ec7c914c131b.jsonl",
+          "bytes": 105982889,
+          "sha256": "659cda2afb813c36fd569b869938021833e728aa02127bac0414b3bc439cf0a8"
+        }
+      ],
+      "validation": {
+        "passed": true,
+        "rows": 36040,
+        "decision_sha256": "1ae4d887bf5a20395e9acd936a2d28ac6b2b12ae8d5e11d64e6e7ab54a8727b9",
+        "errors": []
+      }
+    },
+    {
+      "match_id": "50d812b0-9b7b-4491-83bc-7da6062176fe",
+      "created_at": "2026-11-16T06:00:02.617423+00:00",
+      "finished_at": "2026-11-16T06:16:37.853785+00:00",
+      "rated": true,
+      "test_period": false,
+      "map_id": "borgo-r3-v54",
+      "seat_0_based": 1,
+      "initial_team": 0,
+      "platform_version_id": "988114e7-bd4e-4a0d-b1a4-3a5b9f0f65df",
+      "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+      "own_round_wins": 6,
+      "opponent_round_wins": 13,
+      "outcome": "loss",
+      "counts": {
+        "decisions": 28376,
+        "fault_decisions": 0,
+        "live_alive": 12135,
+        "visible_live_alive": 632,
+        "attack_live_alive": 3319,
+        "defend_live_alive": 8816,
+        "carrying_live_alive": 595,
+        "fire_requests": 310,
+        "fire_requests_speed_gt1_2": 287,
+        "fire_requests_visible_farther25": 300,
+        "plant_requests": 0,
+        "defuse_requests": 0,
+        "pickup_requests": 0,
+        "plant_progress_callbacks": 0,
+        "defuse_progress_callbacks": 0,
+        "carrying_within_any_site_radius_3d": 0,
+        "carrying_within_any_site_065radius_3d": 0,
+        "carrier_near_other_site_selected_far": 0,
+        "plant_start": 0,
+        "plant_complete_detail": 0,
+        "defuse_start": 0,
+        "defuse_complete_detail": 0,
+        "actual_fire_events": 188,
+        "fire_events_aligned_le2ticks": 188,
+        "fire_events_speed_gt1_2": 176,
+        "hit_events": 60,
+        "hp_damage": 1881.8766802235664,
+        "kills_in_attackers": 12,
+        "deaths": 16,
+        "kills_primary_kill_reward": 12
+      },
+      "visible_distance_before_fire": {
+        "gt25": 182,
+        "le25": 6
+      },
+      "min_carrier_site_distance_3d": 29.62684979680121,
+      "navigation_windows": 14,
+      "low_progress_examples": [],
+      "round_reasons": {
+        "elimination": 11,
+        "bomb_explode": 3,
+        "defuse": 4,
+        "timeout": 1
+      },
+      "purchases": {
+        "defusekit": 9,
+        "armor": 15,
+        "m4a1": 7,
+        "ak47": 5
+      },
+      "decoded_frames": 34052,
+      "files": [
+        {
+          "kind": "public-events",
+          "path": "matches/50d812b0-9b7b-4491-83bc-7da6062176fe/public-events.jsonl",
+          "bytes": 1829665,
+          "sha256": "e53f2055035e29071ce6724fa6a8d16d1ce370775fc65e19f253ee93e40bb4f1"
+        },
+        {
+          "kind": "public-frames",
+          "path": "matches/50d812b0-9b7b-4491-83bc-7da6062176fe/public-frames.jsonl.gz",
+          "bytes": 32728391,
+          "sha256": "2789967578bb7cd0dbd2af1608be6ef57d7189de43adedcc367f7980fb74f8ad"
+        },
+        {
+          "kind": "public-static",
+          "path": "matches/50d812b0-9b7b-4491-83bc-7da6062176fe/public-static.jsonl",
+          "bytes": 27368,
+          "sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a"
+        },
+        {
+          "kind": "training",
+          "path": "matches/50d812b0-9b7b-4491-83bc-7da6062176fe/training-50d812b0-9b7b-4491-83bc-7da6062176fe.jsonl",
+          "bytes": 83333751,
+          "sha256": "f953f8a4a80d9e8fc4ab5c8e50791675dab7a85ae9921396746f25f4fa2234a2"
+        }
+      ],
+      "validation": {
+        "passed": true,
+        "rows": 28376,
+        "decision_sha256": "b8eff0534227a280c6515849332a10920eca9bf1a5158200bd7fc82ab4ea4f26",
+        "errors": []
+      }
+    },
+    {
+      "match_id": "0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6",
+      "created_at": "2026-11-16T08:00:03.734996+00:00",
+      "finished_at": "2026-11-16T08:13:30.484848+00:00",
+      "rated": true,
+      "test_period": false,
+      "map_id": "nevaio-r3-v54",
+      "seat_0_based": 3,
+      "initial_team": 0,
+      "platform_version_id": "988114e7-bd4e-4a0d-b1a4-3a5b9f0f65df",
+      "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+      "own_round_wins": 4,
+      "opponent_round_wins": 13,
+      "outcome": "loss",
+      "counts": {
+        "decisions": 23682,
+        "fault_decisions": 0,
+        "live_alive": 10209,
+        "visible_live_alive": 548,
+        "attack_live_alive": 8296,
+        "defend_live_alive": 1913,
+        "carrying_live_alive": 1326,
+        "fire_requests": 306,
+        "fire_requests_speed_gt1_2": 271,
+        "fire_requests_visible_farther25": 290,
+        "plant_requests": 0,
+        "defuse_requests": 0,
+        "pickup_requests": 0,
+        "plant_progress_callbacks": 0,
+        "defuse_progress_callbacks": 0,
+        "carrying_within_any_site_radius_3d": 41,
+        "carrying_within_any_site_065radius_3d": 22,
+        "carrier_near_other_site_selected_far": 22,
+        "plant_start": 0,
+        "plant_complete_detail": 0,
+        "defuse_start": 0,
+        "defuse_complete_detail": 0,
+        "kills_in_attackers": 8,
+        "deaths": 16,
+        "actual_fire_events": 182,
+        "fire_events_aligned_le2ticks": 182,
+        "fire_events_speed_gt1_2": 167,
+        "hit_events": 53,
+        "hp_damage": 1718.886200651754,
+        "kills_primary_kill_reward": 8
+      },
+      "visible_distance_before_fire": {
+        "gt25": 173,
+        "le25": 9
+      },
+      "min_carrier_site_distance_3d": 0.6029639097556685,
+      "navigation_windows": 8,
+      "low_progress_examples": [],
+      "round_reasons": {
+        "bomb_explode": 2,
+        "elimination": 14,
+        "defuse": 1
+      },
+      "purchases": {
+        "armor": 12,
+        "ak47": 10,
+        "defusekit": 5,
+        "m4a1": 3
+      },
+      "decoded_frames": 28419,
+      "files": [
+        {
+          "kind": "public-events",
+          "path": "matches/0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6/public-events.jsonl",
+          "bytes": 1642196,
+          "sha256": "101b512cf5cef48a0cc63163dfdc5b1a9fb41805ab1a3b10c4c640760161d4cf"
+        },
+        {
+          "kind": "public-frames",
+          "path": "matches/0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6/public-frames.jsonl.gz",
+          "bytes": 31738361,
+          "sha256": "313bfd0ab40e53f9286eb81dd7cc7391712f6b5834f1c65dfc1549b0660e3729"
+        },
+        {
+          "kind": "public-static",
+          "path": "matches/0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6/public-static.jsonl",
+          "bytes": 32692,
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386"
+        },
+        {
+          "kind": "training",
+          "path": "matches/0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6/training-0c9e61dc-3a91-4f5e-b108-e9f2c029d3c6.jsonl",
+          "bytes": 71221625,
+          "sha256": "ce796e3f923aa4f1eee7075baadb243699c94f181adf356414a20af01025045a"
+        }
+      ],
+      "validation": {
+        "passed": true,
+        "rows": 23682,
+        "decision_sha256": "7a207582b6b005685d4f2dcab9a8e4e8c5bf4c669f4901d2d2988e9ff02dfbbe",
+        "errors": []
+      }
+    },
+    {
+      "match_id": "b375b9a7-2056-4f5f-b20c-e070144943cf",
+      "created_at": "2026-11-16T10:00:03.989601+00:00",
+      "finished_at": "2026-11-16T10:27:45.142810+00:00",
+      "rated": true,
+      "test_period": false,
+      "map_id": "dust2-cs2-v54",
+      "seat_0_based": 0,
+      "initial_team": 0,
+      "platform_version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+      "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+      "own_round_wins": 13,
+      "opponent_round_wins": 11,
+      "outcome": "win",
+      "counts": {
+        "decisions": 46925,
+        "fault_decisions": 0,
+        "live_alive": 27865,
+        "visible_live_alive": 459,
+        "attack_live_alive": 10019,
+        "defend_live_alive": 17846,
+        "carrying_live_alive": 2888,
+        "fire_requests": 193,
+        "fire_requests_speed_gt1_2": 164,
+        "fire_requests_visible_farther25": 83,
+        "plant_requests": 180,
+        "defuse_requests": 0,
+        "pickup_requests": 0,
+        "plant_progress_callbacks": 1441,
+        "defuse_progress_callbacks": 0,
+        "low_progress_10s_windows": 27,
+        "carrying_within_any_site_radius_3d": 263,
+        "carrying_within_any_site_065radius_3d": 198,
+        "carrier_near_other_site_selected_far": 0,
+        "plant_start": 3,
+        "plant_complete_detail": 3,
+        "defuse_start": 0,
+        "defuse_complete_detail": 0,
+        "actual_fire_events": 131,
+        "fire_events_aligned_le2ticks": 131,
+        "fire_events_speed_gt1_2": 112,
+        "hit_events": 77,
+        "hp_damage": 3110.6468087172716,
+        "kills_in_attackers": 23,
+        "deaths": 14,
+        "kills_primary_kill_reward": 23
+      },
+      "visible_distance_before_fire": {
+        "gt25": 60,
+        "le25": 71
+      },
+      "min_carrier_site_distance_3d": 3.359567199979688,
+      "navigation_windows": 82,
+      "low_progress_examples": [
+        {
+          "round_index": 4,
+          "start_tick": 20823,
+          "end_tick": 21423,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 21426,
+          "end_tick": 22026,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 22029,
+          "end_tick": 22629,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 22632,
+          "end_tick": 23232,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 23235,
+          "end_tick": 23835,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 23838,
+          "end_tick": 24438,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 24441,
+          "end_tick": 25041,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        },
+        {
+          "round_index": 4,
+          "start_tick": 25044,
+          "end_tick": 25644,
+          "moving_fraction": 1.0,
+          "displacement_m": 0.0
+        }
+      ],
+      "round_reasons": {
+        "bomb_explode": 5,
+        "elimination": 6,
+        "timeout": 11,
+        "defuse": 2
+      },
+      "purchases": {
+        "defusekit": 7,
+        "armor": 13,
+        "m4a1": 6,
+        "ak47": 6
+      },
+      "decoded_frames": 56310,
+      "files": [
+        {
+          "kind": "public-events",
+          "path": "matches/b375b9a7-2056-4f5f-b20c-e070144943cf/public-events.jsonl",
+          "bytes": 1261177,
+          "sha256": "f48ce8fb4676115e6106f2fc43e378629efa8d31a51a745fe103c71167c6eeb3"
+        },
+        {
+          "kind": "public-frames",
+          "path": "matches/b375b9a7-2056-4f5f-b20c-e070144943cf/public-frames.jsonl.gz",
+          "bytes": 44613102,
+          "sha256": "d6a86cdc8347681f910ec976a5633651dfd47c20d9de43fe332bdbb115699c0b"
+        },
+        {
+          "kind": "public-static",
+          "path": "matches/b375b9a7-2056-4f5f-b20c-e070144943cf/public-static.jsonl",
+          "bytes": 461959,
+          "sha256": "2f69d330ffb8caddc418801697a75b13e109f88fdfe6482ab57107d9a0b6bdec"
+        },
+        {
+          "kind": "training",
+          "path": "matches/b375b9a7-2056-4f5f-b20c-e070144943cf/training-b375b9a7-2056-4f5f-b20c-e070144943cf.jsonl",
+          "bytes": 146896612,
+          "sha256": "c3dc653f0b107b7440a15cf4489fd1fad17d117a170f765ce8de52ba8ddbdb7b"
+        }
+      ],
+      "validation": {
+        "passed": true,
+        "rows": 46925,
+        "decision_sha256": "72c56fb4cac8971e4fb2b8f58adebff352bef0adbe7fe7621be3eabb567294f4",
+        "errors": []
+      }
+    }
+  ],
+  "totals": {
+    "decisions": 165658,
+    "fault_decisions": 0,
+    "live_alive": 80342,
+    "visible_live_alive": 2736,
+    "attack_live_alive": 40251,
+    "defend_live_alive": 40091,
+    "carrying_live_alive": 6909,
+    "fire_requests": 1313,
+    "fire_requests_speed_gt1_2": 1170,
+    "fire_requests_visible_farther25": 1177,
+    "plant_requests": 300,
+    "defuse_requests": 0,
+    "pickup_requests": 0,
+    "plant_progress_callbacks": 3060,
+    "defuse_progress_callbacks": 0,
+    "carrying_within_any_site_radius_3d": 449,
+    "carrying_within_any_site_065radius_3d": 352,
+    "carrier_near_other_site_selected_far": 22,
+    "low_progress_10s_windows": 41,
+    "plant_start": 5,
+    "plant_complete_detail": 5,
+    "defuse_start": 0,
+    "defuse_complete_detail": 0,
+    "actual_fire_events": 821,
+    "fire_events_aligned_le2ticks": 821,
+    "fire_events_speed_gt1_2": 739,
+    "hit_events": 265,
+    "hp_damage": 8714.568508325869,
+    "kills_in_attackers": 56,
+    "deaths": 78,
+    "kills_primary_kill_reward": 54
+  }
+}
