@@ -161,7 +161,7 @@ class Env:
     def __init__(self, map_name="molo", seed=0, learner_seat=0,
                  npc_pool=("official-v2", "baseline", "cautious"),
                  win_target=2, live_seconds=30.0, terminate_on_death=True,
-                 sound_model="spatial", curriculum="full", duel_gap=6.0,
+                 sound_model="spatial", curriculum="full", duel_gap=6.0, force_carrier=False,
                  weight_profile=None, rng=None):
         self.map_name = map_name
         self.map = Map(map_name)
@@ -178,6 +178,8 @@ class Env:
         self.curriculum = curriculum
         self.duel_gap = duel_gap
         self.weight_profile = weight_profile or ("combat" if curriculum != "full" else "objective")
+        self.force_carrier = force_carrier
+        self._last_round = -1
         self.world = None
         self.npcs = []
         self.decisions = 0
@@ -213,10 +215,7 @@ class Env:
         g = self.duel_gap
         learner = w.players[self.learner_seat]
         enemy = next(p for p in w.players if p["team"] != self.learner_team)
-        learner.update(x=cx - g / 2.0, y=cy, z=cz + 0.1, vx=0.0, vy=0.0)
-        enemy.update(x=cx + g / 2.0, y=cy, z=cz + 0.1, vx=0.0, vy=0.0)
-        learner["yaw"] = math.atan2(-(enemy["y"] - learner["y"]), enemy["x"] - learner["x"])
-        enemy["yaw"] = math.atan2(-(learner["y"] - enemy["y"]), learner["x"] - enemy["x"])
+        self._place_pair_with_los(learner["seat"], enemy["seat"], cx, cy, cz, g)
         self.duel_enemy = enemy["seat"]
     def _stage_teams(self, mode):
         """Curriculum: put both teams on opposite ends of a bombsite so contact is
@@ -228,10 +227,18 @@ class Env:
         g = self.duel_gap
         ours = [p for p in w.players if p["team"] == self.learner_team][:n]
         theirs = [p for p in w.players if p["team"] != self.learner_team][:n]
-        for group, x in ((ours, cx - g / 2.0), (theirs, cx + g / 2.0)):
+        if ours and theirs:
+            self._place_pair_with_los(ours[0]["seat"], theirs[0]["seat"], cx, cy, cz, g)
+            ax, ay = ours[0]["x"], ours[0]["y"]
+            bx, by = theirs[0]["x"], theirs[0]["y"]
+        else:
+            ax, ay, bx, by = cx - g / 2.0, cy, cx + g / 2.0, cy
+        for group, (px, py) in ((ours, (ax, ay)), (theirs, (bx, by))):
             for i, p in enumerate(group):
-                p.update(x=x, y=cy + (i - (len(group) - 1) / 2.0) * 1.6, z=cz + 0.1,
-                         vx=0.0, vy=0.0, yaw=0.0 if x < cx else math.pi)
+                if i == 0:
+                    continue
+                p.update(x=px, y=py + i * 1.6, z=cz + 0.05, vx=0.0, vy=0.0)
+                p["yaw"] = math.atan2(-(by - ay), bx - ax) if group is ours else math.atan2(-(ay - by), ax - bx)
         self.staged_theirs = [p["seat"] for p in theirs]
     def _stage_plant(self):
         """Curriculum: learner is the attacker carrying the bomb, standing inside a
@@ -251,6 +258,45 @@ class Env:
                 x, y, z = w.map.spawn_zones[q["team"] % len(w.map.spawn_zones)]["pads"][0]["position"] \
                     if hasattr(w.map, "spawn_zones") else (cx + 40.0, cy + 40.0, cz)
                 q.update(x=float(x), y=float(y), z=float(z), vx=0.0, vy=0.0)
+
+    def _assign_bomb_to_learner(self):
+        """Training/eval device: make the learner the carrier so the plant chain can be
+        measured in full matches (otherwise an NPC teammate usually carries)."""
+        w = self.world
+        me = w.players[self.learner_seat]
+        if me["team"] != w.attack_team or not me.get("alive"):
+            return
+        for q in w.players:
+            q["carrying_bomb"] = False
+        me["carrying_bomb"] = True
+        w.bomb.update(state="held", carrier=self.learner_seat, position=None,
+                      planter=None, plant_progress=0)
+
+    def _sight_between(self, a_seat, b_seat):
+        w = self.world
+        a, b = w.players[a_seat], w.players[b_seat]
+        eye = [a["x"], a["y"], a["z"] + 1.62]
+        return self.map.sight(eye, [b["x"], b["y"], b["z"] + 1.18])
+
+    def _place_pair_with_los(self, a_seat, b_seat, cx, cy, cz, gap):
+        """Place two players `gap` apart around (cx, cy) on a bearing that has LOS."""
+        import math as _m
+        best = None
+        for k in range(8):
+            th = k * _m.pi / 4.0
+            dx, dy = _m.cos(th) * gap / 2.0, _m.sin(th) * gap / 2.0
+            w = self.world
+            a, b = w.players[a_seat], w.players[b_seat]
+            ax, ay = cx - dx, cy - dy
+            bx, by = cx + dx, cy + dy
+            a.update(x=ax, y=ay, z=cz + 0.05, vx=0.0, vy=0.0)
+            b.update(x=bx, y=by, z=cz + 0.05, vx=0.0, vy=0.0)
+            a["yaw"] = _m.atan2(-(by - ay), bx - ax)
+            b["yaw"] = _m.atan2(-(ay - by), ax - bx)
+            if self._sight_between(a_seat, b_seat):
+                return True
+            best = (ax, ay, bx, by)
+        return False
 
     def _hp_snapshot(self):
         return {q["seat"]: (q["hp"], q["alive"], q["team"]) for q in self.world.players}
@@ -369,6 +415,9 @@ class Env:
             self._stage_teams(self.curriculum)
         elif self.curriculum == "plant":
             self._stage_plant()
+        if self.force_carrier:
+            self._assign_bomb_to_learner()
+        self._last_round = self.world.round
         self._prev = self._hp_snapshot()
         self._prev_pot = self._potential(self.world, self.learner_seat)
         self._prev_wins = list(self.world.wins)
@@ -395,6 +444,10 @@ class Env:
         world.step(actions)
         self.decisions += 1
 
+        if self.force_carrier and world.round != self._last_round:
+            self._last_round = world.round
+            if world.bomb.get("state") != "planted":
+                self._assign_bomb_to_learner()
         after = self._hp_snapshot()
         seat = self.learner_seat
         team = self.learner_team
