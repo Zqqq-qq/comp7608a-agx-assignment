@@ -15,3 +15,5 @@
 - CSV 摘要的 notes 可填 event_id、版本清单相对路径；同一版本跨账号参赛时分别记录。
 - 补录须写真实补录时间、可核实的原发生时间与来源，不倒填成当时已经记录。
 - 详见 [留痕指南](../docs/recordkeeping.md)。
+
+| r006-v7-20261116-01 | 2026-11-16T08:12:45Z（上传；北京时间 16:12:45） | racing / rsi-racing-4.4 / QiuQiu-xuan | QiuQiu-xuan / DSH | 上传 + 准入通过 | [R006](R006-v7-dnf.md) | `8424ff727d2c9fbcb7418553146211660cabc18c281008d0a3c424fac685fa51` | submission `02e3b79b-de83-4379-aab2-59e62c70730f` / version v7 `ed5e9e0a-49d3-448b-909a-a5cfa155b58c` | 准入 passed；平台 highland/crossover 待验证 | — |
