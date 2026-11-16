@@ -1,0 +1,371 @@
+{
+ "matches": [
+  {
+   "id": "32b25c03-afcb-492d-8927-0d38437839fe",
+   "track": "highland",
+   "seat": 7,
+   "track_len_static": 6999.367,
+   "track_len_sim": 6999.367,
+   "design_violations": [],
+   "qualifying": {
+    "valid": false,
+    "lap_time_s": null,
+    "reason": "off_track"
+   },
+   "finished": null,
+   "retired": {
+    "reason": "damage",
+    "lap": 0
+   },
+   "pit_entries": 0,
+   "incidents": [
+    {
+     "reason": "off_track",
+     "s": 6591.071085376403
+    },
+    {
+     "reason": "off_track",
+     "s": 63.1499616062084
+    }
+   ]
+  },
+  {
+   "id": "72ebc899-a889-435a-9cc4-4043ace8359a",
+   "track": "crossover",
+   "seat": 5,
+   "track_len_static": 5803.167,
+   "track_len_sim": 5803.167,
+   "design_violations": [],
+   "qualifying": {
+    "valid": false,
+    "lap_time_s": null,
+    "reason": "retired"
+   },
+   "finished": null,
+   "retired": {
+    "reason": "damage",
+    "lap": 0
+   },
+   "pit_entries": 0,
+   "incidents": []
+  },
+  {
+   "id": "49fbc7a5-92bc-449d-bc0a-40e05bfd0cda",
+   "track": "parkland",
+   "seat": 2,
+   "track_len_static": 5795.843,
+   "track_len_sim": 5795.843,
+   "design_violations": [],
+   "qualifying": {
+    "valid": true,
+    "lap_time_s": 104.23345,
+    "reason": null
+   },
+   "finished": {
+    "position": 5,
+    "total_time_s": 523.932,
+    "lap": 4
+   },
+   "retired": null,
+   "pit_entries": 0,
+   "incidents": []
+  },
+  {
+   "id": "9dac20e7-be91-4201-bee9-09aa945a7bbd",
+   "track": "highland",
+   "seat": 2,
+   "track_len_static": 6999.367,
+   "track_len_sim": 6999.367,
+   "design_violations": [],
+   "qualifying": {
+    "valid": false,
+    "lap_time_s": null,
+    "reason": "off_track"
+   },
+   "finished": null,
+   "retired": {
+    "reason": "damage",
+    "lap": 0
+   },
+   "pit_entries": 0,
+   "incidents": [
+    {
+     "reason": "off_track",
+     "s": 6591.080201868289
+    },
+    {
+     "reason": "off_track",
+     "s": 63.64387795568215
+    }
+   ]
+  },
+  {
+   "id": "9fff6350-c8ba-4e00-8a75-9dad242de111",
+   "track": "parkland",
+   "seat": 2,
+   "track_len_static": 5795.843,
+   "track_len_sim": 5795.843,
+   "design_violations": [],
+   "qualifying": {
+    "valid": true,
+    "lap_time_s": 105.263952,
+    "reason": null
+   },
+   "finished": {
+    "position": 5,
+    "total_time_s": 470.594,
+    "lap": 4
+   },
+   "retired": null,
+   "pit_entries": 0,
+   "incidents": [
+    {
+     "reason": "contact",
+     "s": 1166.2508770535787
+    },
+    {
+     "reason": "contact",
+     "s": 2662.4989140017933
+    }
+   ]
+  },
+  {
+   "id": "b4b3f3e0-1514-4819-94c8-dea00ed9022a",
+   "track": "crossover",
+   "seat": 3,
+   "track_len_static": 5803.167,
+   "track_len_sim": 5803.167,
+   "design_violations": [],
+   "qualifying": {
+    "valid": false,
+    "lap_time_s": null,
+    "reason": "retired"
+   },
+   "finished": null,
+   "retired": {
+    "reason": "damage",
+    "lap": 0
+   },
+   "pit_entries": 0,
+   "incidents": []
+  },
+  {
+   "id": "7a0d7def-4383-4dcc-89f6-a88f10eba168",
+   "track": "highland",
+   "seat": 3,
+   "track_len_static": 6999.367,
+   "track_len_sim": 6999.367,
+   "design_violations": [],
+   "qualifying": {
+    "valid": false,
+    "lap_time_s": null,
+    "reason": "off_track"
+   },
+   "finished": null,
+   "retired": {
+    "reason": "damage",
+    "lap": 0
+   },
+   "pit_entries": 0,
+   "incidents": [
+    {
+     "reason": "off_track",
+     "s": 6591.119801076718
+    },
+    {
+     "reason": "off_track",
+     "s": 63.0612662984535
+    }
+   ]
+  },
+  {
+   "id": "295b5393-e34a-430c-9336-355250d425a7",
+   "track": "parkland",
+   "seat": 4,
+   "track_len_static": 5795.843,
+   "track_len_sim": 5795.843,
+   "design_violations": [],
+   "qualifying": {
+    "valid": true,
+    "lap_time_s": 114.322822,
+    "reason": null
+   },
+   "finished": {
+    "position": 5,
+    "total_time_s": 503.029,
+    "lap": 4
+   },
+   "retired": null,
+   "pit_entries": 0,
+   "incidents": []
+  },
+  {
+   "id": "7cb3ab23-73f5-4039-9f7e-a670f7213a53",
+   "track": "crossover",
+   "seat": 5,
+   "track_len_static": 5803.167,
+   "track_len_sim": 5803.167,
+   "design_violations": [],
+   "qualifying": {
+    "valid": false,
+    "lap_time_s": null,
+    "reason": "retired"
+   },
+   "finished": null,
+   "retired": {
+    "reason": "damage",
+    "lap": 0
+   },
+   "pit_entries": 0,
+   "incidents": []
+  },
+  {
+   "id": "c3ce138c-e7d6-49b8-9c41-0f48ed6adfec",
+   "track": "parkland",
+   "seat": 3,
+   "track_len_static": 5795.843,
+   "track_len_sim": 5795.843,
+   "design_violations": [],
+   "qualifying": {
+    "valid": true,
+    "lap_time_s": 101.139543,
+    "reason": null
+   },
+   "finished": {
+    "position": 2,
+    "total_time_s": 495.867,
+    "lap": 4
+   },
+   "retired": null,
+   "pit_entries": 0,
+   "incidents": []
+  }
+ ],
+ "tracks": {
+  "parkland": {
+   "drive": {
+    "completed": false,
+    "seconds": 200.0,
+    "maxn": 2.26,
+    "off": 0,
+    "distance": 5422.1
+   }
+  },
+  "highland": {
+   "drive": {
+    "completed": false,
+    "seconds": 200.0,
+    "maxn": 1.11,
+    "off": 0,
+    "distance": 4731.2
+   }
+  },
+  "crossover": {
+   "drive": {
+    "completed": false,
+    "seconds": 200.0,
+    "maxn": 0.71,
+    "off": 0,
+    "distance": 4301.8
+   }
+  }
+ },
+ "sanity": [
+  {
+   "id": "32b25c03-afcb-492d-8927-0d38437839fe",
+   "track": "highland",
+   "finite": true,
+   "moved": 473.98,
+   "s": 235.98,
+   "n": 244.96
+  },
+  {
+   "id": "72ebc899-a889-435a-9cc4-4043ace8359a",
+   "track": "crossover",
+   "finite": true,
+   "moved": 484.93,
+   "s": 484.33,
+   "n": 1.6
+  },
+  {
+   "id": "49fbc7a5-92bc-449d-bc0a-40e05bfd0cda",
+   "track": "parkland",
+   "finite": true,
+   "moved": 474.56,
+   "s": 470.85,
+   "n": 45.46
+  },
+  {
+   "id": "9dac20e7-be91-4201-bee9-09aa945a7bbd",
+   "track": "highland",
+   "finite": true,
+   "moved": 473.98,
+   "s": 235.98,
+   "n": 244.96
+  },
+  {
+   "id": "9fff6350-c8ba-4e00-8a75-9dad242de111",
+   "track": "parkland",
+   "finite": true,
+   "moved": 474.56,
+   "s": 470.85,
+   "n": 45.46
+  },
+  {
+   "id": "b4b3f3e0-1514-4819-94c8-dea00ed9022a",
+   "track": "crossover",
+   "finite": true,
+   "moved": 484.93,
+   "s": 484.33,
+   "n": 1.6
+  },
+  {
+   "id": "7a0d7def-4383-4dcc-89f6-a88f10eba168",
+   "track": "highland",
+   "finite": true,
+   "moved": 473.98,
+   "s": 235.98,
+   "n": 244.96
+  },
+  {
+   "id": "295b5393-e34a-430c-9336-355250d425a7",
+   "track": "parkland",
+   "finite": true,
+   "moved": 474.56,
+   "s": 470.85,
+   "n": 45.46
+  },
+  {
+   "id": "7cb3ab23-73f5-4039-9f7e-a670f7213a53",
+   "track": "crossover",
+   "finite": true,
+   "moved": 484.93,
+   "s": 484.33,
+   "n": 1.6
+  },
+  {
+   "id": "c3ce138c-e7d6-49b8-9c41-0f48ed6adfec",
+   "track": "parkland",
+   "finite": true,
+   "moved": 474.56,
+   "s": 470.85,
+   "n": 45.46
+  }
+ ],
+ "highland_geometry": {
+  "6591.1": {
+   "kappa": -0.06085,
+   "grade": 0.0063,
+   "wl": 6.39,
+   "wr": 6.39,
+   "hdg": -5.988
+  },
+  "63.1": {
+   "kappa": -0.0,
+   "grade": 0.0072,
+   "wl": 8.0,
+   "wr": 8.0,
+   "hdg": 2.088
+  }
+ }
+}

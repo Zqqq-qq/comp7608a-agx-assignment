@@ -1,0 +1,122 @@
+[
+ {
+  "id": "32b25c03-afcb-492d-8927-0d38437839fe",
+  "track": "highland",
+  "seat": 7,
+  "pairs": 150,
+  "mean_xy": 10.84,
+  "max_xy": 33.28,
+  "mean_dv": 6.43,
+  "max_abs_dv": 11.7,
+  "first_pred_off": 6591.4,
+  "first_act_off": 6591.3
+ },
+ {
+  "id": "72ebc899-a889-435a-9cc4-4043ace8359a",
+  "track": "crossover",
+  "seat": 5,
+  "pairs": 150,
+  "mean_xy": 3.45,
+  "max_xy": 13.2,
+  "mean_dv": 1.93,
+  "max_abs_dv": 7.6,
+  "first_pred_off": null,
+  "first_act_off": null
+ },
+ {
+  "id": "49fbc7a5-92bc-449d-bc0a-40e05bfd0cda",
+  "track": "parkland",
+  "seat": 2,
+  "pairs": 150,
+  "mean_xy": 16.01,
+  "max_xy": 42.1,
+  "mean_dv": -6.5,
+  "max_abs_dv": 8.86,
+  "first_pred_off": 5566.1,
+  "first_act_off": null
+ },
+ {
+  "id": "9dac20e7-be91-4201-bee9-09aa945a7bbd",
+  "track": "highland",
+  "seat": 2,
+  "pairs": 150,
+  "mean_xy": 5.78,
+  "max_xy": 15.5,
+  "mean_dv": 2.8,
+  "max_abs_dv": 6.21,
+  "first_pred_off": 6591.4,
+  "first_act_off": 6591.1
+ },
+ {
+  "id": "9fff6350-c8ba-4e00-8a75-9dad242de111",
+  "track": "parkland",
+  "seat": 2,
+  "pairs": 150,
+  "mean_xy": 16.15,
+  "max_xy": 42.65,
+  "mean_dv": -6.33,
+  "max_abs_dv": 8.52,
+  "first_pred_off": 5562.3,
+  "first_act_off": null
+ },
+ {
+  "id": "b4b3f3e0-1514-4819-94c8-dea00ed9022a",
+  "track": "crossover",
+  "seat": 3,
+  "pairs": 150,
+  "mean_xy": 2.35,
+  "max_xy": 7.62,
+  "mean_dv": 0.83,
+  "max_abs_dv": 5.29,
+  "first_pred_off": null,
+  "first_act_off": null
+ },
+ {
+  "id": "7a0d7def-4383-4dcc-89f6-a88f10eba168",
+  "track": "highland",
+  "seat": 3,
+  "pairs": 150,
+  "mean_xy": 6.69,
+  "max_xy": 23.65,
+  "mean_dv": 4.53,
+  "max_abs_dv": 10.18,
+  "first_pred_off": 6591.2,
+  "first_act_off": 6591.1
+ },
+ {
+  "id": "295b5393-e34a-430c-9336-355250d425a7",
+  "track": "parkland",
+  "seat": 4,
+  "pairs": 150,
+  "mean_xy": 14.43,
+  "max_xy": 38.26,
+  "mean_dv": -6.64,
+  "max_abs_dv": 9.35,
+  "first_pred_off": null,
+  "first_act_off": null
+ },
+ {
+  "id": "7cb3ab23-73f5-4039-9f7e-a670f7213a53",
+  "track": "crossover",
+  "seat": 5,
+  "pairs": 150,
+  "mean_xy": 2.5,
+  "max_xy": 9.95,
+  "mean_dv": 1.44,
+  "max_abs_dv": 6.49,
+  "first_pred_off": null,
+  "first_act_off": null
+ },
+ {
+  "id": "c3ce138c-e7d6-49b8-9c41-0f48ed6adfec",
+  "track": "parkland",
+  "seat": 3,
+  "pairs": 150,
+  "mean_xy": 17.06,
+  "max_xy": 46.34,
+  "mean_dv": -5.95,
+  "max_abs_dv": 8.21,
+  "first_pred_off": 5544.9,
+  "first_act_off": null
+ }
+]

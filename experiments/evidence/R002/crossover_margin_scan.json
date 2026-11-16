@@ -1,0 +1,102 @@
+[
+ {
+  "thresh": 3.2,
+  "gain": 0.6,
+  "maxn": 3.85
+ },
+ {
+  "thresh": 3.2,
+  "gain": 0.4,
+  "maxn": 3.99
+ },
+ {
+  "thresh": 3.0,
+  "gain": 0.2,
+  "maxn": 4.14
+ },
+ {
+  "thresh": 3.5,
+  "gain": 0.4,
+  "maxn": 4.32
+ },
+ {
+  "thresh": 3.2,
+  "gain": 0.2,
+  "maxn": 4.33
+ },
+ {
+  "thresh": 3.2,
+  "gain": 0.8,
+  "maxn": 4.47
+ },
+ {
+  "thresh": 3.8,
+  "gain": 0.4,
+  "maxn": 4.64
+ },
+ {
+  "thresh": 3.5,
+  "gain": 0.2,
+  "maxn": 4.66
+ },
+ {
+  "thresh": 3.0,
+  "gain": 0.6,
+  "maxn": 4.69
+ },
+ {
+  "thresh": 3.0,
+  "gain": 0.4,
+  "maxn": 4.75
+ },
+ {
+  "thresh": 4.0,
+  "gain": 0.4,
+  "maxn": 4.86
+ },
+ {
+  "thresh": 3.8,
+  "gain": 0.2,
+  "maxn": 4.99
+ },
+ {
+  "thresh": 3.5,
+  "gain": 0.6,
+  "maxn": 5.05
+ },
+ {
+  "thresh": 4.0,
+  "gain": 0.2,
+  "maxn": 5.21
+ },
+ {
+  "thresh": 3.5,
+  "gain": 0.8,
+  "maxn": 5.37
+ },
+ {
+  "thresh": 3.8,
+  "gain": 0.6,
+  "maxn": 5.65
+ },
+ {
+  "thresh": 3.0,
+  "gain": 0.8,
+  "maxn": 5.7
+ },
+ {
+  "thresh": 3.8,
+  "gain": 0.8,
+  "maxn": 5.8
+ },
+ {
+  "thresh": 4.0,
+  "gain": 0.8,
+  "maxn": 5.95
+ },
+ {
+  "thresh": 4.0,
+  "gain": 0.6,
+  "maxn": 6.08
+ }
+]
