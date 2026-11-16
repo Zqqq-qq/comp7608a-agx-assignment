@@ -182,6 +182,7 @@ class Env:
         self.duel_gap_range = duel_gap_range
         self.fire_gate = fire_gate
         self.trigger_tap = False
+        self.semi_auto_adapter = True
         self._fire_latch = False
         self.force_carrier = force_carrier
         self._last_round = -1
@@ -302,6 +303,33 @@ class Env:
                 return True
             best = (ax, ay, bx, by)
         return False
+
+    def _semi_auto_action(self, action, seat):
+        """Turn a held `fire` into press edges aligned with the weapon's readiness."""
+        if not self.semi_auto_adapter:
+            return action
+        p = self.world.players[seat]
+        gun = p["weapons"][p["active_slot"]] if p["active_slot"] < len(p["weapons"]) else None
+        if not gun or gun.get("id") == "knife":
+            return action
+        cat = None
+        try:
+            from fpslab.engine import CATALOG
+            cat = CATALOG.get(gun.get("id"))
+        except Exception:
+            cat = None
+        if cat is not None and cat.get("automatic"):
+            return action
+        ready = (gun.get("ammo", 0) > 0 and not gun.get("reload_until")
+                 and self.world.tick >= max(gun.get("shot_ready", 0), p.get("switch_until", 0)))
+        action = dict(action)
+        if gun.get("trigger_pressed"):
+            action["fire"] = False          # release so the next press is an edge
+        elif action.get("fire") and ready:
+            action["fire"] = True           # press exactly when the gun can fire
+        else:
+            action["fire"] = False
+        return action
 
     def _gate_fire(self, action, raw):
         """Suppress fire unless the aim error to the nearest visible enemy is small."""
@@ -471,6 +499,9 @@ class Env:
             else:
                 actions.append(self._npc_action(seat, obs_all[seat]))
         learner_action = self._gate_fire(actions[self.learner_seat], obs_all[self.learner_seat])
+        # trigger semantics are an engine property: apply to every seat, not just the learner
+        all_actions = {s: self._semi_auto_action(a, s) for s, a in enumerate(actions)}
+        learner_action = all_actions[self.learner_seat]
         if self.trigger_tap and learner_action.get("fire"):
             if self._fire_latch:
                 learner_action = dict(learner_action)
@@ -480,6 +511,7 @@ class Env:
                 self._fire_latch = True
         else:
             self._fire_latch = False
+        actions = [all_actions[s] for s in range(len(actions))]
         actions[self.learner_seat] = learner_action
         before = self._hp_snapshot()
         world.step(actions)

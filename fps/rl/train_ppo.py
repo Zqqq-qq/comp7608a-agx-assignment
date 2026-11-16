@@ -163,9 +163,11 @@ def main():
     ap.add_argument("--eval-episodes", type=int, default=4)
     ap.add_argument("--eval-npc", default="official-v2")
     ap.add_argument("--value-lr", type=float, default=1e-4)
+    ap.add_argument("--scale-rewards", type=int, default=1)
     ap.add_argument("--value-delta", type=float, default=1.0)
     ap.add_argument("--patience", type=int, default=3)
     ap.add_argument("--duel-gap", type=float, default=6.0)
+    ap.add_argument("--duel-gap-range", default="")
     a = ap.parse_args()
 
     import torch
@@ -203,9 +205,13 @@ def main():
     logf = open(HERE / a.log, "a", encoding="utf-8")
     best_score = -1e9
     vloss_hist = []
+    vf_acc = [0.0, 0]
     best_path = str(HERE / (a.out.replace('.pt', '_best.pt')))
 
     ENV = make_cfg(a.curriculum, a.duel_gap)
+    if a.duel_gap_range:
+        lo, hi = [float(x) for x in a.duel_gap_range.split("-")]
+        ENV["duel_gap_range"] = (lo, hi)
     if a.npc_pool:
         ENV["npc_pool"] = tuple(a.npc_pool.split(","))
     print("env cfg:", ENV)
@@ -234,8 +240,12 @@ def main():
 
             # 1) per-head reward scaling (EMA of batch std), stabilises value targets
             batch_std = heads.std(axis=0) + 1e-6
-            for i, key in enumerate(("dmg", "obj", "surv", "win")):
-                scales[key] = float(0.9 * scales[key] + 0.1 * max(1e-3, batch_std[i]))
+            if a.scale_rewards:
+                for i, key in enumerate(("dmg", "obj", "surv", "win")):
+                    scales[key] = float(0.9 * scales[key] + 0.1 * max(1e-3, batch_std[i]))
+            else:
+                for key in ("dmg", "obj", "surv", "win"):
+                    scales[key] = 1.0
             heads = heads / np.asarray([scales[k] for k in ("dmg", "obj", "surv", "win")], dtype=np.float32)
             val = val / np.asarray([scales[k] for k in ("dmg", "obj", "surv", "win")], dtype=np.float32)
             adv_h, ret = gae_heads(heads, val, done)
@@ -262,6 +272,7 @@ def main():
                     vf = torch.nn.functional.huber_loss(out["value"], ret_t[b], delta=a.value_delta)
                     ent = entropy_of(out).mean()
                     loss = pg + a.value_coef * vf - a.entropy * ent
+                    vf_acc[0] += float(vf.detach()); vf_acc[1] += 1
                     opt.zero_grad(set_to_none=True)
                     loss.backward()
                     torch.nn.utils.clip_grad_norm_(pol.parameters(), 0.5)
@@ -273,7 +284,10 @@ def main():
                        winrate=round(stats["wins"] / max(1, stats["episodes"]), 3),
                        mean_ret=round(stats["ret"] / max(1, stats["episodes"]), 2),
                        kills=stats["kills"], deaths=stats["deaths"], damage=round(stats["damage"], 1),
-                       loss=round(float(loss.detach()), 4), total_s=round(time.perf_counter() - t_start, 1))
+                       loss=round(float(loss.detach()), 4),
+                       vloss=round(vf_acc[0] / max(1, vf_acc[1]), 4),
+                       total_s=round(time.perf_counter() - t_start, 1))
+            vf_acc[0], vf_acc[1] = 0.0, 0
             if a.eval_every and (upd % a.eval_every == 0 or upd == a.updates):
                 ev = evaluate_policy(pol, ENV, a.eval_episodes)
                 row.update(eval_kills=ev["kills"], eval_deaths=ev["deaths"],
@@ -287,10 +301,10 @@ def main():
                 print(json.dumps(row, ensure_ascii=False), flush=True)
             logf.write(json.dumps(row) + "\n"); logf.flush()
             scale_path.write_text(json.dumps(scales), encoding="utf-8")
-            vloss_hist.append(float(loss.detach()))
+            vloss_hist.append(float(row['vloss']))
             if len(vloss_hist) > a.patience and a.patience > 0:
                 recent = vloss_hist[-a.patience:]
-                if recent[-1] > recent[0] * 1.5 and recent[-1] > 5.0:
+                if recent[-1] > recent[0] * 3.0 and recent[-1] > 50.0:
                     print(f"early stop: value loss growing {recent[0]:.2f} -> {recent[-1]:.2f}", flush=True)
                     break
             if upd % 5 == 0:
