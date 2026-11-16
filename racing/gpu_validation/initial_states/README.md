@@ -5,6 +5,13 @@ frame (tick 84053, t=1400.8833). `0bd_parkland_seat4.json` is the separate
 0bd winner state (seat 4, wet 0.346639). Neither is a raw frame dump and
 neither contains other cars' data.
 
+**Setup matching matters:** the 8fc winner seat1 uses ballast 40 / fuel 12;
+the frozen v8 setup is ballast 20 / fuel 9 and matches 8fc **seat5** (our
+car). `8fc_parkland_seat5.json` is the exact seat5 state (s=5778.930,
+n=-3.500, fuel 9) for testing the frozen v8 setup. Do not call a seat1
+state + v8 design an exact v8 replay; it mixes winner setup/state with the
+v8 design.
+
 Use it when you need the exact 8fc start instead of `official start grid P1`.
 The state is from the platform car (fuel 12.0 kg, soft tyres); the frozen v8
 design is separate. To compare v8 vs BC, feed the same state to both.

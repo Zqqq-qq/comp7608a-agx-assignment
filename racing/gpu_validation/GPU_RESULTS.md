@@ -94,6 +94,12 @@ distance. The runner now reports `max_abs_n_valid` and
   result; a GPU rerun is still required.
 - Dry v8/BC JSONL hashes are identical, confirming wet gating returns the
   fallback action. It does not imply a dry finish.
+- **Setup confound:** these 8fc/0bd runs used a winner initial state
+  (seat1/seat4, ballast 40 / fuel 12) with the frozen v8 design (ballast 20 /
+  fuel 9). That is not an exact v8 car. The frozen setup matches 8fc seat5,
+  whose state is now exported as `8fc_parkland_seat5.json`. The current
+  early-offtrack evidence is still dominated by full-lock launch steering,
+  but setup isolated A/B has not been run.
 
 ## What this does and does not prove
 

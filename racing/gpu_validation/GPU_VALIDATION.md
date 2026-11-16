@@ -71,8 +71,9 @@ RaceSim (no random seed). This is the same-condition A/B protocol.
 
 | case | track | wet | start |
 |---|---|---:|---|
-| 8fc | parkland | 0.765167 | `initial_states/8fc_parkland_seat1.json` |
-| 0bd | parkland | 0.346639 | `initial_states/0bd_parkland_seat4.json` |
+| 8fc winner seat1 | parkland | 0.765167 | `initial_states/8fc_parkland_seat1.json` (ballast40/fuel12; **not** frozen v8 setup) |
+| 8fc v8 seat5 | parkland | 0.765167 | `initial_states/8fc_parkland_seat5.json` (ballast20/fuel9; matches frozen v8 setup) |
+| 0bd winner seat4 | parkland | 0.346639 | `initial_states/0bd_parkland_seat4.json` (winner setup; not frozen v8) |
 | e535 | highland | 0.70 | official grid P1 (not an exact match replay) |
 | a014 | crossover | 0.70 | official grid P1 (not an exact match replay) |
 | dry-parkland | parkland | 0.00 | official grid P1 (not an exact match replay) |
@@ -80,6 +81,11 @@ RaceSim (no random seed). This is the same-condition A/B protocol.
 8fc and 0bd are now **different initial states** (different seat, grid slot,
 fuel/wetness), not two runs of the same grid state. e535/a014/dry are still
 same-condition grid cases; do not call them exact match replays.
+
+Setup/state matching: the frozen v8 design is ballast 20 / fuel 9 and matches
+8fc seat5, not winner seat1 (ballast 40 / fuel 12). For a clean v8-setup
+test, use `8fc_parkland_seat5.json`; for an exact winner replay, use seat1
+and the winner design. Mixing seat1 state with v8 design confounds setup.
 
 The exact 8fc initial state is now exported (no raw frames):
 
