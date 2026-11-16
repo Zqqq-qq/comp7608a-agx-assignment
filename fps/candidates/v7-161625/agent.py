@@ -26,6 +26,9 @@ USES = ["none", "plant", "defuse", "pickup"]
 BOMB_STATES = ["world", "carried", "planted", "unknown"]
 SLOTS = [0, 1, 2]
 VIEW_RANGE = 65.0
+# weapons that fire while the trigger is held; these need no manual edge
+AUTOMATIC = {"m4a1", "ak47", "aug", "sg553", "famas", "galil", "mp9", "mp7", "mac10",
+             "ump45", "p90", "bizon", "negev", "m249"}
 
 
 # ---------------------------------------------------------------- features
@@ -194,7 +197,8 @@ class Agent:
         if not me.get("alive"):
             return None
         speed = math.hypot(me.get("vx") or 0.0, me.get("vy") or 0.0)
-        if bomb.get("state") == "carried" and me.get("carrying_bomb") and self._site_hit(me):
+        if (bomb.get("state") in ("held", "carried") and me.get("carrying_bomb")
+                and self._site_hit(me)):
             return "plant"
         if bomb.get("state") == "planted" and obs.get("side") == "defend":
             pos = bomb.get("position")
@@ -216,6 +220,8 @@ class Agent:
         gun = ws[slot] if 0 <= slot < len(ws) else None
         if not gun or gun.get("id") == "knife":
             return action
+        if AUTOMATIC.get(gun.get("id")):
+            return action          # automatic weapons fire while held; no edge needed
         tick = obs.get("match_tick") or 0
         # the platform exposes readiness on `me`; per-weapon fields are not guaranteed
         ready_tick = max(float(me.get("shot_ready") or 0.0), float(me.get("switch_until") or 0.0),
@@ -304,8 +310,11 @@ class Agent:
         }
         primitive = self._objective_use(obs)
         if primitive:
+            # keep the weapon actually in hand: switching slots cancels plant/defuse progress
+            keep_slot = int((obs.get("me") or {}).get("active_slot", 1) or 1)
             action.update(use=primitive, move_forward=0.0, move_right=0.0,
-                          fire=False, reload=False, jump=False)
+                          fire=False, reload=False, jump=False,
+                          weapon_slot=keep_slot)
             self.last_fire = False
             return action
         if self.trigger_adapter:
