@@ -41,11 +41,14 @@ class AdapterTest(unittest.TestCase):
     def test_fields_and_tick(self):
         o = fake_obs()
         p0 = obs2_to_platform(o, 5795.843, 0.7, tick=0, track_id="parkland")
-        p1 = obs2_to_platform(o, 5795.843, 0.7, tick=124, track_id="parkland")
+        p1 = obs2_to_platform(o, 5795.843, 0.7, tick=248, track_id="parkland")
         self.assertEqual(p0["tick"], 0)
-        self.assertEqual(p1["tick"], 124)
-        self.assertEqual(p1["decision"], 62)
+        self.assertEqual(p1["tick"], 248)
+        self.assertEqual(p1["decision"], 248)
         self.assertEqual(len(p1["preview"]["rows"]), 24)
+        self.assertEqual(p1["preview"]["columns"],
+                         ["distance_m", "curvature_1pm", "grade",
+                          "half_width_left_m", "half_width_right_m", "aero_zone"])
         self.assertEqual(p1["self"]["aid_zone"], None)
         self.assertFalse(p1["self"]["aid_available"])
         self.assertFalse(p1["self"]["override_available"])

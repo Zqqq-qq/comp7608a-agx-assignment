@@ -1,4 +1,4 @@
-﻿"""GPU RaceSim 4-lap A/B runner for v8 vs wet BC.
+"""GPU RaceSim 4-lap A/B runner for v8 vs wet BC.
 
 Requires the third-party gpusim package built on the GPU host:
   bash sim/gpu/build.sh
@@ -30,7 +30,8 @@ from track import Track  # noqa: E402
 from race import RaceSim, OBS2_NAMES  # noqa: E402
 import agent as v8_agent  # noqa: E402
 from bc_policy import BCPolicy  # noqa: E402
-from platform_features import platform_to_features  # noqa: E402\nfrom obs2_adapter import obs2_to_platform  # noqa: E402
+from platform_features import platform_to_features  # noqa: E402
+from obs2_adapter import obs2_to_platform  # noqa: E402
 
 IX = {k: i for i, k in enumerate(OBS2_NAMES)}
 
@@ -93,7 +94,7 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     try:
         for step in range(max_decisions):
             o = sim.obs2()[0]
-            pobs = obs2_to_platform(o, T.L, wet, tick=step, track_id=track_id)
+            pobs = obs2_to_platform(o, T.L, wet, tick=2 * step, track_id=track_id)
             av = v8_agent.act(pobs)
             if policy == "bc":
                 feat = platform_to_features(pobs, T.L)
@@ -162,5 +163,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 

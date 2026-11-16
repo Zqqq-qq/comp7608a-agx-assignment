@@ -121,8 +121,9 @@ observation without importing CUDA:
 
 - `preview.rows` = `[15*k, pvK_curv, pvK_grade, pvK_wl, pvK_wr, pvK_zone]`;
   base_agent reads row[1] as curvature and row[2] as grade.
-- `tick` and `decision` are passed from the runner (`step`, `step//2`),
-  not fixed at 0.
+- `tick` is the 60 Hz physics tick (official observation increments by 2
+  per decision); the runner passes `tick=2*step`. `decision` is set to the
+  same tick-relative count. It is not fixed at 0.
 - `aid_zone=None`, `aid_available=False`, `override_available=False`:
   OBS2 does not expose the platform aid grant/zone. These are explicit
   "not available" semantics, not fabricated grants.
@@ -138,7 +139,8 @@ python -m unittest -v test_gpu_adapter.py
 ```
 
 `test_v8_first_step` calls `v8_agent.act()` once on the adapted observation;
-`test_fields_and_tick` checks tick 0 -> 124 and `decision` 0 -> 62.
+`test_fields_and_tick` checks tick 0 -> 248 and `decision` 0 -> 248,
+and the official six preview columns.
 
 ## Commands
 
@@ -187,3 +189,4 @@ separately, because RaceSim does not expose a legal "wall damage" boolean.
   validation bundle only.
 - v8 has never been uploaded to the platform. Platform latest remains v7.
 - A CPU 4-lap result is not a platform result.
+

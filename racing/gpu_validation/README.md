@@ -1,4 +1,4 @@
-﻿# GPU validation bundle
+# GPU validation bundle
 
 Owner: @QiuQiu-xuan (branch `racing/gpu-wall-bc-validation-qiuqiuxuan`)
 
@@ -15,7 +15,9 @@ gpu_validation/
   candidate_patch_v8/        v8 agent + design/plan/mechanics
   training/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
-    platform_features.py     platform obs -> BC feature vector\n    obs2_adapter.py          RaceSim OBS2 -> v8 platform obs (CPU-testable)\n    test_gpu_adapter.py      v8 first-step smoke + tick evolution
+    platform_features.py     platform obs -> BC feature vector
+    obs2_adapter.py          RaceSim OBS2 -> v8 platform obs (CPU-testable)
+    test_gpu_adapter.py      v8 first-step smoke + tick evolution
     wall_model.py            per-s CPU wall/damage proxy
     parkland_line.npz        platform finisher reference line
     wall_limits_all.npz      learned damage limits

@@ -63,6 +63,10 @@ def obs2_to_platform(o, track_len, wet, tick=0, track_id=""):
                     "air_temp_c": 24.0, "track_temp_c": 30.0,
                     "condition": "wet" if wet >= 0.5 else "dry"},
         "rivals": [], "phase": "race", "track_length_m": float(track_len),
-        "track_id": str(track_id), "tick": int(tick), "decision": int(tick // 2),
-        "laps_total": 4, "preview": {"rows": rows},
+        "track_id": str(track_id), "tick": int(tick), "decision": int(tick),
+        "laps_total": 4,
+        "preview": {"columns": ["distance_m", "curvature_1pm", "grade",
+                                 "half_width_left_m", "half_width_right_m", "aero_zone"],
+                    "rows": rows},
     }
+
