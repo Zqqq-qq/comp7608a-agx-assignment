@@ -62,6 +62,9 @@ the fallback action; it does not mean the dry case finished.
 I downloaded the attachment linked from the release body:
 `agx_stock_gpu_validation_logs.tar.gz` (294,581 B), SHA-256
 `FAA3430B612E257A4AAA124592D379F0FA44ACFC299AE63FA278D83DBA45EF2E`.
+The same tarball is now attached to the private release
+`GPU-Validation-Results-10-Stock-AB-Cases` so the team can download it
+directly.
 
 - All 10 JSON summaries match the PR table; every JSONL SHA-256 matches the
   `log_sha256` stored in its JSON.
