@@ -69,6 +69,19 @@ class AdapterTest(unittest.TestCase):
         self.assertAlmostEqual(float(f[1]), 0.7)
         self.assertAlmostEqual(float(f[2]), 0.1)
 
+    def test_v8_start_not_full_lock(self):
+        o = fake_obs()
+        o[IX["s"]] = 5794.93
+        o[IX["n"]] = -3.5
+        o[IX["speed"]] = 0.0
+        import agent as v8_agent
+        v8_agent.init(dict(weights_dir=os.path.join(HERE, "..", "candidate_patch_v8"),
+                           seat=1, contract_id="rsi-racing-4.4", role="driver", seed=0))
+        obs = obs2_to_platform(o, 5795.843, 0.765167, tick=0, track_id="parkland")
+        a = v8_agent.act(obs)
+        self.assertLess(abs(a["steer"]), 0.5,
+                        "default Parkland guard must not produce a full-lock start")
+
     def test_v8_first_step(self):
         import agent as v8_agent
         v8_agent.init(dict(weights_dir=os.path.join(HERE, "..", "candidate_patch_v8"),

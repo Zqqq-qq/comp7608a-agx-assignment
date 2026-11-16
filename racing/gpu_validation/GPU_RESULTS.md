@@ -85,6 +85,10 @@ distance. The runner now reports `max_abs_n_valid` and
   finisher is at `steer≈0` and remains at `n≈-3.5`. This is the direct
   lead for the early offtrack and is consistent with the Parkland guard
   being the suspect; the bundle now disables that guard by default.
+- Local platform-observation check with the guard disabled: v8 outputs
+  `steer≈-0.144` at the first race observation and `steer≈+0.144` at the
+  exported 8fc state, not full lock. This is a CPU policy check, not a GPU
+  result; a GPU rerun is still required.
 - Dry v8/BC JSONL hashes are identical, confirming wet gating returns the
   fallback action. It does not imply a dry finish.
 
