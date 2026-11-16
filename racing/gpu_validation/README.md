@@ -1,0 +1,52 @@
+# GPU validation bundle
+
+Owner: @QiuQiu-xuan (branch `racing/gpu-wall-bc-validation-qiuqiuxuan`)
+
+This directory contains the **code and small models** needed to reproduce the
+CPU-only observations and to run the same policies in a GPU `RaceSim`.
+
+It does **not** contain raw frames, `training.jsonl`, or platform logs.
+
+## Layout
+
+```text
+gpu_validation/
+  GPU_VALIDATION.md          request + exact return format
+  candidate_patch_v8/        v8 agent + design/plan/mechanics
+  training/
+    bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
+    platform_features.py     platform obs -> BC feature vector
+    wall_model.py            per-s CPU wall/damage proxy
+    parkland_line.npz        platform finisher reference line
+    wall_limits_all.npz      learned damage limits
+    throttle_mlp2.npz        general throttle
+    throttle_start_mlp.npz   start/low-speed throttle
+    bc_model_v2.npz          brake/steer heads
+    four_lap_compare.py      CPU 4-lap harness (reference only)
+    rollout_compare.py       CPU 5 s A/B (reference only)
+```
+
+## CPU results already observed (not platform results)
+
+- BC start throttle MAE on 8fc start: **0.098–0.109** vs v8 **0.086**.
+- 8fc 5 s: BC no damage after the parkland-guard fix.
+- Full CPU 4-lap: v8/BC still exceed `n ≈ 8` at `s ≈ 61`; CPU model line
+  disagrees with the platform finisher (`n ≈ 4.2`).
+- Therefore CPU is **screening only**; GPU/platform validation is required.
+
+## Tests
+
+```bash
+python -m unittest -v test_adapter.py test_bc_policy.py test_wall_model.py
+```
+
+## Path note
+
+The CPU helpers default to a Windows `GPUSIM_REF` path. Set:
+
+```bash
+export GPUSIM_REF=/path/to/gpusim/sim/ref
+```
+
+For the GPU runner, prefer `RaceSim` observations directly and only reuse
+`BCPolicy` and `platform_features`.
