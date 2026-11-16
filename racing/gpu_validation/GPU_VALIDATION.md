@@ -71,11 +71,15 @@ RaceSim (no random seed). This is the same-condition A/B protocol.
 
 | case | track | wet | start |
 |---|---|---:|---|
-| 8fc | parkland | 0.70 | official grid P1 |
-| 0bd | parkland | 0.70 | official grid P1 |
-| e535 | highland | 0.70 | official grid P1 |
-| a014 | crossover | 0.70 | official grid P1 |
-| dry-parkland | parkland | 0.00 | official grid P1 |
+| 8fc | parkland | 0.765167 | `initial_states/8fc_parkland_seat1.json` |
+| 0bd | parkland | 0.346639 | `initial_states/0bd_parkland_seat4.json` |
+| e535 | highland | 0.70 | official grid P1 (not an exact match replay) |
+| a014 | crossover | 0.70 | official grid P1 (not an exact match replay) |
+| dry-parkland | parkland | 0.00 | official grid P1 (not an exact match replay) |
+
+8fc and 0bd are now **different initial states** (different seat, grid slot,
+fuel/wetness), not two runs of the same grid state. e535/a014/dry are still
+same-condition grid cases; do not call them exact match replays.
 
 The exact 8fc initial state is now exported (no raw frames):
 
@@ -96,12 +100,19 @@ when you need to reproduce 8fc exactly. Do not commit raw frames.
 export GPUSIM_ROOT=/path/to/agx_racing_gpusim
 export GPUSIM_REF="$GPUSIM_ROOT/sim/ref"
 
-python gpu_runner.py --track parkland --wet 0.70 --policy v8 --out v8_parkland.json
-python gpu_runner.py --track parkland --wet 0.70 --policy bc --out bc_parkland.json
+python gpu_runner.py --track parkland --wet 0.765167 \
+  --initial-state initial_states/8fc_parkland_seat1.json \
+  --policy v8 --out v8_8fc.json --log v8_8fc.jsonl
+python gpu_runner.py --track parkland --wet 0.765167 \
+  --initial-state initial_states/8fc_parkland_seat1.json \
+  --policy bc --out bc_8fc.json --log bc_8fc.jsonl
 ```
 
-Repeat for `highland`/`crossover` and `--wet 0.0`. The runner logs a
-30-step trace and stops on `status != 1` or `lap >= 4`.
+For 0bd use `--wet 0.346639 --initial-state initial_states/0bd_parkland_seat4.json`.
+For e535/a014/dry use official grid and their wet values. The runner writes
+a full JSONL decision log, returns `max_abs_n`, `first_offtrack`, lap times,
+total time and log SHA-256; `damage` is null because RaceSim does not expose
+a platform damage flag.
 
 ## Commands
 

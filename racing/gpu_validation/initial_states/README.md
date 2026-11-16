@@ -1,8 +1,9 @@
-# 8fc exact initial state
+# 8fc / 0bd exact initial states
 
 `8fc_parkland_seat1.json` is a **single exported state** from the 8fc platform
-frame (tick 84053, t=1400.8833). It is not a raw frame dump and contains no
-other cars' data.
+frame (tick 84053, t=1400.8833). `0bd_parkland_seat4.json` is the separate
+0bd winner state (seat 4, wet 0.346639). Neither is a raw frame dump and
+neither contains other cars' data.
 
 Use it when you need the exact 8fc start instead of `official start grid P1`.
 The state is from the platform car (fuel 12.0 kg, soft tyres); the frozen v8
