@@ -162,6 +162,7 @@ class Env:
                  npc_pool=("official-v2", "baseline", "cautious"),
                  win_target=2, live_seconds=30.0, terminate_on_death=True,
                  sound_model="spatial", curriculum="full", duel_gap=6.0, duel_gap_range=None, fire_gate=None,
+                 stagger2=None,
                  force_carrier=False,
                  weight_profile=None, rng=None):
         self.map_name = map_name
@@ -183,6 +184,7 @@ class Env:
         self.fire_gate = fire_gate
         self.trigger_tap = False
         self.semi_auto_adapter = True
+        self.stagger2 = stagger2
         self._fire_latch = False
         self.force_carrier = force_carrier
         self._last_round = -1
@@ -245,6 +247,15 @@ class Env:
                     continue
                 p.update(x=px, y=py + i * 1.6, z=cz + 0.05, vx=0.0, vy=0.0)
                 p["yaw"] = math.atan2(-(by - ay), bx - ax) if group is ours else math.atan2(-(ay - by), ax - bx)
+        if self.stagger2 and len(theirs) > 1:
+            import math as _m
+            import numpy as _np
+            a0, b0 = ours[0], theirs[1]
+            vx, vy = b0["x"] - a0["x"], b0["y"] - a0["y"]
+            n = _m.hypot(vx, vy) or 1.0
+            b0.update(x=a0["x"] + vx / n * self.stagger2, y=a0["y"] + vy / n * self.stagger2,
+                      z=a0["z"] + 0.05, vx=0.0, vy=0.0)
+            b0["yaw"] = _m.atan2(-(a0["y"] - b0["y"]), a0["x"] - b0["x"])
         self.staged_theirs = [p["seat"] for p in theirs]
     def _stage_plant(self):
         """Curriculum: learner is the attacker carrying the bomb, standing inside a
@@ -526,14 +537,14 @@ class Env:
         team = self.learner_team
         r_heads = dict(dmg=0.0, obj=0.0, surv=0.0, win=0.0)
         # --- head 1: damage ---
-        dealt = 0.0
-        taken = 0.0
-        for s2, (hp2, alive2, team2) in after.items():
-            hp1, alive1, _ = before[s2]
-            if team2 != team:
-                dealt += max(0.0, hp1 - hp2)
-            elif s2 == seat:
-                taken += max(0.0, hp1 - hp2)
+        # Credit only damage the learner actually dealt / took. Summing every enemy's
+        # HP loss also counted teammates' damage, which let the learner "lie flat" and
+        # still collect the damage head.
+        new_events0 = world.events[self._ev_idx:]
+        dealt = sum(float(e.get("hp_damage") or 0.0) for e in new_events0
+                    if e.get("type") == "hit" and e.get("player") == seat)
+        taken = sum(float(e.get("hp_damage") or 0.0) for e in new_events0
+                    if e.get("type") == "hit" and e.get("target") == seat)
         kills = world.players[seat]["kills"]
         deaths = world.players[seat]["deaths"]
         r_heads["dmg"] += self.REWARD["dmg_dealt"] * dealt
@@ -591,7 +602,10 @@ class Env:
 
         self._prev_kills, self._prev_deaths = kills, deaths
         if self.weight_profile == "combat":
-            w = dict(dmg=1.0, obj=0.2, surv=0.5, win=1.0)
+            # staged combat: only own combat actions pay. Objective progress lets the
+            # learner walk to the site instead of fighting, and team-win rewards pay it for
+            # an NPC teammate's kills ("lying flat" arbitrage).
+            w = dict(dmg=1.0, obj=0.0, surv=0.2, win=0.0)
         else:
             w = self.HEAD_WEIGHTS[(side, bool(planted_now))]
         r = sum(w[k] * r_heads[k] for k in r_heads)
