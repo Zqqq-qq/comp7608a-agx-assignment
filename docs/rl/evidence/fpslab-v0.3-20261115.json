@@ -1,0 +1,565 @@
+{
+  "date": "2026-11-15",
+  "version": "0.3.0",
+  "engine": "fpslab-approx-0.3",
+  "unit_tests": {
+    "passed": 69,
+    "total": 69,
+    "scope": "local invariants and regressions, NOT official conformance"
+  },
+  "demo": {
+    "id": "f97babe0-77b6-425b-9592-471e0a1094d9",
+    "status": "completed",
+    "round_wins": [
+      1,
+      3
+    ],
+    "wall_seconds": 9.361,
+    "engine_version": "fpslab-approx-0.3",
+    "team_agents": [
+      "utility-demo",
+      "peer-how-v31"
+    ]
+  },
+  "utility_detonations": {
+    "smokegrenade": 20,
+    "flashbang": 16
+  },
+  "audio_events": 919,
+  "training_checks": [
+    {
+      "file": "training-seat0.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat1.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat2.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat3.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat4.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat5.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat6.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat7.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat8.jsonl.gz",
+      "passed": true
+    },
+    {
+      "file": "training-seat9.jsonl.gz",
+      "passed": true
+    }
+  ],
+  "source_snapshot_verified": true,
+  "source_hashes": {
+    "fpslab/worker.py": "a812abaa62e8d3f5408b05d6b7f2e3cccfe6ace2fb239e3809646de17f70c0c8",
+    "fpslab/maps.py": "57dfe8f667ac642d48f7507ad533762b523cae9aea9a7a7ec68a47aa0eba26c1",
+    "fpslab/runner.py": "e79e303c1580a21d27e559548869d396ab3f873d75665bae935add55f3b63063",
+    "fpslab/combat.py": "97932c203a6ccce196f714d0a9043214fe1d43ec5a19ffa4e639b88f0ea98cb3",
+    "fpslab/actions.py": "056162bb11d48e6b533c68e4a775d6c29f89b8fe51fd028b6aae60350305a896",
+    "fpslab/__init__.py": "40ba6395730decf574622a8f32fd0d4c2be13322727786654dfef4b2209169dd",
+    "fpslab/runtime.py": "e33552e26f29db4262cb6e645bfbb08b9b3e3d7386bea7756b8df5083c56ec2d",
+    "fpslab/engine.py": "14d021dda9614eb9a0d00d99a515ab4772a4a2c5282ec9c8d39bfd0a8fd91514",
+    "fpslab/geometry.py": "ec35e57e6fde8e019d42b2dc8623b8d5387a87b52534e47dbce38510817abb35",
+    "fpslab/audio.py": "c3eac41be2891d3782ae030a88394282e7579032604e033f1eca0515f32e8a6b",
+    "fpslab/utilities.py": "430af75ca601d2fbbf5eda9f19d7be4863e7242116561ac211c17e390ae6ccdd",
+    "fpslab/policies.py": "d05293cfd4cf6be892500914d93e8a3bde4153707837249ad621f84eee3916af",
+    "fpslab/calibration.py": "390cdcb28e10e25674d35760915d05f3c7a8be7c4cf59b23fdb53f29718592f3",
+    "fpslab/inventory.py": "e6bda1663baaa0f7f9db3bb9172fa405724b9d60608d48d62db393f81c789b11",
+    "data/reference/catalog.json": "152626c1561ea0eb5531df7af27d971958cff15423172617904ba772d61b162a",
+    "data/reference/utility-profile.json": "cde96d47c0b66f8f4fb83694aff54bcda5230154c8a89fe013a56bd999ec4004"
+  },
+  "original_maps_unchanged": true,
+  "browser": {
+    "replay_opened": true,
+    "slider_advanced": true,
+    "audio_toggle_and_playback": true,
+    "console_errors": []
+  },
+  "five_map_smoke": [
+    {
+      "map": "dust2",
+      "id": "38c4191b-2128-4105-8e0d-c5d63fe73c12",
+      "status": "completed",
+      "faults": 0,
+      "purpose": "0.5s live loading/call smoke only"
+    },
+    {
+      "map": "mirage",
+      "id": "616eae2b-fcf5-4e42-8a11-437a2c35f9ea",
+      "status": "completed",
+      "faults": 0,
+      "purpose": "0.5s live loading/call smoke only"
+    },
+    {
+      "map": "borgo",
+      "id": "52be1b83-ba39-4402-afc1-e91200cd9cf2",
+      "status": "completed",
+      "faults": 0,
+      "purpose": "0.5s live loading/call smoke only"
+    },
+    {
+      "map": "molo",
+      "id": "e43dedef-444a-4b6b-b310-c87b5b65e83b",
+      "status": "completed",
+      "faults": 0,
+      "purpose": "0.5s live loading/call smoke only"
+    },
+    {
+      "map": "nevaio",
+      "id": "e9c06932-af18-4f8e-95ad-756032f375a4",
+      "status": "completed",
+      "faults": 0,
+      "purpose": "0.5s live loading/call smoke only"
+    }
+  ],
+  "geometry": {
+    "native_binary_assets_available": false,
+    "native_solver": false,
+    "primitive_maps": [
+      "borgo",
+      "nevaio"
+    ],
+    "required_assets": "data/geometry descriptors list hashes and filenames; Molo descriptor missing"
+  },
+  "peer_data": {
+    "schema": "fpslab.peer-data-use.v1",
+    "date": "2026-11-15",
+    "repository_main_commit": "71f95dc9986cbec695ad9c42931787c5af402530",
+    "reviewed_code": [
+      {
+        "author": "HowseaonLink",
+        "repository": "Zqqq-qq/comp7608a-agx-assignment",
+        "ref": "origin/main",
+        "commit": "71f95dc9986cbec695ad9c42931787c5af402530",
+        "path": "baselines/fps/python-agent-v2.zip",
+        "file_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+        "agent_file": "agents/official_v2.py",
+        "agent_sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5",
+        "status": "official baseline archived by peer",
+        "usage": "Unchanged local interface regression/smoke input, no strategy performance claim"
+      },
+      {
+        "author": "HowseaonLink",
+        "repository": "Zqqq-qq/comp7608a-agx-assignment",
+        "ref": "origin/fps/v31-141105",
+        "commit": "19be4d033a913bf9cfe577c668200180935d4cd4",
+        "path": "fps/agent/agent.py",
+        "file_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+        "agent_file": "agents/peer_how_v31.py",
+        "agent_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+        "status": "PR #22 candidate, not merged; no real match association assumed",
+        "usage": "Unchanged local interface regression/smoke input, no strategy performance claim"
+      }
+    ],
+    "Jun040504": "No authored PR or code/log archive found in inspected main tree and listed FPS branches; not a claim about files outside these sources.",
+    "raw_training_logs_in_repo": "None found in inspected main tree and PR #18/#20/#22 file lists; F001 explicitly reports training export unavailable (504).",
+    "peer_linked_match": {
+      "match_id": "411a8c40-111c-40f8-8b09-5ecea4247ae0",
+      "map": "nevaio-r3-v54",
+      "reference": "main:experiments/F001.md and MATCHES.md; HowseaonLink seat 8, team 1. Actual frozen code version is marked unconfirmed in F001.",
+      "collection": "Existing public static/events were independently collected by Codex earlier, NOT raw private logs uploaded by the peer.",
+      "files": [
+        {
+          "name": "411a8c40-111c-40f8-8b09-5ecea4247ae0-events.jsonl",
+          "sha256": "7f17cc6f1718a466d043e9a45f8cd7c4966e320b24cfdd704ccb198d1dd49d11"
+        },
+        {
+          "name": "411a8c40-111c-40f8-8b09-5ecea4247ae0-static.jsonl",
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386"
+        }
+      ],
+      "clock_checks_before_fix": [
+        {
+          "event_id": "2070116287:125",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:130",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:176",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:182",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:194",
+          "kind": "reload_commit",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 76,
+          "v02_prediction": 76,
+          "v02_matched": true,
+          "v03_prediction": 76,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:205",
+          "kind": "reload_finish",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 137,
+          "v02_prediction": 137,
+          "v02_matched": true,
+          "v03_prediction": 137,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:237",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:238",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:2525",
+          "kind": "reload_commit",
+          "weapon": "m4a1",
+          "empty": true,
+          "observed_ticks": 92,
+          "v02_prediction": 92,
+          "v02_matched": true,
+          "v03_prediction": 92,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:2526",
+          "kind": "reload_finish",
+          "weapon": "m4a1",
+          "empty": true,
+          "observed_ticks": 185,
+          "v02_prediction": 185,
+          "v02_matched": true,
+          "v03_prediction": 185,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:2770",
+          "kind": "reload_commit",
+          "weapon": "m4a1",
+          "empty": true,
+          "observed_ticks": 92,
+          "v02_prediction": 92,
+          "v02_matched": true,
+          "v03_prediction": 92,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:2783",
+          "kind": "reload_finish",
+          "weapon": "m4a1",
+          "empty": true,
+          "observed_ticks": 185,
+          "v02_prediction": 185,
+          "v02_matched": true,
+          "v03_prediction": 185,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3292",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3295",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3366",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3375",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3379",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3397",
+          "kind": "reload_commit",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 76,
+          "v02_prediction": 76,
+          "v02_matched": true,
+          "v03_prediction": 76,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3399",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3411",
+          "kind": "reload_finish",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 137,
+          "v02_prediction": 137,
+          "v02_matched": true,
+          "v03_prediction": 137,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3474",
+          "kind": "reload_commit",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 61,
+          "v02_prediction": 55,
+          "v02_matched": false,
+          "v03_prediction": 61,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3475",
+          "kind": "reload_finish",
+          "weapon": "usp",
+          "empty": true,
+          "observed_ticks": 132,
+          "v02_prediction": 132,
+          "v02_matched": true,
+          "v03_prediction": 132,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3804",
+          "kind": "reload_commit",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 76,
+          "v02_prediction": 76,
+          "v02_matched": true,
+          "v03_prediction": 76,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3846",
+          "kind": "reload_commit",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 76,
+          "v02_prediction": 76,
+          "v02_matched": true,
+          "v03_prediction": 76,
+          "v03_matched": true
+        },
+        {
+          "event_id": "2070116287:3847",
+          "kind": "reload_finish",
+          "weapon": "pistol",
+          "empty": true,
+          "observed_ticks": 137,
+          "v02_prediction": 137,
+          "v02_matched": true,
+          "v03_prediction": 137,
+          "v03_matched": true
+        }
+      ],
+      "v02_matched": 18,
+      "total": 25,
+      "finding": "All 7 discrepancies are empty USP reload commits at +61 ticks, while previous Dust2 USP sample was nonempty +55. Finish remains +132. Update reload model to condition on empty magazine; this match is calibration after using the finding.",
+      "v03_matched_after_calibration": 25
+    },
+    "other_usage": [
+      "Public Nevaio static box/ramp and plant-zone geometry added; original coarse map unchanged.",
+      "Observed item_create/drop/pickup events informed opaque item ledger schema and single-owner/consumption invariants.",
+      "No utility throw or refund events in this match; it cannot validate those behaviors."
+    ],
+    "boundaries": [
+      "No peer private training.jsonl acquired or fabricated",
+      "No peer policy retraining or AGX version switch",
+      "No deduced v3/v31 match identity or claimed win-rate improvement",
+      "Public omniscient data only calibrates engine, never actor input"
+    ],
+    "archived_candidates": [
+      {
+        "file": "python-agent-v3-140145.zip",
+        "size_bytes": 4410,
+        "sha256": "542314249663bd1d2ad6417760c2ceb57dbacf791a04f97e318ad4accccd9896",
+        "agent_sha256": "f112ef1cd3ab921f724075eafbe01a54cd04ede51bdd76d3d93643336b666557",
+        "ref": "origin/fps/v3-140145",
+        "usage": "v3 archive identity only; not executed"
+      },
+      {
+        "file": "python-agent-v31-141105.zip",
+        "size_bytes": 4985,
+        "sha256": "33043ac85d63df69ac78fab5c574ef7ab6bf2c0b93be8a53c592088b7324d6c9",
+        "agent_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+        "ref": "origin/fps/v31-141105",
+        "usage": "v31 unchanged local interface regression; no match version inferred"
+      }
+    ]
+  },
+  "utility_parameter_provenance": {
+    "profile": "local-utility-v03",
+    "historical_public_parameters": {
+      "source_commit": "e0e7e858aec24c96c324113d7d91c9fce5085028",
+      "implementation": "rsi.games.fps_v55_utility",
+      "substep": 0.008333333333333333,
+      "throw_strength": {
+        "full": 1.0,
+        "lob": 0.5,
+        "drop": 0.0
+      },
+      "gravity": 8.128,
+      "sweep_radius": 0.06,
+      "bounce": 0.45,
+      "max_contacts": 4,
+      "resting_speed": 1.2,
+      "max_projectiles": 40,
+      "max_smokes": 40,
+      "max_fires": 12,
+      "max_fire_cells": 60,
+      "smoke_center_lift": 1.3,
+      "smoke_bloom_seconds": 1.8,
+      "bullet_hole_seconds": 0.7,
+      "bullet_recovery_seconds": 0.25,
+      "he_hole_seconds": 2.5,
+      "he_recovery_seconds": 0.6,
+      "smoke_chord_samples": 5,
+      "fire_interval_ticks": 12,
+      "fire_cell_radius": 0.75,
+      "flash_visibility": "none throughout hold + fade",
+      "friendly_damage": "thrower only",
+      "he_measurement_height": 0.9,
+      "bullet_append_hole_limit": 30,
+      "he_append_hole_limit": null
+    },
+    "source_url": "https://agx.cool/docs/agent/fps.zh.md",
+    "source_document_sha256": "f5c9835f35cca6b0ea306b68ce74c026209109def36a89216ca30627d670486b",
+    "source_status": "Previously obtained guide contained utility_physics; current 2026-11-15 guide omits this detail. Treat constants as historical, not current authority.",
+    "local_assumptions": {
+      "launch_speed": 16.0,
+      "loft_speed": 2.5,
+      "prime_seconds": 0.1,
+      "throw_cooldown_ticks": 30,
+      "flash_facing_scale": 0.25,
+      "smoke_hole_radius": 0.25,
+      "audio_occlusion_gain": 0.35
+    }
+  },
+  "limits": [
+    "No AGX utility trajectory/flash/refund/audio calibration",
+    "No complete original map binary assets",
+    "No CUDA backend or RL trainer",
+    "No AGX competition code switched",
+    "No original private peer training logs found or used"
+  ],
+  "source_distribution": {
+    "name": "agx-fps-lab-v0.3.zip",
+    "size_bytes": 3709446,
+    "sha256": "d51763c0c0c4633e0ce28aa6a6792c4f069587c5a3b3d245108b57a01f8a9e10",
+    "engine": "fpslab-approx-0.3",
+    "raw_private_logs_included": false,
+    "native_assets_included": false
+  }
+}

@@ -60,3 +60,7 @@
 | 2026-11-13 | Zqqq-qq（明确要求）；Codex 协助整理 | 确认本人后续聚焦 FPS 策略迭代，明确同组审阅/全局与迁移全员确认、进度共享和留痕职责；其他成员确认待回复 | PR #11；docs/team-review.md | 全组 |
 | 2026-11-13 | Jun040504、Yuxiao-Liu233（各自确认）；Codex 协助补录 | 按本人评论录入 FPS 与赛车选择，纠正表格漏记：FPS 3/3、赛车 2/2；同步 Qiu 最新模块待协商说明。归组齐全不代表最新协作约定已全员确认或已 Approve | #11 评论 6851680338、6851856204、6851493170 | 全组 |
 | 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
+
+| 2026-11-15 | Zqqq-qq（上传/拆PR/十场要求）；Codex 协助 | 导入 FPS Lab 0.3 实现/测试/来源与 PR23 FPS 历史，汇总运行/边界/十场模板；69项本地测试通过，未导入赛车实现或私有日志、未变更 AGX 版本，审阅待完成 | A-FPSLAB-IMPORT-20261115；docs/fpslab/README.md；tools/fpslab/IMPORT_MANIFEST.json | FPS 同伴优先，跨游戏方法同步全组 |
+| 2026-11-15 | Zqqq-qq（提供参考、明确数据校准要求）；Codex 协助 | 核对 cs2-web 固定提交与历史/现行 AGX 文档差异，新增模块对照、来源hash及复用边界；未移植、未训练或新增比赛结果，待同伴审阅 | PR #25；A-FPSLAB-CS2-REFERENCE-20261115；docs/fpslab/cs2-web-reference.md | HowseaonLink、Jun040504，确认待回复 |
+| 2026-11-15 | HowseaonLink（Windows诊断、补丁及本人实测）；Zqqq-qq要求处理，Codex在Mac集成/补修 | 采用How的UTF-8/路径补丁；Codex补全严格导出解析、跨平台策略管道、15个回归方法和CI矩阵，Mac84项及本地Dust2/既有真实日志检查通过；新Windows/Linux待复验，未新增AGX结果 | PR #25；A-FPSLAB-REVIEW-FIX-20261115；docs/fpslab/review-fixes-20261115.md | HowseaonLink、Jun040504复审；全局约定待全员确认 |

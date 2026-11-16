@@ -1,0 +1,80 @@
+{
+  "schema": "fpslab.external-reference.v1",
+  "verified_at_utc": "2026-11-15T05:41:21.918582+00:00",
+  "requested_by": "Zqqq-qq",
+  "purpose": "Static comparison reference only; final calibration and evaluation against AGX rules and matching real matches.",
+  "upstream": {
+    "repository": "https://github.com/apich/cs2-web",
+    "commit": "e0e7e858aec24c96c324113d7d91c9fce5085028",
+    "files": [
+      {
+        "path": "server/game.js",
+        "url": "https://github.com/apich/cs2-web/blob/e0e7e858aec24c96c324113d7d91c9fce5085028/server/game.js",
+        "bytes": 81555,
+        "sha256": "d8e06bfb73fc6665590c616c82683c0ea17daf7de7977670c0ab23364d2e4a56"
+      },
+      {
+        "path": "server/grenades.js",
+        "url": "https://github.com/apich/cs2-web/blob/e0e7e858aec24c96c324113d7d91c9fce5085028/server/grenades.js",
+        "bytes": 14983,
+        "sha256": "49f1b09730fc94344e73cfcad40a1176ce9447bb8ccbd060b36379a8977b7a78"
+      },
+      {
+        "path": "shared/weapons.js",
+        "url": "https://github.com/apich/cs2-web/blob/e0e7e858aec24c96c324113d7d91c9fce5085028/shared/weapons.js",
+        "bytes": 16804,
+        "sha256": "b7eceb6be812549ae5681e1649f31dcf5a9cf4064f47255a4b24fe812ae6cd0d"
+      },
+      {
+        "path": "LICENSE.md",
+        "url": "https://github.com/apich/cs2-web/blob/e0e7e858aec24c96c324113d7d91c9fce5085028/LICENSE.md",
+        "bytes": 895,
+        "sha256": "51182ef6fe708cec74eded9ed05a57e48c79e08a99257ab32504465595fd522e"
+      }
+    ],
+    "license_status": "LICENSE.md states no general open-source license assigned; no third-party source or assets imported."
+  },
+  "agx_current": {
+    "url": "https://agx.cool/docs/agent/fps.zh.md",
+    "bytes": 54688,
+    "sha256": "63df75aef7cb1afd4803aef4fc7ebf015e54e51d488212913ddba45b10a1c1b1",
+    "cs2_web_commit_statement_present": false,
+    "observation": "Current guide states kit is not a complete simulator and final evaluation is on the platform."
+  },
+  "agx_historical_cache": {
+    "source_url": "https://agx.cool/docs/agent/fps.zh.md",
+    "local_cache_basename": "fps-current.zh.md",
+    "bytes": 59853,
+    "sha256": "a8b7b5f5f4ebbf853cfcc0d20978f644e1c6f0d4e1c182cd72a3e459b6214c68",
+    "statement_line": 418,
+    "referenced_commit": "e0e7e858aec24c96c324113d7d91c9fce5085028",
+    "referenced_modules": [
+      "server/grenades.js",
+      "game.js"
+    ],
+    "original_retrieved_at": null,
+    "original_retrieved_at_note": "Not recorded in this cache; do not substitute this verification time.",
+    "evidence_scope": "Prior locally saved guide text; current live guide no longer contains this section. Not an official upstream repository declaration or current engine equivalence proof."
+  },
+  "comparison_observations": [
+    {
+      "source": "server/game.js::endRound",
+      "line": 525,
+      "scope": "Pinned public code, static only",
+      "observation": "Winning and losing players receive 3250 and 1900 respectively in this method."
+    },
+    {
+      "source": "AGX guide economy section",
+      "scope": "Current fetched guide, not a runtime probe",
+      "observation": "Separately specifies objective victory 3500 and loss-level increments, so third-party economy is not interchangeable."
+    }
+  ],
+  "local_existing_review_gap": "PR25 verify/audit record ordering issue remains pending; documentation change does not fix it.",
+  "validation": {
+    "third_party_code_executed": false,
+    "third_party_code_imported_to_repository": false,
+    "engine_modified": false,
+    "new_agx_matches_or_training": false,
+    "equivalence_claim": false
+  }
+}

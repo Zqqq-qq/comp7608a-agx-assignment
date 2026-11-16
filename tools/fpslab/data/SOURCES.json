@@ -1,0 +1,35 @@
+{
+  "source_url": "https://agx.cool/docs/schema/kits/agx-fps-kit.zip",
+  "source_sha256": "829210ffdeb345e90efb5d846e02027b14b588d2e813b44ae66b0bfe48ee1aac",
+  "status": "Previously downloaded official public map data; local approximation only",
+  "maps": [
+    {
+      "file": "fps-borgo.mapdata.json",
+      "sha256": "8ec6c47cebe58cf8553db11bc12d6049983f4dd0e356da13d3cb1b8a4e1499ca"
+    },
+    {
+      "file": "fps-dust2.mapdata.json",
+      "sha256": "f5f95917b598c1abc3f2a1bf061a6b0a1f968b0ee22472c3c947c1f80258b4d1"
+    },
+    {
+      "file": "fps-mirage.mapdata.json",
+      "sha256": "8413d9cbf046b71e63ac39aabfcfc8b5696af1e9eb9502d6b4f7e8bfd419db3c"
+    },
+    {
+      "file": "fps-molo.mapdata.json",
+      "sha256": "33c45a56aaf95ecfd3cee4cbdbbbca68f68da3d88237ddee3691fc9089ca7bd8"
+    },
+    {
+      "file": "fps-nevaio.mapdata.json",
+      "sha256": "ad8ed396d20c87394ad61a66321d1b7b8e5fa938f85ff24f014173065bcc26ad"
+    }
+  ],
+  "agents": [
+    {
+      "file": "agents/official_v2.py",
+      "source_url": "https://agx.cool/docs/schema/fps.example.zip",
+      "sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5",
+      "status": "Unmodified reference; only local adapter smoke-tested"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://agx.cool/docs/agent/fps.zh.md",
+  "retrieved_for_update": "2026-11-15",
+  "sha256": "63df75aef7cb1afd4803aef4fc7ebf015e54e51d488212913ddba45b10a1c1b1",
+  "catalog_extraction": "JSON code fence containing weapons; values unchanged",
+  "catalog_sha256": "152626c1561ea0eb5531df7af27d971958cff15423172617904ba772d61b162a",
+  "warning": "Public parameters are not the authoritative collision engine or complete damage formulas."
+}

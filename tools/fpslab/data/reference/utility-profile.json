@@ -1,0 +1,48 @@
+{
+  "profile": "local-utility-v03",
+  "historical_public_parameters": {
+    "source_commit": "e0e7e858aec24c96c324113d7d91c9fce5085028",
+    "implementation": "rsi.games.fps_v55_utility",
+    "substep": 0.008333333333333333,
+    "throw_strength": {
+      "full": 1.0,
+      "lob": 0.5,
+      "drop": 0.0
+    },
+    "gravity": 8.128,
+    "sweep_radius": 0.06,
+    "bounce": 0.45,
+    "max_contacts": 4,
+    "resting_speed": 1.2,
+    "max_projectiles": 40,
+    "max_smokes": 40,
+    "max_fires": 12,
+    "max_fire_cells": 60,
+    "smoke_center_lift": 1.3,
+    "smoke_bloom_seconds": 1.8,
+    "bullet_hole_seconds": 0.7,
+    "bullet_recovery_seconds": 0.25,
+    "he_hole_seconds": 2.5,
+    "he_recovery_seconds": 0.6,
+    "smoke_chord_samples": 5,
+    "fire_interval_ticks": 12,
+    "fire_cell_radius": 0.75,
+    "flash_visibility": "none throughout hold + fade",
+    "friendly_damage": "thrower only",
+    "he_measurement_height": 0.9,
+    "bullet_append_hole_limit": 30,
+    "he_append_hole_limit": null
+  },
+  "source_url": "https://agx.cool/docs/agent/fps.zh.md",
+  "source_document_sha256": "f5c9835f35cca6b0ea306b68ce74c026209109def36a89216ca30627d670486b",
+  "source_status": "Previously obtained guide contained utility_physics; current 2026-11-15 guide omits this detail. Treat constants as historical, not current authority.",
+  "local_assumptions": {
+    "launch_speed": 16.0,
+    "loft_speed": 2.5,
+    "prime_seconds": 0.1,
+    "throw_cooldown_ticks": 30,
+    "flash_facing_scale": 0.25,
+    "smoke_hole_radius": 0.25,
+    "audio_occlusion_gain": 0.35
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "schema": "fpslab.peer-data-use.v1",
+  "date": "2026-11-15",
+  "repository_main_commit": "71f95dc9986cbec695ad9c42931787c5af402530",
+  "reviewed_code": [
+    {
+      "author": "HowseaonLink",
+      "repository": "Zqqq-qq/comp7608a-agx-assignment",
+      "ref": "origin/main",
+      "commit": "71f95dc9986cbec695ad9c42931787c5af402530",
+      "path": "baselines/fps/python-agent-v2.zip",
+      "file_sha256": "79541cbda794b2c135486cbe6a21d0d21911ea133ff218f9993bf9702abff4fa",
+      "agent_file": "agents/official_v2.py",
+      "agent_sha256": "fe7f0d71b0817919fdc62831a77ec4ea6982e15441a157083579b19096946cc5",
+      "status": "official baseline archived by peer",
+      "usage": "Unchanged local interface regression/smoke input, no strategy performance claim"
+    },
+    {
+      "author": "HowseaonLink",
+      "repository": "Zqqq-qq/comp7608a-agx-assignment",
+      "ref": "origin/fps/v31-141105",
+      "commit": "19be4d033a913bf9cfe577c668200180935d4cd4",
+      "path": "fps/agent/agent.py",
+      "file_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+      "agent_file": "agents/peer_how_v31.py",
+      "agent_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+      "status": "PR #22 candidate, not merged; no real match association assumed",
+      "usage": "Unchanged local interface regression/smoke input, no strategy performance claim"
+    }
+  ],
+  "Jun040504": "No authored PR or code/log archive found in inspected main tree and listed FPS branches; not a claim about files outside these sources.",
+  "raw_training_logs_in_repo": "None found in inspected main tree and PR #18/#20/#22 file lists; F001 explicitly reports training export unavailable (504).",
+  "peer_linked_match": {
+    "match_id": "411a8c40-111c-40f8-8b09-5ecea4247ae0",
+    "map": "nevaio-r3-v54",
+    "reference": "main:experiments/F001.md and MATCHES.md; HowseaonLink seat 8, team 1. Actual frozen code version is marked unconfirmed in F001.",
+    "collection": "Existing public static/events were independently collected by Codex earlier, NOT raw private logs uploaded by the peer.",
+    "files": [
+      {
+        "name": "411a8c40-111c-40f8-8b09-5ecea4247ae0-events.jsonl",
+        "sha256": "7f17cc6f1718a466d043e9a45f8cd7c4966e320b24cfdd704ccb198d1dd49d11"
+      },
+      {
+        "name": "411a8c40-111c-40f8-8b09-5ecea4247ae0-static.jsonl",
+        "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386"
+      }
+    ],
+    "clock_checks_before_fix": [
+      {
+        "event_id": "2070116287:125",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:130",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:176",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:182",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:194",
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 76,
+        "v02_prediction": 76,
+        "v02_matched": true,
+        "v03_prediction": 76,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:205",
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 137,
+        "v02_prediction": 137,
+        "v02_matched": true,
+        "v03_prediction": 137,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:237",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:238",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:2525",
+        "kind": "reload_commit",
+        "weapon": "m4a1",
+        "empty": true,
+        "observed_ticks": 92,
+        "v02_prediction": 92,
+        "v02_matched": true,
+        "v03_prediction": 92,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:2526",
+        "kind": "reload_finish",
+        "weapon": "m4a1",
+        "empty": true,
+        "observed_ticks": 185,
+        "v02_prediction": 185,
+        "v02_matched": true,
+        "v03_prediction": 185,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:2770",
+        "kind": "reload_commit",
+        "weapon": "m4a1",
+        "empty": true,
+        "observed_ticks": 92,
+        "v02_prediction": 92,
+        "v02_matched": true,
+        "v03_prediction": 92,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:2783",
+        "kind": "reload_finish",
+        "weapon": "m4a1",
+        "empty": true,
+        "observed_ticks": 185,
+        "v02_prediction": 185,
+        "v02_matched": true,
+        "v03_prediction": 185,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3292",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3295",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3366",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3375",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3379",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3397",
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 76,
+        "v02_prediction": 76,
+        "v02_matched": true,
+        "v03_prediction": 76,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3399",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3411",
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 137,
+        "v02_prediction": 137,
+        "v02_matched": true,
+        "v03_prediction": 137,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3474",
+        "kind": "reload_commit",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 61,
+        "v02_prediction": 55,
+        "v02_matched": false,
+        "v03_prediction": 61,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3475",
+        "kind": "reload_finish",
+        "weapon": "usp",
+        "empty": true,
+        "observed_ticks": 132,
+        "v02_prediction": 132,
+        "v02_matched": true,
+        "v03_prediction": 132,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3804",
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 76,
+        "v02_prediction": 76,
+        "v02_matched": true,
+        "v03_prediction": 76,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3846",
+        "kind": "reload_commit",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 76,
+        "v02_prediction": 76,
+        "v02_matched": true,
+        "v03_prediction": 76,
+        "v03_matched": true
+      },
+      {
+        "event_id": "2070116287:3847",
+        "kind": "reload_finish",
+        "weapon": "pistol",
+        "empty": true,
+        "observed_ticks": 137,
+        "v02_prediction": 137,
+        "v02_matched": true,
+        "v03_prediction": 137,
+        "v03_matched": true
+      }
+    ],
+    "v02_matched": 18,
+    "total": 25,
+    "finding": "All 7 discrepancies are empty USP reload commits at +61 ticks, while previous Dust2 USP sample was nonempty +55. Finish remains +132. Update reload model to condition on empty magazine; this match is calibration after using the finding.",
+    "v03_matched_after_calibration": 25
+  },
+  "other_usage": [
+    "Public Nevaio static box/ramp and plant-zone geometry added; original coarse map unchanged.",
+    "Observed item_create/drop/pickup events informed opaque item ledger schema and single-owner/consumption invariants.",
+    "No utility throw or refund events in this match; it cannot validate those behaviors."
+  ],
+  "boundaries": [
+    "No peer private training.jsonl acquired or fabricated",
+    "No peer policy retraining or AGX version switch",
+    "No deduced v3/v31 match identity or claimed win-rate improvement",
+    "Public omniscient data only calibrates engine, never actor input"
+  ],
+  "archived_candidates": [
+    {
+      "file": "python-agent-v3-140145.zip",
+      "size_bytes": 4410,
+      "sha256": "542314249663bd1d2ad6417760c2ceb57dbacf791a04f97e318ad4accccd9896",
+      "agent_sha256": "f112ef1cd3ab921f724075eafbe01a54cd04ede51bdd76d3d93643336b666557",
+      "ref": "origin/fps/v3-140145",
+      "usage": "v3 archive identity only; not executed"
+    },
+    {
+      "file": "python-agent-v31-141105.zip",
+      "size_bytes": 4985,
+      "sha256": "33043ac85d63df69ac78fab5c574ef7ab6bf2c0b93be8a53c592088b7324d6c9",
+      "agent_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+      "ref": "origin/fps/v31-141105",
+      "usage": "v31 unchanged local interface regression; no match version inferred"
+    }
+  ]
+}

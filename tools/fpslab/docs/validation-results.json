@@ -1,0 +1,1232 @@
+{
+  "unit_tests": 11,
+  "http": {
+    "match": {
+      "id": "5125764b-0eeb-4733-abcf-c4d650b9d637",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "created_at": 1794672137.7680779,
+      "completed_at": 1794672138.6404328,
+      "status": "completed",
+      "map": "arena",
+      "map_id": "training-arena-v1",
+      "seed": 42,
+      "preset": "quick",
+      "config": {
+        "map": "arena",
+        "seed": 42,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 1.0,
+        "live_seconds": 35.0,
+        "post_seconds": 0.7,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "team_agents": [
+        "baseline",
+        "cautious"
+      ],
+      "winner": null,
+      "round_wins": [
+        2,
+        2
+      ],
+      "rounds": [
+        {
+          "type": "round_end",
+          "event_id": "local:42:83",
+          "match_tick": 607,
+          "round_index": 0,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:42:170",
+          "match_tick": 1270,
+          "round_index": 1,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:42:296",
+          "match_tick": 3021,
+          "round_index": 2,
+          "round_winner": 1,
+          "reason": "bomb_explode",
+          "round_wins": [
+            2,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:42:412",
+          "match_tick": 4363,
+          "round_index": 3,
+          "round_winner": 1,
+          "reason": "elimination",
+          "round_wins": [
+            2,
+            2
+          ]
+        }
+      ],
+      "wall_seconds": 0.872,
+      "sim_seconds": 73.417,
+      "decisions": 1469,
+      "seat_decisions": 14690,
+      "seat_decisions_per_second": 16839,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 3,
+          "deaths": 2,
+          "assists": 1,
+          "damage": 324.101,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 5,
+          "deaths": 1,
+          "assists": 2,
+          "damage": 515.298,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 3,
+          "deaths": 2,
+          "assists": 3,
+          "damage": 240.055,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 6,
+          "deaths": 3,
+          "assists": 1,
+          "damage": 619.48,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 3,
+          "damage": 167.319,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 1,
+          "deaths": 4,
+          "assists": 1,
+          "damage": 222.126,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 2,
+          "deaths": 4,
+          "assists": 3,
+          "damage": 247.417,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 1,
+          "deaths": 3,
+          "assists": 3,
+          "damage": 191.276,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 2,
+          "deaths": 4,
+          "assists": 1,
+          "damage": 315.588,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 4,
+          "deaths": 3,
+          "assists": 0,
+          "damage": 375.027,
+          "faults": 0
+        }
+      ],
+      "recorded": true,
+      "map_diagnostics": {
+        "component_count": 1,
+        "projection": "lowest-layer-2d"
+      }
+    },
+    "source_snapshot_verified": true,
+    "ten_training_exports_verified": true,
+    "same_origin_checks": true,
+    "agent_registration": {
+      "id": "local-6d808a6b5bc38570",
+      "name": "空动作模板 · 本地示例",
+      "description": "用户信任的本地 Python 文件；独立进程运行",
+      "kind": "python",
+      "trusted": true,
+      "sha256": "6d808a6b5bc385700d769e75bed4c3a8ccb74ceac079d1823ac342a71886d13c",
+      "created_at": 1794672138.965555
+    },
+    "assets_http_200": true
+  },
+  "engine": {
+    "map_smoke": [
+      {
+        "map": "dust2",
+        "cells": 6663,
+        "components": 6,
+        "id": "d3c36344-08fb-4e4c-bae5-71f4cfdc7ede",
+        "status": "completed",
+        "faults": 0
+      },
+      {
+        "map": "mirage",
+        "cells": 5315,
+        "components": 22,
+        "id": "f262c80f-8a70-4bc7-9df1-86986c8d48f5",
+        "status": "completed",
+        "faults": 0
+      },
+      {
+        "map": "borgo",
+        "cells": 9146,
+        "components": 2,
+        "id": "07809235-886a-4928-8dd9-07d0bd3827be",
+        "status": "completed",
+        "faults": 0
+      },
+      {
+        "map": "molo",
+        "cells": 9851,
+        "components": 2,
+        "id": "2cbbede0-8c64-47f6-8fd9-b5daf6ede8d6",
+        "status": "completed",
+        "faults": 0
+      },
+      {
+        "map": "nevaio",
+        "cells": 10595,
+        "components": 2,
+        "id": "31d9c17f-8a28-41e8-aa1d-6bd0cafad866",
+        "status": "completed",
+        "faults": 0
+      }
+    ],
+    "full_clock": {
+      "id": "5b8f1968-7a99-43ad-8236-bc02a33e7764",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "created_at": 1794672227.5185685,
+      "completed_at": 1794672230.169101,
+      "status": "completed",
+      "map": "arena",
+      "map_id": "training-arena-v1",
+      "seed": 27,
+      "preset": "standard",
+      "config": {
+        "map": "arena",
+        "seed": 27,
+        "preset": "standard",
+        "win_target": 13,
+        "buy_seconds": 6.0,
+        "live_seconds": 115.0,
+        "post_seconds": 5.0,
+        "plant_seconds": 3.0,
+        "fuse_seconds": 40.0,
+        "kit_seconds": 5.0,
+        "no_kit_seconds": 10.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "team_agents": [
+        "baseline",
+        "cautious"
+      ],
+      "winner": 0,
+      "round_wins": [
+        13,
+        1
+      ],
+      "rounds": [
+        {
+          "type": "round_end",
+          "event_id": "local:27:86",
+          "match_tick": 907,
+          "round_index": 0,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:173",
+          "match_tick": 2128,
+          "round_index": 1,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:258",
+          "match_tick": 3472,
+          "round_index": 2,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            3,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:378",
+          "match_tick": 5071,
+          "round_index": 3,
+          "round_winner": 1,
+          "reason": "elimination",
+          "round_wins": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:500",
+          "match_tick": 6490,
+          "round_index": 4,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            4,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:610",
+          "match_tick": 7708,
+          "round_index": 5,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            5,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:701",
+          "match_tick": 9049,
+          "round_index": 6,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            6,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:799",
+          "match_tick": 10267,
+          "round_index": 7,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            7,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:903",
+          "match_tick": 11686,
+          "round_index": 8,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            8,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:995",
+          "match_tick": 12886,
+          "round_index": 9,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            9,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:1097",
+          "match_tick": 14257,
+          "round_index": 10,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            10,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:1178",
+          "match_tick": 15493,
+          "round_index": 11,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            11,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:1302",
+          "match_tick": 18059,
+          "round_index": 12,
+          "round_winner": 0,
+          "reason": "defuse",
+          "round_wins": [
+            12,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:27:1420",
+          "match_tick": 19720,
+          "round_index": 13,
+          "round_winner": 0,
+          "reason": "elimination",
+          "round_wins": [
+            13,
+            1
+          ]
+        }
+      ],
+      "wall_seconds": 2.651,
+      "sim_seconds": 333.667,
+      "decisions": 6674,
+      "seat_decisions": 66740,
+      "seat_decisions_per_second": 25180,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 11,
+          "deaths": 5,
+          "assists": 4,
+          "damage": 929.596,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 11,
+          "deaths": 9,
+          "assists": 10,
+          "damage": 1250.796,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 13,
+          "deaths": 3,
+          "assists": 11,
+          "damage": 1208.376,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 25,
+          "deaths": 8,
+          "assists": 8,
+          "damage": 2447.539,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 9,
+          "deaths": 6,
+          "assists": 10,
+          "damage": 1063.693,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 4,
+          "deaths": 14,
+          "assists": 3,
+          "damage": 446.904,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 2,
+          "deaths": 14,
+          "assists": 1,
+          "damage": 213.777,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 0,
+          "deaths": 14,
+          "assists": 10,
+          "damage": 226.579,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 9,
+          "deaths": 14,
+          "assists": 2,
+          "damage": 1697.971,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 16,
+          "deaths": 13,
+          "assists": 2,
+          "damage": 1653.137,
+          "faults": 0
+        }
+      ],
+      "recorded": false,
+      "map_diagnostics": {
+        "component_count": 1,
+        "projection": "lowest-layer-2d"
+      }
+    },
+    "official_agent_smoke": {
+      "id": "162a24b9-613d-425d-989a-46fb1e6eab86",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "created_at": 1794672230.173456,
+      "completed_at": 1794672230.368115,
+      "status": "completed",
+      "map": "arena",
+      "map_id": "training-arena-v1",
+      "seed": 5,
+      "preset": "quick",
+      "config": {
+        "map": "arena",
+        "seed": 5,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 0.1,
+        "live_seconds": 1,
+        "post_seconds": 0.05,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "team_agents": [
+        "official-v2",
+        "baseline"
+      ],
+      "winner": null,
+      "round_wins": [
+        2,
+        2
+      ],
+      "rounds": [
+        {
+          "type": "round_end",
+          "event_id": "local:5:11",
+          "match_tick": 66,
+          "round_index": 0,
+          "round_winner": 1,
+          "reason": "timeout",
+          "round_wins": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:5:23",
+          "match_tick": 135,
+          "round_index": 1,
+          "round_winner": 1,
+          "reason": "timeout",
+          "round_wins": [
+            0,
+            2
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:5:36",
+          "match_tick": 204,
+          "round_index": 2,
+          "round_winner": 0,
+          "reason": "timeout",
+          "round_wins": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:5:48",
+          "match_tick": 273,
+          "round_index": 3,
+          "round_winner": 0,
+          "reason": "timeout",
+          "round_wins": [
+            2,
+            2
+          ]
+        }
+      ],
+      "wall_seconds": 0.195,
+      "sim_seconds": 4.6,
+      "decisions": 92,
+      "seat_decisions": 920,
+      "seat_decisions_per_second": 4726,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        }
+      ],
+      "recorded": true,
+      "map_diagnostics": {
+        "component_count": 1,
+        "projection": "lowest-layer-2d"
+      }
+    },
+    "registered_agent_smoke": {
+      "id": "b9c5dc63-f470-439d-8d4c-ed1a88624050",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "created_at": 1794672230.380155,
+      "completed_at": 1794672230.50604,
+      "status": "completed",
+      "map": "arena",
+      "map_id": "training-arena-v1",
+      "seed": 5,
+      "preset": "quick",
+      "config": {
+        "map": "arena",
+        "seed": 5,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 0.1,
+        "live_seconds": 0.5,
+        "post_seconds": 0.05,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "team_agents": [
+        "local-6d808a6b5bc38570",
+        "baseline"
+      ],
+      "winner": null,
+      "round_wins": [
+        2,
+        2
+      ],
+      "rounds": [
+        {
+          "type": "round_end",
+          "event_id": "local:5:6",
+          "match_tick": 36,
+          "round_index": 0,
+          "round_winner": 1,
+          "reason": "timeout",
+          "round_wins": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:5:18",
+          "match_tick": 75,
+          "round_index": 1,
+          "round_winner": 1,
+          "reason": "timeout",
+          "round_wins": [
+            0,
+            2
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:5:26",
+          "match_tick": 114,
+          "round_index": 2,
+          "round_winner": 0,
+          "reason": "timeout",
+          "round_wins": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:5:28",
+          "match_tick": 153,
+          "round_index": 3,
+          "round_winner": 0,
+          "reason": "timeout",
+          "round_wins": [
+            2,
+            2
+          ]
+        }
+      ],
+      "wall_seconds": 0.126,
+      "sim_seconds": 2.6,
+      "decisions": 52,
+      "seat_decisions": 520,
+      "seat_decisions_per_second": 4131,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "damage": 0.0,
+          "faults": 0
+        }
+      ],
+      "recorded": false,
+      "map_diagnostics": {
+        "component_count": 1,
+        "projection": "lowest-layer-2d"
+      }
+    }
+  },
+  "batch": {
+    "dust2": {
+      "id": "285e48ae-e0ce-4c15-ad0b-bf28caad65f3",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "created_at": 1794672363.485009,
+      "completed_at": 1794672364.881547,
+      "status": "completed",
+      "map": "dust2",
+      "map_id": "dust2-cs2-v54",
+      "seed": 43,
+      "preset": "quick",
+      "config": {
+        "map": "dust2",
+        "seed": 43,
+        "preset": "quick",
+        "win_target": 3,
+        "buy_seconds": 1.0,
+        "live_seconds": 35.0,
+        "post_seconds": 0.7,
+        "plant_seconds": 1.0,
+        "fuse_seconds": 12.0,
+        "kit_seconds": 2.0,
+        "no_kit_seconds": 4.0,
+        "acceleration": 10.0,
+        "deceleration": 16.0,
+        "view_range": 65.0,
+        "fov_degrees": 120.0,
+        "spread_scale": 1.0
+      },
+      "team_agents": [
+        "baseline",
+        "cautious"
+      ],
+      "winner": 0,
+      "round_wins": [
+        3,
+        0
+      ],
+      "rounds": [
+        {
+          "type": "round_end",
+          "event_id": "local:43:66",
+          "match_tick": 2769,
+          "round_index": 0,
+          "round_winner": 0,
+          "reason": "bomb_explode",
+          "round_wins": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:43:130",
+          "match_tick": 5503,
+          "round_index": 1,
+          "round_winner": 0,
+          "reason": "bomb_explode",
+          "round_wins": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "round_end",
+          "event_id": "local:43:233",
+          "match_tick": 7705,
+          "round_index": 2,
+          "round_winner": 0,
+          "reason": "timeout",
+          "round_wins": [
+            3,
+            0
+          ]
+        }
+      ],
+      "wall_seconds": 1.397,
+      "sim_seconds": 129.117,
+      "decisions": 2583,
+      "seat_decisions": 25830,
+      "seat_decisions_per_second": 18496,
+      "players": [
+        {
+          "seat": 0,
+          "team": 0,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 1,
+          "damage": 147.37,
+          "faults": 0
+        },
+        {
+          "seat": 1,
+          "team": 0,
+          "kills": 0,
+          "deaths": 2,
+          "assists": 1,
+          "damage": 102.489,
+          "faults": 0
+        },
+        {
+          "seat": 2,
+          "team": 0,
+          "kills": 4,
+          "deaths": 1,
+          "assists": 2,
+          "damage": 406.322,
+          "faults": 0
+        },
+        {
+          "seat": 3,
+          "team": 0,
+          "kills": 1,
+          "deaths": 3,
+          "assists": 0,
+          "damage": 130.224,
+          "faults": 0
+        },
+        {
+          "seat": 4,
+          "team": 0,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 3,
+          "damage": 146.308,
+          "faults": 0
+        },
+        {
+          "seat": 5,
+          "team": 1,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 3,
+          "damage": 283.41,
+          "faults": 0
+        },
+        {
+          "seat": 6,
+          "team": 1,
+          "kills": 0,
+          "deaths": 3,
+          "assists": 1,
+          "damage": 42.49,
+          "faults": 0
+        },
+        {
+          "seat": 7,
+          "team": 1,
+          "kills": 3,
+          "deaths": 1,
+          "assists": 0,
+          "damage": 167.341,
+          "faults": 0
+        },
+        {
+          "seat": 8,
+          "team": 1,
+          "kills": 0,
+          "deaths": 3,
+          "assists": 0,
+          "damage": 57.509,
+          "faults": 0
+        },
+        {
+          "seat": 9,
+          "team": 1,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 2,
+          "damage": 106.759,
+          "faults": 0
+        }
+      ],
+      "recorded": true,
+      "map_diagnostics": {
+        "component_count": 6,
+        "projection": "lowest-layer-2d"
+      }
+    },
+    "batch": {
+      "id": "25cae492-4be1-4870-9042-35234980876b",
+      "kind": "paired-batch",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "config": {
+        "map": "arena",
+        "seed": 100,
+        "preset": "quick"
+      },
+      "teams": [
+        "baseline",
+        "cautious"
+      ],
+      "rows": [
+        {
+          "id": "6a3b09e7-08d7-4047-9e45-62e6bf590748",
+          "seed": 100,
+          "map": "arena",
+          "team0": "baseline",
+          "team1": "cautious",
+          "rounds0": 2,
+          "rounds1": 2,
+          "candidate_team": 0,
+          "candidate_score": 0.5,
+          "status": "completed",
+          "faults": 0,
+          "wall_seconds": 0.51
+        },
+        {
+          "id": "8073c619-f70b-4f6c-b194-937f04a1ef5a",
+          "seed": 100,
+          "map": "arena",
+          "team0": "cautious",
+          "team1": "baseline",
+          "rounds0": 2,
+          "rounds1": 2,
+          "candidate_team": 1,
+          "candidate_score": 0.5,
+          "status": "completed",
+          "faults": 0,
+          "wall_seconds": 0.584
+        },
+        {
+          "id": "ab37a6ff-a812-4e06-91e5-94724e7311c1",
+          "seed": 101,
+          "map": "arena",
+          "team0": "baseline",
+          "team1": "cautious",
+          "rounds0": 2,
+          "rounds1": 2,
+          "candidate_team": 0,
+          "candidate_score": 0.5,
+          "status": "completed",
+          "faults": 0,
+          "wall_seconds": 0.566
+        },
+        {
+          "id": "bbdab614-03fc-4e28-83e0-eafba42097f1",
+          "seed": 101,
+          "map": "arena",
+          "team0": "cautious",
+          "team1": "baseline",
+          "rounds0": 1,
+          "rounds1": 3,
+          "candidate_team": 1,
+          "candidate_score": 1.0,
+          "status": "completed",
+          "faults": 0,
+          "wall_seconds": 0.53
+        }
+      ],
+      "created_at": 1794672367.111137,
+      "status": "completed",
+      "scoring": "Team-0 candidate paired across sides; draws=0.5. Local proxy only."
+    },
+    "csv_download_verified": true
+  },
+  "search_matches": 16,
+  "search_scores": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "browser_checks": [
+    "Dashboard rendering",
+    "Native map preview",
+    "Start match through UI",
+    "Open replay",
+    "Playback at 8x and slider advancement",
+    "Batch evaluation through UI",
+    "Replay image downloaded",
+    "No OS sandbox claim"
+  ],
+  "gpu_tested": false,
+  "official_engine_equivalence_tested": false
+}

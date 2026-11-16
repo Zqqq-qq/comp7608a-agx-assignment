@@ -1,0 +1,27 @@
+name: FPS Lab local regression
+on:
+  pull_request:
+    paths:
+      - 'tools/fpslab/**'
+      - '.github/workflows/fpslab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '0'
+      PYTHONWARNDEFAULTENCODING: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Local tests (not AGX conformance)
+        working-directory: tools/fpslab
+        run: python -X warn_default_encoding -W error::EncodingWarning -m unittest discover -s tests -v
