@@ -85,6 +85,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     sim.race2_step(1)  # fill obs
     trace = []
     max_abs_n = 0.0
+    max_abs_n_valid = 0.0
+    n_after_off_steps = 0
     offtrack_count = 0
     first_off = None
     lap_times = []
@@ -111,6 +113,10 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             t = step / 30.0
             n = _f(o, "n"); s = _f(o, "s"); speed = _f(o, "speed")
             max_abs_n = max(max_abs_n, abs(n))
+            if first_off is None:
+                max_abs_n_valid = max(max_abs_n_valid, abs(n))
+            else:
+                n_after_off_steps += 1
             i = T.project(_f(o, "x"), _f(o, "y"))[2]
             off = (n > float(T.wl[i]) - 0.4) or (n < -float(T.wr[i]) + 0.4)
             if off:
@@ -141,7 +147,10 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     return {"track": track_id, "wet": wet, "policy": policy, "finished": bool(lap >= 4),
             "laps": lap, "status": status, "retired": retired,
             "damage": None, "damage_source": "not exposed by RaceSim; use platform A/B",
-            "max_abs_n": round(max_abs_n, 3), "offtrack_count": offtrack_count,
+            "max_abs_n": round(max_abs_n, 3),
+            "max_abs_n_valid": round(max_abs_n_valid, 3),
+            "n_after_off_steps": n_after_off_steps,
+            "offtrack_count": offtrack_count,
             "first_offtrack": first_off, "lap_times_s": lap_times,
             "total_time_s": round(total_time, 3), "steps": step + 1,
             "log_path": log_path, "log_sha256": log_sha, "trace": trace}
@@ -165,6 +174,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 

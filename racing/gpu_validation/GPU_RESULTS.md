@@ -57,6 +57,37 @@ Base path on the runner's WSL machine:
 Dry v8/BC hash equality is consistent with `BCPolicy.apply(wet=0)` returning
 the fallback action; it does not mean the dry case finished.
 
+## Independent audit of the delivered logs
+
+I downloaded the attachment linked from the release body:
+`agx_stock_gpu_validation_logs.tar.gz` (294,581 B), SHA-256
+`FAA3430B612E257A4AAA124592D379F0FA44ACFC299AE63FA278D83DBA45EF2E`.
+
+- All 10 JSON summaries match the PR table; every JSONL SHA-256 matches the
+  `log_sha256` stored in its JSON.
+- All 10 are 0 laps, `status=4`, `retired=true`.
+- The raw `max_abs_n` extremes happen **after** the first offtrack. The
+  maximum before first offtrack is only 7.642–7.929 m in every case:
+
+| case/policy | valid max abs(n) before first offtrack | raw max abs(n) |
+|---|---:|---:|
+| 8fc v8 / bc | 7.731 / 7.737 | 13.737 / 12.247 |
+| 0bd v8 / bc | 7.706 / 7.826 | 12.777 / 13.642 |
+| e535 v8 / bc | 7.929 / 7.727 | 2072.775 / 1027.236 |
+| a014 v8 / bc | 7.798 / 7.674 | 142.613 / 1242.905 |
+| dry v8 / bc | 7.642 / 7.642 | 11.190 / 11.190 |
+
+So the 2072 m figure is an invalid post-offtrack projection, not a wall
+distance. The runner now reports `max_abs_n_valid` and
+`n_after_off_steps` separately.
+
+- 8fc v8/BC logs show `steer=+0.9` at step 0, while the platform 8fc
+  finisher is at `steer≈0` and remains at `n≈-3.5`. This is the direct
+  lead for the early offtrack and is consistent with the Parkland guard
+  being the suspect; the bundle now disables that guard by default.
+- Dry v8/BC JSONL hashes are identical, confirming wet gating returns the
+  fallback action. It does not imply a dry finish.
+
 ## What this does and does not prove
 
 - Proves: the original-snapshot matrix ran; stock v8 and BC both fail to
