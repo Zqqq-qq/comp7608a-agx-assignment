@@ -5,11 +5,21 @@ import path from "node:path";
 import readline from "node:readline";
 import zlib from "node:zlib";
 
-const key = fs.readFileSync(process.env.USERPROFILE + "/.dsh/agx-api.key", "utf8").trim();
-const AH = { Authorization: "Bearer " + key, "User-Agent": "dsh", Accept: "application/json" };
+// auth is optional: pass --key=<path> or set AGX_API_KEY_FILE.
+// without a key the script still works on cached data but cannot fetch new matches.
+const argv = process.argv.slice(2);
+const argOf = (name, dflt = null) => {
+  const hit = argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.split("=").slice(1).join("=") : dflt;
+};
+const KEY_FILE = argOf("key", process.env.AGX_API_KEY_FILE || null);
+const key = KEY_FILE && fs.existsSync(KEY_FILE) ? fs.readFileSync(KEY_FILE, "utf8").trim() : null;
+if (!key) console.warn("[warn] 未提供 API key（--key / AGX_API_KEY_FILE），将只能使用已缓存的对局");
+const AH = key ? { Authorization: "Bearer " + key, "User-Agent": "dsh", Accept: "application/json" }
+               : { "User-Agent": "dsh", Accept: "application/json" };
 const H = { "User-Agent": "dsh", Accept: "application/json" };
 const CID = "2a97f94f-816a-52b7-b4b8-5925db160245";
-const DIR = ".agx-tools/data/top";
+const DIR = argOf("out", ".agx-tools/data/top");
 fs.mkdirSync(DIR, { recursive: true });
 
 const TOP_N = 18;

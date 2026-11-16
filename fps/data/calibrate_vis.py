@@ -18,17 +18,32 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parent / "pr25new" / "tools" / "fpslab"
+
+import argparse as _argparse
+_cal = _argparse.ArgumentParser(add_help=False)
+_cal.add_argument("--lab", default=None, help="path to tools/fpslab")
+_cal.add_argument("--frames-dir", default=None, help="directory holding <match>.frames.jsonl.gz")
+_cal.add_argument("--logs", default=None,
+                  help="comma list of match_id:map:path/to/training.jsonl")
+_known, _ = _cal.parse_known_args()
+if _known.lab:
+    LAB = Path(_known.lab)
 sys.path.insert(0, str(LAB))
 from fpslab.maps import Map  # noqa: E402
 from fpslab.engine import body_parts  # noqa: E402
 
 DATA = HERE.parent / "data"
-TOPD = DATA / "top"
+TOPD = Path(_known.frames_dir) if _known.frames_dir else DATA / "top"
 
 JOBS = [
     ("eef12662-79a4-4643-96bd-748562244562", "mirage", DATA / "training-eef12662.jsonl"),
     ("2d236000-14be-4034-a200-68498caf1773", "borgo", DATA / "training-2d236000.jsonl"),
 ]
+if _known.logs:
+    JOBS = []
+    for item in _known.logs.split(","):
+        mid, map_name, path = item.split(":")
+        JOBS.append((mid, map_name, Path(path)))
 
 
 def norm(a):

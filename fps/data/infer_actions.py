@@ -24,7 +24,19 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
+# defaults can be overridden: --top-dir / --replays-dir
 TOPD = DATA / "top"
+REPLAYS = DATA / "replays"
+
+import argparse
+_ap = argparse.ArgumentParser(add_help=False)
+_ap.add_argument("--top-dir", default=None)
+_ap.add_argument("--replays-dir", default=None)
+_known, _ = _ap.parse_known_args()
+if _known.top_dir:
+    TOPD = Path(_known.top_dir)
+if _known.replays_dir:
+    REPLAYS = Path(_known.replays_dir)
 
 # auto-discover every cached match that has both frames and events
 MATCHES = sorted({f.name.split(".")[0] for f in TOPD.glob("*.frames.jsonl.gz")})
@@ -35,7 +47,7 @@ def main():
     for mid in MATCHES:
         evp = TOPD / f"{mid}.events.jsonl"
         if not evp.exists():
-            alt = DATA / "replays" / f"{mid}.events.json"
+            alt = REPLAYS / f"{mid}.events.json"
             evp = alt if alt.exists() else evp
         frp = TOPD / f"{mid}.frames.jsonl.gz"
         if not evp.exists() or not frp.exists():
