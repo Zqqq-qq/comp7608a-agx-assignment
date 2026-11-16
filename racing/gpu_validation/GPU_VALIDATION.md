@@ -13,6 +13,27 @@ actual platform finisher is at `n ≈ 4.19` at the same s. The CPU wall model
 correctly flags that as off-track, so the CPU cannot be used to prove a
 4-lap finish. We need a GPU `RaceSim` (or platform A/B) run.
 
+## GPU package (verified)
+
+Private release asset (team-only, private repo):
+
+- URL: https://github.com/Zqqq-qq/comp7608a-agx-assignment/releases/tag/racing-gpusim-20261114
+- Asset: `agx_racing_gpusim_20261114.1.tar.gz`
+- SHA-256: `5FCB6999480EA9F2FF54C5A0A95B3F09D673D25DD8C33F71DE2364E24225CDD0`
+- Size: 2,634,459 bytes
+
+I downloaded the release asset and recomputed the hash; it matches the
+original archive. Do not redistribute outside the team.
+
+Build/selftest:
+
+```bash
+tar xzf agx_racing_gpusim_20261114.1.tar.gz
+cd agx_racing_gpusim
+bash sim/gpu/build.sh
+python3 sim/gpu/selftest.py
+```
+
 ## What to validate
 
 Use the **full RaceSim observation/action**, not the CPU frame adapter.
@@ -41,6 +62,40 @@ For each case record:
 - lap times and total race time;
 - dry: BC actions must equal fallback (gating check);
 - compare v8 vs BC on the same observations.
+
+## Case setup (fixed, no raw frames needed)
+
+All cases use the **official start grid**, the **frozen v8 design**
+(`candidate_patch_v8/design.json`), one car per world, and deterministic
+RaceSim (no random seed). This is the same-condition A/B protocol.
+
+| case | track | wet | start |
+|---|---|---:|---|
+| 8fc | parkland | 0.70 | official grid P1 |
+| 0bd | parkland | 0.70 | official grid P1 |
+| e535 | highland | 0.70 | official grid P1 |
+| a014 | crossover | 0.70 | official grid P1 |
+| dry-parkland | parkland | 0.00 | official grid P1 |
+
+If QiuQiu's exact 8fc initial frame is required later, it can be exported as
+a small `initial_state.json` and shared privately; it is not needed for the
+first A/B because both policies start from the same official grid.
+
+## Executable GPU runner
+
+`gpu_runner.py` uses the real `RaceSim` API (`obs2()`, `host['act']`,
+`race_step(2)`, `rq['lap']/['status']`):
+
+```bash
+export GPUSIM_ROOT=/path/to/agx_racing_gpusim
+export GPUSIM_REF="$GPUSIM_ROOT/sim/ref"
+
+python gpu_runner.py --track parkland --wet 0.70 --policy v8 --out v8_parkland.json
+python gpu_runner.py --track parkland --wet 0.70 --policy bc --out bc_parkland.json
+```
+
+Repeat for `highland`/`crossover` and `--wet 0.0`. The runner logs a
+30-step trace and stops on `status != 1` or `lap >= 4`.
 
 ## Commands
 
@@ -73,6 +128,15 @@ first_hit_s, first_hit_n, lap_times_s, total_time_s, notes
 
 and the raw RaceSim log/replay path for each case. If a case cannot run,
 mark it `not_run` with the exact error; do not fill in guessed values.
+
+For logs/replays: keep the raw files in the team's restricted shared storage
+(or attach a private release asset), and return only the path + SHA-256 +
+summary JSON in the PR. Do not commit private `training.jsonl`, frames, or
+large logs to Git.
+
+The runner's `status` field is RaceSim's car status, not a platform damage
+flag; report `max_abs_n` and the first `s/n` where it leaves the track
+separately, because RaceSim does not expose a legal "wall damage" boolean.
 
 ## Important
 
