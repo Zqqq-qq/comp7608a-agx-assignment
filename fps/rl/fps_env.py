@@ -70,6 +70,10 @@ class PPOAgent:
         self._act_one = act_one
         sd = torch.load(ckpt, map_location="cpu", weights_only=True)
         self.obs_dim = int(sd["trunk.0.weight"].shape[1])
+        if sd.get("value.weight") is not None and sd["value.weight"].shape[0] != 4:
+            reps = 4 // max(1, sd["value.weight"].shape[0])
+            sd["value.weight"] = sd["value.weight"].repeat(reps, 1)[:4]
+            sd["value.bias"] = sd["value.bias"].repeat(reps)[:4]
         self.pol = PolicyNet(obs_dim=self.obs_dim)
         self.pol.load_state_dict(sd)
         self.pol.eval()
@@ -84,16 +88,81 @@ class PPOAgent:
         return action
 
 
+
+
+class HidingBot:
+    """Opponent that breaks line of sight: moves away from visible enemies and only
+    fires when the enemy is very close. Used to diversify the opponent pool."""
+
+    def __init__(self, seat=0, seed=0):
+        self.seat = seat
+
+    def act(self, raw):
+        me = raw["me"]
+        vis = raw.get("visible") or []
+        a = {"weapon_slot": 0 if (me.get("weapons") or [None])[0] else 1}
+        if vis:
+            e = min(vis, key=lambda v: (v["x"] - me["x"]) ** 2 + (v["y"] - me["y"]) ** 2)
+            dx, dy = e["x"] - me["x"], e["y"] - me["y"]
+            d = math.hypot(dx, dy)
+            away = math.atan2(-dy, dx) + math.pi      # face away from the enemy
+            rel = (away - (me.get("yaw") or 0.0) + math.pi) % (2 * math.pi) - math.pi
+            a["yaw_rate"] = max(-1, min(1, rel / 0.15))
+            a["move_forward"] = 0.9
+            a["crouch"] = True
+            if d < 4.0:
+                toward = (math.atan2(-dy, dx) - (me.get("yaw") or 0.0) + math.pi) % (2 * math.pi) - math.pi
+                a["yaw_rate"] = max(-1, min(1, toward / 0.15))
+                a["fire"] = abs(toward) < 0.12
+        else:
+            a["move_forward"] = 0.6
+        return a
+
+
+class EvasiveBot:
+    """Opponent that keeps its distance and fires when aligned."""
+
+    def __init__(self, seat=0, seed=0):
+        self.seat = seat
+
+    def act(self, raw):
+        me = raw["me"]
+        vis = raw.get("visible") or []
+        a = {"weapon_slot": 0 if (me.get("weapons") or [None])[0] else 1}
+        if vis:
+            e = min(vis, key=lambda v: (v["x"] - me["x"]) ** 2 + (v["y"] - me["y"]) ** 2)
+            dx, dy = e["x"] - me["x"], e["y"] - me["y"]
+            d = math.hypot(dx, dy)
+            toward = (math.atan2(-dy, dx) - (me.get("yaw") or 0.0) + math.pi) % (2 * math.pi) - math.pi
+            if d > 18:
+                a["move_forward"] = 0.7
+            elif d < 10:
+                a["move_forward"] = -0.7
+            a["yaw_rate"] = max(-1, min(1, toward / 0.15))
+            a["fire"] = abs(toward) < 0.10
+        else:
+            a["move_forward"] = -0.3
+        return a
+
+
 class Env:
     """Single-seat control; episode ends at match end or when the learner dies."""
 
     REWARD = dict(dmg_dealt=0.010, dmg_taken=0.005, kill=1.0, death=-1.0,
-                  round_win=2.0, round_loss=-2.0, potential=0.005, step=0.0)
+                  round_win=2.0, round_loss=-2.0, potential=0.005, step=0.001)
+    # per-head weights depend on side and bomb state (attack/defend x pre/post plant)
+    HEAD_WEIGHTS = {
+        ("attack", False): dict(dmg=0.5, obj=1.0, surv=0.2, win=1.0),
+        ("attack", True):  dict(dmg=1.0, obj=1.0, surv=0.5, win=1.0),
+        ("defend", False): dict(dmg=0.5, obj=1.0, surv=0.2, win=1.0),
+        ("defend", True):  dict(dmg=1.0, obj=1.0, surv=0.3, win=1.0),
+    }
 
     def __init__(self, map_name="molo", seed=0, learner_seat=0,
                  npc_pool=("official-v2", "baseline", "cautious"),
                  win_target=2, live_seconds=30.0, terminate_on_death=True,
-                 sound_model="spatial", curriculum="full", duel_gap=6.0, rng=None):
+                 sound_model="spatial", curriculum="full", duel_gap=6.0,
+                 weight_profile=None, rng=None):
         self.map_name = map_name
         self.map = Map(map_name)
         self.seed = seed
@@ -108,6 +177,7 @@ class Env:
         self.terminate_on_death = terminate_on_death
         self.curriculum = curriculum
         self.duel_gap = duel_gap
+        self.weight_profile = weight_profile or ("combat" if curriculum != "full" else "objective")
         self.world = None
         self.npcs = []
         self.decisions = 0
@@ -163,6 +233,25 @@ class Env:
                 p.update(x=x, y=cy + (i - (len(group) - 1) / 2.0) * 1.6, z=cz + 0.1,
                          vx=0.0, vy=0.0, yaw=0.0 if x < cx else math.pi)
         self.staged_theirs = [p["seat"] for p in theirs]
+    def _stage_plant(self):
+        """Curriculum: learner is the attacker carrying the bomb, standing inside a
+        bombsite with the other nine players parked far away. Used to verify the
+        plant chain (interaction_ready -> plant_progress -> plant_complete)."""
+        w = self.world
+        site = self.map.sites[0]
+        cx, cy, cz = site["center"]
+        learner = w.players[self.learner_seat]
+        learner.update(x=cx, y=cy, z=cz + 0.05, vx=0.0, vy=0.0, yaw=0.0, alive=True)
+        learner["carrying_bomb"] = True
+        w.bomb.update(state="held", carrier=self.learner_seat, position=None,
+                      planter=None, plant_progress=0)
+        for q in w.players:
+            if q["seat"] != self.learner_seat:
+                q["carrying_bomb"] = False
+                x, y, z = w.map.spawn_zones[q["team"] % len(w.map.spawn_zones)]["pads"][0]["position"] \
+                    if hasattr(w.map, "spawn_zones") else (cx + 40.0, cy + 40.0, cz)
+                q.update(x=float(x), y=float(y), z=float(z), vx=0.0, vy=0.0)
+
     def _hp_snapshot(self):
         return {q["seat"]: (q["hp"], q["alive"], q["team"]) for q in self.world.players}
 
@@ -259,6 +348,10 @@ class Env:
                 self.npcs.append(FileAgent(AGENT_FILES[name], seat, self.seed))
             elif name in BUILTINS:
                 self.npcs.append(ScriptPolicy(self.map, name))
+            elif name == "hiding":
+                self.npcs.append(HidingBot(seat, self.seed))
+            elif name == "evasive":
+                self.npcs.append(EvasiveBot(seat, self.seed))
             else:
                 raise ValueError("unknown npc: " + name)
         self.decisions = 0
@@ -274,11 +367,18 @@ class Env:
             self._stage_duel()
         elif self.curriculum in ("2v2", "site5v5"):
             self._stage_teams(self.curriculum)
+        elif self.curriculum == "plant":
+            self._stage_plant()
         self._prev = self._hp_snapshot()
         self._prev_pot = self._potential(self.world, self.learner_seat)
         self._prev_wins = list(self.world.wins)
         self._prev_kills = self.world.players[self.learner_seat]["kills"]
         self._prev_deaths = self.world.players[self.learner_seat]["deaths"]
+        _goal0 = self._objective(self.world, self.learner_seat)
+        _p0 = self.world.players[self.learner_seat]
+        self._prev_phi = -min(1.0, math.hypot(_goal0[0] - _p0["x"], _goal0[1] - _p0["y"]) / 65.0)
+        self._was_planted = self.world.bomb.get("state") == "planted"
+        self._rounds_seen = 0
         obs, raw = self._obs()
         return obs, {"raw": raw, "seat": self.learner_seat, "team": self.learner_team}
 
@@ -298,8 +398,8 @@ class Env:
         after = self._hp_snapshot()
         seat = self.learner_seat
         team = self.learner_team
-        r = 0.0
-        # damage dealt to enemies / taken by learner
+        r_heads = dict(dmg=0.0, obj=0.0, surv=0.0, win=0.0)
+        # --- head 1: damage ---
         dealt = 0.0
         taken = 0.0
         for s2, (hp2, alive2, team2) in after.items():
@@ -308,42 +408,70 @@ class Env:
                 dealt += max(0.0, hp1 - hp2)
             elif s2 == seat:
                 taken += max(0.0, hp1 - hp2)
-        r += self.REWARD["dmg_dealt"] * dealt
-        r -= self.REWARD["dmg_taken"] * taken
-        if action.get("fire") and not (obs_all[seat].get("visible") or []):
-            r -= 0.0005   # ammo discipline: do not spray with nothing in sight
-        # kills / deaths of the learner
         kills = world.players[seat]["kills"]
         deaths = world.players[seat]["deaths"]
-        r += self.REWARD["kill"] * max(0, kills - self._prev_kills)
+        r_heads["dmg"] += self.REWARD["dmg_dealt"] * dealt
+        r_heads["dmg"] -= self.REWARD["dmg_taken"] * taken
+        r_heads["dmg"] += self.REWARD["kill"] * max(0, kills - self._prev_kills)
+        if action.get("fire") and not (obs_all[seat].get("visible") or []):
+            r_heads["dmg"] -= 0.0005        # ammo discipline
+
+        # --- head 2: objective (phase-aware) ---
+        side = "attack" if world.players[seat]["team"] == world.attack_team else "defend"
+        planted_now = world.bomb.get("state") == "planted"
+        goal = self._objective(world, seat)
+        dist_goal = math.hypot(goal[0] - world.players[seat]["x"], goal[1] - world.players[seat]["y"])
+        phi = -min(1.0, dist_goal / 65.0)
+        r_heads["obj"] += 0.995 * phi - self._prev_phi
+        self._prev_phi = phi
+        # discrete objective events (plant / defuse / explosion), once each
+        if planted_now and not self._was_planted:
+            r_heads["obj"] += 1.5 if side == "attack" else -0.5
+        self._was_planted = planted_now
+        while self._rounds_seen < len(world.round_history):
+            reason = world.round_history[self._rounds_seen].get("reason")
+            self._rounds_seen += 1
+            if reason == "bomb_explode":
+                r_heads["obj"] += 2.0 if side == "attack" else -2.0
+            elif reason == "defuse":
+                r_heads["obj"] += 2.0 if side == "defend" else -1.5
+
+        # --- head 3: survival ---
+        alive_now = world.players[seat]["alive"]
+        if alive_now:
+            r_heads["surv"] += self.REWARD["step"]
         if deaths > self._prev_deaths:
-            r += self.REWARD["death"]
-        self._prev_kills, self._prev_deaths = kills, deaths
-        # round outcome: credit our wins, penalise the opponent's wins
+            r_heads["surv"] += self.REWARD["death"]
+
+        # --- head 4: round outcome ---
         wins = world.wins
         if wins != self._prev_wins:
             d_ours = wins[team] - self._prev_wins[team]
             d_theirs = wins[1 - team] - self._prev_wins[1 - team]
-            r += self.REWARD["round_win"] * d_ours
-            r += self.REWARD["round_loss"] * d_theirs
+            r_heads["win"] += self.REWARD["round_win"] * d_ours
+            r_heads["win"] += self.REWARD["round_loss"] * d_theirs
             self._prev_wins = list(wins)
-        # potential-based shaping (Ng et al. 1999): gamma*Phi(s') - Phi(s)
-        pot = self._potential(world, seat)
-        r += 0.995 * pot - self._prev_pot
-        self._prev_pot = pot
-        r += self.REWARD["step"]
 
+        self._prev_kills, self._prev_deaths = kills, deaths
+        if self.weight_profile == "combat":
+            w = dict(dmg=1.0, obj=0.2, surv=0.5, win=1.0)
+        else:
+            w = self.HEAD_WEIGHTS[(side, bool(planted_now))]
+        r = sum(w[k] * r_heads[k] for k in r_heads)
         alive = world.players[seat]["alive"]
         self.done = bool(world.finished) or (self.terminate_on_death and not alive)
         if self.curriculum == "duel" and self.duel_enemy is not None and not world.players[self.duel_enemy]["alive"]:
             self.done = True
         if self.staged_theirs and all(not world.players[s]["alive"] for s in self.staged_theirs):
             self.done = True
+        if self.curriculum == "plant" and world.bomb.get("state") == "planted":
+            self.done = True
         self.episode_return += r
         obs, raw = self._obs()
         info = {"decisions": self.decisions, "alive": alive, "round": world.round,
                 "wins": list(world.wins), "kills": kills, "deaths": deaths,
                 "damage": world.players[seat]["damage"], "raw": raw,
+                "heads": r_heads, "weights": w,
                 "round_win": None if not world.finished else world.winner == team}
         return obs, float(r), self.done, info
 

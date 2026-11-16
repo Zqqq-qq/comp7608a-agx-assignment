@@ -30,13 +30,18 @@ def load(path):
 
 
 class HieroPolicy:
-    def __init__(self, nav_ckpt, combat_ckpt, blind_blocks=True):
+    def __init__(self, nav_ckpt, combat_ckpt, blind_blocks=True, sites=None):
         self.nav = load(nav_ckpt)
         self.combat = load(combat_ckpt)
         self.blind_blocks = blind_blocks
-        self.stats = dict(nav=0, combat=0)
+        self.sites = sites or []
+        self.stats = dict(nav=0, combat=0, plant=0, defuse=0)
 
     def act(self, obs, raw):
+        prim = self._objective_primitive(raw)
+        if prim is not None:
+            return prim, "objective"
+
         me = raw.get("me") or {}
         visible = bool(raw.get("visible"))
         if self.blind_blocks and me.get("blind_ticks"):
@@ -47,6 +52,35 @@ class HieroPolicy:
         a, _, _, _ = act_one(pol, obs, deterministic=True)
         a = self._executor(a)
         return a, branch
+
+    def _objective_primitive(self, raw):
+        """Scripted interaction primitive: pressing plant/defuse is a *condition check*,
+        not a learned skill. BC never learned it (only 0.3% of teacher decisions carry
+        the bomb at a site), so hand it over to a rule and let the networks handle
+        navigation and combat."""
+        me = raw.get("me") or {}
+        bomb = raw.get("bomb") or {}
+        x, y, z = me.get("x"), me.get("y"), me.get("z")
+        if x is None:
+            return None
+        if me.get("carrying_bomb") and me.get("alive"):
+            for s in self.sites:
+                cx, cy, cz = s["center"]
+                if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < s["radius"] and abs(z - cz) < 0.75:
+                    self.stats["plant"] += 1
+                    return {"weapon_slot": int(me.get("active_slot", 1) or 0), "use": "plant",
+                            "move_forward": 0.0, "move_right": 0.0, "yaw_rate": 0.0,
+                            "pitch_rate": 0.0, "fire": False, "reload": False,
+                            "throw": "none", "throw_state": "idle", "jump": False, "crouch": True}
+        if bomb.get("state") == "planted" and bomb.get("position") and me.get("alive"):
+            bx, by, bz = bomb["position"]
+            if ((x - bx) ** 2 + (y - by) ** 2) ** 0.5 < 2.5 and abs(z - bz) < 1.5:
+                self.stats["defuse"] += 1
+                return {"weapon_slot": int(me.get("active_slot", 1) or 0), "use": "defuse",
+                        "move_forward": 0.0, "move_right": 0.0, "yaw_rate": 0.0,
+                        "pitch_rate": 0.0, "fire": False, "reload": False,
+                        "throw": "none", "throw_state": "idle", "jump": False, "crouch": True}
+        return None
 
     @staticmethod
     def _executor(a):
@@ -60,5 +94,11 @@ class HieroPolicy:
             a["yaw_rate"] = 0.0
             a["pitch_rate"] = 0.0
             a["crouch"] = True
+            # interaction_ready() requires: not firing, not reloading, no primed throw
             a["fire"] = False
+            a["reload"] = False
+            a["fire_secondary"] = False
+            a["throw"] = "none"
+            a["throw_state"] = "idle"
+            a["jump"] = False
         return a
