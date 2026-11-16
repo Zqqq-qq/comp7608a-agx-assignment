@@ -2,8 +2,18 @@
 import sys
 from pathlib import Path
 
+import argparse
+
+_ap = argparse.ArgumentParser(add_help=False)
+_ap.add_argument("--lab", default=None, help="path to tools/fpslab (for the env)")
+_ap.add_argument("--pkg", default=None, help="path to the candidate package")
+_ap.add_argument("--ckpt", default="ppo_duel_v2.pt")
+_known, _ = _ap.parse_known_args()
+
 HERE = Path(__file__).resolve().parent
-PKG = HERE.parent / "pkg"
+PKG = Path(_known.pkg) if _known.pkg else HERE.parent / "pkg"
+if _known.lab:
+    sys.path.insert(0, str(Path(_known.lab).parent))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(PKG))
 from fps_env import Env          # noqa: E402
