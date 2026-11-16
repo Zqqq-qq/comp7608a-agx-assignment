@@ -28,3 +28,7 @@
 ## 外部 RL 经验参考
 
 准备研究 RL 的成员请看 [本赛项迁移路线](rl-roadmap.md) 与 [坦克 RL 复盘详细解读](../docs/rl/tank-lessons-and-transfer.md)。这些是待验证方案，不是已经训练或获得的成绩。
+
+## 第三方 GPU 模拟器探索
+
+[2026-11-14 CUDA 赛车模拟器检查与小规模探索建议](../docs/rl/racing-gpusim-assessment-20261114.md)：含吞吐口径、两种胎/零油等待验证问题、硬件条件与参数搜索→局部 RL 路线。当前仅静态检查，未编译、训练或证明平台收益；官方 baseline 保持独立，原始第三方包由 Zqqq-qq 提供。

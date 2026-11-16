@@ -1,6 +1,6 @@
 # FPS 能从坦克 RL 经验学什么？
 
-零基础先读 [FPS 入门 PR #3](https://github.com/Zqqq-qq/comp7608a-agx-assignment/blob/docs/fps-beginner-guide/fps/README.md)，再读 [完整经验迁移指南](../docs/rl/tank-lessons-and-transfer.md)。此页为 2026-11-13 的候选方案，**未实现、未训练、无比赛结果**。
+零基础先读 [FPS 入门 PR #3](https://github.com/Zqqq-qq/comp7608a-agx-assignment/blob/docs/fps-beginner-guide/fps/README.md)，再读 [完整经验迁移指南](../docs/rl/tank-lessons-and-transfer.md)。第 1–4 节保留 2026-11-13 的候选方案；当时未实现、未训练。2026-11-15 的 CPU 近似原型与后续状态见第 6 节，不代表已训练 RL 或取得官方比赛改进。
 
 ## 1. 可以优先借鉴的内容
 
@@ -45,4 +45,12 @@
 
 当前 [官方 FPS 文档](https://agx.cool/docs/agent/fps.zh.md) 给出 20 Hz 决策、每次普通回调 50 ms、初始化 2 秒、整局每席 64 CPU 秒（含 init）。这是累计和单次两道限制，网络与搜索不能只满足平均单拍耗时；本地 5060 Ti 不代表正式席位有 GPU。
 
-现有硬件可供研究，但 SDK 与完整评估尚未跑通，自动参数搜索、局部模型、自博弈、搜索和 GPU 引擎均未实施。先读规则、核对接口并建立一次可复现完整局，再估算训练规模。
+2026-11-13 初稿时，SDK、完整评估、自动搜索与学习模型均未跑通。2026-11-15 已另建 CPU 本地近似原型并跑通小规模参数搜索，但未证明策略增益；局部学习、自博弈、CUDA 后端与 RL 训练器仍待实现。官方环境验证与本地代理模型结果必须分开记录。
+
+## 6. 最新方案：校准 → CUDA 对拍 → 局部 RL（待成员确认）
+
+请读 [FPS Lab 状态、使用边界与后续验收门](../docs/rl/fpslab-plan-20261115.md)及[精简验证摘要](../docs/rl/evidence/fpslab-v0.1-20261115.json)。首版只有 CPU 近似仿真、网页和搜索/评测流程；11 项本地测试与个别完整时钟运行，不等于五图竞技、官方物理或策略性能验证。16 场搜索中各组均分并列，本次没有找到更强参数。
+
+优先按本人真实轨迹校准移动/停步、可见性、地图与射击，再迁移 GPU 并验证 CPU/GPU 语义，之后补齐采样/奖励/重置/checkpoint/导出等 RL 训练模块。任何本地胜率、reward、吞吐或候选排名都不能完全代替 AGX 实测；正式改进仍需实际候选与对照版本的多条件平台结果。
+
+现有分工保持不变，具体模块和实验编号由组内确认。
