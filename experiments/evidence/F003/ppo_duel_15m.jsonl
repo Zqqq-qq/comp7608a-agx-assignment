@@ -1,0 +1,5 @@
+{"update": 1, "steps": 5696, "collect_s": 15.1, "train_s": 0.7, "episodes": 120, "wins": 0, "winrate": 0.0, "mean_ret": -0.73, "kills": 0, "deaths": 120, "damage": 2872.2, "loss": 0.2532, "total_s": 15.9}
+{"update": 2, "steps": 5704, "collect_s": 10.6, "train_s": 0.2, "episodes": 120, "wins": 0, "winrate": 0.0, "mean_ret": -0.68, "kills": 0, "deaths": 120, "damage": 3540.7, "loss": 0.4782, "total_s": 26.8}
+{"update": 3, "steps": 5748, "collect_s": 11.3, "train_s": 0.2, "episodes": 120, "wins": 0, "winrate": 0.0, "mean_ret": -0.73, "kills": 0, "deaths": 120, "damage": 2847.4, "loss": 1.4839, "total_s": 38.4}
+{"update": 4, "steps": 5772, "collect_s": 11.4, "train_s": 0.2, "episodes": 120, "wins": 0, "winrate": 0.0, "mean_ret": -0.78, "kills": 0, "deaths": 120, "damage": 2278.0, "loss": 3.9627, "total_s": 50.1}
+{"update": 5, "steps": 5772, "collect_s": 10.9, "train_s": 0.2, "episodes": 120, "wins": 0, "winrate": 0.0, "mean_ret": -0.82, "kills": 0, "deaths": 120, "damage": 1857.0, "loss": 7.3335, "total_s": 61.2, "eval_kills": 0, "eval_deaths": 6, "eval_wins": 0, "eval_score": -6.0, "saved_best": true}
