@@ -77,9 +77,15 @@ RaceSim (no random seed). This is the same-condition A/B protocol.
 | a014 | crossover | 0.70 | official grid P1 |
 | dry-parkland | parkland | 0.00 | official grid P1 |
 
-If QiuQiu's exact 8fc initial frame is required later, it can be exported as
-a small `initial_state.json` and shared privately; it is not needed for the
-first A/B because both policies start from the same official grid.
+The exact 8fc initial state is now exported (no raw frames):
+
+- `initial_states/8fc_parkland_seat1.json`
+- `initial_states/README.md` has the `RaceSim.set_state` snippet
+- state: x=-497.474, y=-923.425, yaw=-4.69387, speed=0, s=5794.9305,
+  n=-3.500, fuel=12.0, soft, wet=0.765167
+
+For the first A/B, official start grid is still fine; use the exported state
+when you need to reproduce 8fc exactly. Do not commit raw frames.
 
 ## Executable GPU runner
 
