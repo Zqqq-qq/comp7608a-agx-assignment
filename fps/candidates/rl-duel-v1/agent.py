@@ -15,6 +15,7 @@ Behaviour:
 Only legal observation fields are used.
 """
 import math
+import os
 
 import numpy as np
 
@@ -130,9 +131,18 @@ def encode(obs):
 
 
 # ---------------------------------------------------------------- network (numpy)
+def _weights_path(name="weights.npz"):
+    """Resolve the weights next to this file, then fall back to the CWD."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    cand = os.path.join(here, name)
+    if os.path.exists(cand):
+        return cand
+    return name
+
+
 class Net:
-    def __init__(self, path="weights.npz"):
-        z = np.load(path, allow_pickle=False)
+    def __init__(self, path=None):
+        z = np.load(path or _weights_path(), allow_pickle=False)
         self.w0, self.b0 = z["w0"], z["b0"]
         self.w1, self.b1 = z["w1"], z["b1"]
         self.wc, self.bc = z["wc"], z["bc"]
@@ -153,7 +163,7 @@ class Net:
 
 # ---------------------------------------------------------------- agent
 class Agent:
-    def __init__(self, weights="weights.npz", trigger_adapter=True):
+    def __init__(self, weights=None, trigger_adapter=True):
         self.net = Net(weights)
         self.trigger_adapter = trigger_adapter
         self.mem = np.zeros(5, dtype=np.float32)
@@ -267,6 +277,13 @@ class Agent:
         flags = out["flag"][0]
         use_idx = int(np.argmax(out["use"][0]))
         slot_idx = int(np.argmax(out["slot"][0]))
+        # never switch into an empty slot (slot 0 is None until a rifle is bought)
+        ws_now = (obs.get("me") or {}).get("weapons") or []
+        cur_slot = int((obs.get("me") or {}).get("active_slot", 1) or 0)
+        want_slot = int(SLOTS[slot_idx])
+        if want_slot >= len(ws_now) or ws_now[want_slot] is None:
+            want_slot = cur_slot if (cur_slot < len(ws_now) and ws_now[cur_slot] is not None) else 2
+            slot_idx = SLOTS.index(want_slot) if want_slot in SLOTS else 1
         action = {
             "move_forward": float(mu[0]),
             "move_right": float(mu[1]),
@@ -296,11 +313,11 @@ _AGENT = None
 
 def init(context=None):
     global _AGENT
-    _AGENT = Agent("weights.npz")
+    _AGENT = Agent(_weights_path())
 
 
 def act(observation):
     global _AGENT
     if _AGENT is None:
-        _AGENT = Agent("weights.npz")
+        _AGENT = Agent(_weights_path())
     return _AGENT.act(observation)
