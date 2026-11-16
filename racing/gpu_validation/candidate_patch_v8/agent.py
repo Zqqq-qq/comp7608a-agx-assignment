@@ -9,6 +9,7 @@ The base driver is the archived official starter (base_agent.py); this wrapper
 only adjusts the returned legal 9-field action. No engine imports.
 """
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -68,7 +69,7 @@ def act(observation):
             action["steer"] = _clip(action["steer"] - 0.3 * (n - 3.0), -1.0, 1.0)
         elif n < -3.0:
             action["steer"] = _clip(action["steer"] + 0.3 * (-3.0 - n), -1.0, 1.0)
-    if track == "parkland":
+    if track == "parkland" and not os.environ.get("V8_DISABLE_PARKLAND_GUARD"):
         _parkland_guard(action, car, s)
     _launch_assist(action, observation)
 
@@ -161,5 +162,6 @@ def _launch_assist(action, observation):
     action["throttle"] = max(float(action.get("throttle", 0.0)), 0.7)
     if float(car.get("ers_soc_mj", 0.0) or 0.0) > 0.25:
         action["ers_mode"] = 3
+
 
 

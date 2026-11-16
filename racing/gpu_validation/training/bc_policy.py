@@ -83,7 +83,8 @@ class BCPolicy:
             np.clip(self._ridge(2, raw), -1.0, 1.0),
         ])
 
-    def apply(self, features, fallback_action, wet, gap_ahead=None, track_id=None):
+    def apply(self, features, fallback_action, wet, gap_ahead=None, track_id=None,
+              parkland_guard=True):
         action = dict(fallback_action)
         if float(wet) < 0.3:
             return action
@@ -97,7 +98,7 @@ class BCPolicy:
         action["throttle"] = float(p[0])
         action["brake"] = 0.0 if (start and float(raw[0]) < 1.0) else float(p[1])
         action["steer"] = float(p[2])
-        if track_id == "parkland":
+        if track_id == "parkland" and parkland_guard:
             n = float(raw[4])
             s_abs = float(raw[5]) * 5795.843
             k = int(s_abs // 2)

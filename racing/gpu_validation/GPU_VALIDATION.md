@@ -128,9 +128,20 @@ observation without importing CUDA:
   OBS2 does not expose the platform aid grant/zone. These are explicit
   "not available" semantics, not fabricated grants.
 - `rivals=[]`: this is a single-car A/B runner, not a traffic replay.
-- `self.throttle/brake` are 0 because OBS2 does not expose them; no claim is
-  made that they are the platform values.
+- OBS2 does not expose current throttle/brake/ERS/aero commands. The runner
+  passes `prev_action` (the command actually applied at the previous
+  decision) and the adapter fills those fields from it; the first decision
+  falls back to zero. This avoids the previous all-zero BC input mismatch.
 - `weather` is the runner's wet value, not a platform forecast replay.
+- The v8 wrapper and `BCPolicy.apply` each currently have their own
+  Parkland guard. For an apples-to-apples final-action guard, run with
+  `--no-internal-parkland-guard` (disables both) and apply one shared guard
+  to the final action; do not compare a double-guarded arm to a
+  single-guarded arm. The existing ablation in the PR used a local variant
+  and is diagnostic only.
+- OBS2 throttle/brake/mode fields are filled from the runner's
+  `prev_action` (the command actually applied at the previous decision),
+  not zero; the first decision uses zero because there is no prior action.
 
 Smoke tests:
 

@@ -20,7 +20,10 @@ def _f(o, k):
     return float(o[IX[k]])
 
 
-def obs2_to_platform(o, track_len, wet, tick=0, track_id=""):
+def obs2_to_platform(o, track_len, wet, tick=0, track_id="", prev_action=None):
+    """OBS2 lacks current throttle/brake/mode commands; use the previous
+    runner action (the actual command) instead of zero/guessed values."""
+    prev = prev_action or {}
     rows = []
     for k in range(1, 25):
         rows.append([15.0 * k, _f(o, "pv%d_curv" % k), _f(o, "pv%d_grade" % k),
@@ -35,8 +38,11 @@ def obs2_to_platform(o, track_len, wet, tick=0, track_id=""):
             "yaw_rate": _f(o, "yaw_rate"), "steer": _f(o, "steer"),
             "n": _f(o, "n"), "s": _f(o, "s"), "distance": _f(o, "s"),
             "gear": int(_f(o, "gear")), "rpm": _f(o, "rpm"),
-            "ers_soc_mj": _f(o, "soc"), "ers_mode": 1, "aero_mode": 0,
-            "override_active": False, "override_available": False,
+            "ers_soc_mj": _f(o, "soc"),
+            "ers_mode": int(prev.get("ers_mode", 1)),
+            "aero_mode": int(prev.get("aero_mode", 0)),
+            "override_active": bool(prev.get("override", False)),
+            "override_available": False,
             "aid_active": False, "aid_available": False, "aid_zone": None,
             "aid_mode": "electrical_override_v1",
             "tyre_temp_c": [_f(o, "ts0"), _f(o, "ts1"), _f(o, "ts2"), _f(o, "ts3")],
@@ -48,7 +54,8 @@ def obs2_to_platform(o, track_len, wet, tick=0, track_id=""):
             "lap": int(_f(o, "lap")), "compound": compound,
             "pit_stops": int(_f(o, "pit_stops")), "pit_state": int(_f(o, "pit_state")),
             "status": "racing", "position": int(_f(o, "position")),
-            "throttle": 0.0, "brake": 0.0,
+            "throttle": float(prev.get("throttle", 0.0)),
+            "brake": float(prev.get("brake", 0.0)),
             "brake_force_max_n": _f(o, "brake_force_max"),
             "effective_mass_kg": _f(o, "effective_mass"),
             "drag_n": _f(o, "drag"), "rolling_resistance_n": _f(o, "rolling_resistance"),

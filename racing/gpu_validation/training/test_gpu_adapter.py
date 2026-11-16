@@ -55,6 +55,20 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(p1["self"]["compound"], "soft")
         self.assertEqual(p1["track_id"], "parkland")
 
+    def test_previous_action_fills_controls(self):
+        p = obs2_to_platform(fake_obs(), 5795.843, 0.7, tick=4, track_id="parkland",
+                             prev_action={"throttle": 0.7, "brake": 0.1,
+                                          "ers_mode": 2, "aero_mode": 1, "override": True})
+        self.assertAlmostEqual(p["self"]["throttle"], 0.7)
+        self.assertAlmostEqual(p["self"]["brake"], 0.1)
+        self.assertEqual(p["self"]["ers_mode"], 2)
+        self.assertEqual(p["self"]["aero_mode"], 1)
+        self.assertTrue(p["self"]["override_active"])
+        from platform_features import platform_to_features
+        f = platform_to_features(p, 5795.843)
+        self.assertAlmostEqual(float(f[1]), 0.7)
+        self.assertAlmostEqual(float(f[2]), 0.1)
+
     def test_v8_first_step(self):
         import agent as v8_agent
         v8_agent.init(dict(weights_dir=os.path.join(HERE, "..", "candidate_patch_v8"),

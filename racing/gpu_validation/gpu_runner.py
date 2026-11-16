@@ -74,8 +74,10 @@ def make_sim(track_id, wet, initial_state=None):
     return T, sim, wet
 
 
-def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path=None):
+def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path=None, no_internal_guard=False):
     T, sim, wet = make_sim(track_id, wet, initial_state)
+    if no_internal_guard:
+        os.environ["V8_DISABLE_PARKLAND_GUARD"] = "1"
     v8_agent.init(dict(weights_dir=os.path.join(HERE, "candidate_patch_v8"), seat=0,
                        contract_id="rsi-racing-4.4", role="driver", seed=0))
     bc = BCPolicy()
@@ -94,13 +96,15 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     try:
         for step in range(max_decisions):
             o = sim.obs2()[0]
-            pobs = obs2_to_platform(o, T.L, wet, tick=2 * step, track_id=track_id)
+            pobs = obs2_to_platform(o, T.L, wet, tick=2 * step, track_id=track_id, prev_action=prev_action)
             av = v8_agent.act(pobs)
             if policy == "bc":
                 feat = platform_to_features(pobs, T.L)
-                ab = bc.apply(feat, av, wet=float(wet), gap_ahead=None, track_id=track_id)
+                ab = bc.apply(feat, av, wet=float(wet), gap_ahead=None, track_id=track_id,
+                              parkland_guard=not no_internal_guard)
             else:
                 ab = av
+            prev_action = ab
             sim.host["act"][0] = [ab["throttle"], ab["brake"], ab["steer"],
                                   ab["ers_mode"], ab["aero_mode"], int(bool(ab["override"]))]
             sim.race_step(2)
@@ -152,10 +156,11 @@ def main():
     ap.add_argument("--policy", required=True, choices=["v8", "bc"])
     ap.add_argument("--initial-state", default="")
     ap.add_argument("--log", default="")
+    ap.add_argument("--no-internal-parkland-guard", action="store_true")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     out = run(a.track, a.wet, a.policy, initial_state=(a.initial_state or None),
-              log_path=(a.log or None))
+              log_path=(a.log or None), no_internal_guard=a.no_internal_parkland_guard)
     print(json.dumps({k: v for k, v in out.items() if k != "trace"}, indent=1))
     if a.out:
         json.dump(out, open(a.out, "w"), indent=1)
@@ -163,6 +168,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
 
 
 
