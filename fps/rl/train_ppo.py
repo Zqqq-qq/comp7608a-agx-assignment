@@ -168,6 +168,7 @@ def main():
     ap.add_argument("--patience", type=int, default=3)
     ap.add_argument("--duel-gap", type=float, default=6.0)
     ap.add_argument("--duel-gap-range", default="")
+    ap.add_argument("--stagger2", type=float, default=0.0)
     a = ap.parse_args()
 
     import torch
@@ -212,6 +213,8 @@ def main():
     if a.duel_gap_range:
         lo, hi = [float(x) for x in a.duel_gap_range.split("-")]
         ENV["duel_gap_range"] = (lo, hi)
+    if a.stagger2:
+        ENV["stagger2"] = a.stagger2
     if a.npc_pool:
         ENV["npc_pool"] = tuple(a.npc_pool.split(","))
     print("env cfg:", ENV)
@@ -231,8 +234,9 @@ def main():
             val = np.concatenate([r["val"] for r in results])
             heads = np.concatenate([r["heads"] for r in results])
             wts = np.concatenate([r["wts"] for r in results])
-            if val.ndim == 1:
+            if val.ndim == 1:      # backwards compatibility with scalar-valued workers
                 val = np.repeat(val[:, None], 4, axis=1)
+
             rew = np.concatenate([r["rew"] for r in results])
             done = np.concatenate([r["done"] for r in results])
             n = len(obs)

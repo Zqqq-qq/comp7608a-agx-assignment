@@ -117,4 +117,6 @@ def act_one(policy, obs_np, deterministic=False):
         "fire": bool(a[4] > 0.5), "crouch": bool(a[5] > 0.5), "reload": bool(a[6] > 0.5),
         "use": USES[int(a[7])], "weapon_slot": int(a[8]),
     }
-    return action, act[0], float(lp[0]), float(val[0].sum()) if val.dim() > 1 else float(val[0])
+    # value stays a per-head vector: the trainer needs (T,4) for per-head GAE
+    v = val[0].detach().cpu().numpy() if val.dim() > 1 else val.detach().cpu().numpy()
+    return action, act[0], float(lp[0]), v
