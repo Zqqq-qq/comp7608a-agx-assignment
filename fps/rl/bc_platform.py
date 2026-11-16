@@ -94,17 +94,15 @@ def build():
                     age[seat] = min(5.0, age[seat] + 0.05)
                 mem[seat][3] = age[seat] / 5.0
                 X.append(np.concatenate([base, obj, mem[seat]]))
-                use = USE_MAP.get(str(aa.get("use", "none")), 0)
-                Y.append([float(np.clip(aa.get("yaw_rate") or 0.0, -1, 1)),
-                          float(np.clip(aa.get("pitch_rate") or 0.0, -1, 1)),
-                          float(np.clip(aa.get("move_forward") or 0.0, -1, 1)),
-                          float(np.clip(aa.get("move_right") or 0.0, -1, 1)),
-                          float(bool(aa.get("fire"))), float(bool(aa.get("crouch"))), float(bool(aa.get("jump"))),
-                          float(use), float(int(aa.get("weapon_slot", 1) or 0))])
+                # single source of truth for the action layout: fps_features.label
+                cont, flags, use_idx, slot_idx = fps_features.label(aa)
+                Y.append([cont[0], cont[1], cont[2], cont[3],
+                          flags[0], flags[1], flags[2],
+                          float(use_idx), float(slot_idx)])
                 stats["kept"] += 1
                 stats["fires"] += int(bool(aa.get("fire")))
-                stats["plants"] += int(use == 1)
-                stats["defuses"] += int(use == 2)
+                stats["plants"] += int(use_idx == 1)
+                stats["defuses"] += int(use_idx == 2)
     return np.asarray(X, dtype=np.float32), np.asarray(Y, dtype=np.float32), stats
 
 

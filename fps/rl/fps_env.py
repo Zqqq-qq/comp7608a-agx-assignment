@@ -162,7 +162,7 @@ class Env:
                  npc_pool=("official-v2", "baseline", "cautious"),
                  win_target=2, live_seconds=30.0, terminate_on_death=True,
                  sound_model="spatial", curriculum="full", duel_gap=6.0, duel_gap_range=None, fire_gate=None,
-                 stagger2=None,
+                 stagger2=None, semi_auto_adapter=True,
                  force_carrier=False,
                  weight_profile=None, rng=None):
         self.map_name = map_name
@@ -183,7 +183,7 @@ class Env:
         self.duel_gap_range = duel_gap_range
         self.fire_gate = fire_gate
         self.trigger_tap = False
-        self.semi_auto_adapter = True
+        self.semi_auto_adapter = semi_auto_adapter
         self.stagger2 = stagger2
         self._fire_latch = False
         self.force_carrier = force_carrier
@@ -197,6 +197,23 @@ class Env:
         self._mem_age = 5.0
 
     # ---------- helpers ----------
+    def _goal_from_obs(self, raw):
+        """Objective position derivable from the LEGAL observation only.
+
+        The actor must not see the hidden bomb position from the simulator: when
+        `raw.bomb.position` is absent we fall back to the public map geometry and the
+        (legal) round index. Reward/diagnostics may still use world state, but those
+        are computed separately.
+        """
+        bomb = raw.get("bomb") or {}
+        if bomb.get("state") == "planted" and bomb.get("position"):
+            pos = bomb["position"]
+            return pos[0], pos[1]
+        sites = self.map.sites
+        idx = int(raw.get("round_index") or 0) % len(sites)
+        c = sites[idx]["center"]
+        return c[0], c[1]
+
     def _objective(self, world, seat):
         p = world.players[seat]
         bomb = world.bomb
@@ -393,7 +410,7 @@ class Env:
         (sin, cos), normalised distance, and whether the weapon can fire now.
         Uses only the static map + own observation."""
         me = raw["me"]
-        goal = self._objective(self.world, self.learner_seat)
+        goal = self._goal_from_obs(raw)
         dx = goal[0] - me["x"]
         dy = goal[1] - me["y"]
         dist = math.hypot(dx, dy)
@@ -432,7 +449,7 @@ class Env:
         trained with."""
         base = np.asarray(fps_features.encode(raw), dtype=np.float32)
         me = raw["me"]
-        goal = self._objective(self.world, seat)
+        goal = self._goal_from_obs(raw)
         dx, dy = goal[0] - me["x"], goal[1] - me["y"]
         dist = math.hypot(dx, dy)
         rel = (math.atan2(-dy, dx) - (me.get("yaw") or 0.0) + math.pi) % (2 * math.pi) - math.pi

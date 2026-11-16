@@ -35,7 +35,7 @@ class PolicyNet(nn.Module):
         self.flag_logits = nn.Linear(hidden, FLAG_DIM)
         self.use_logits = nn.Linear(hidden, USE_DIM)
         self.slot_logits = nn.Linear(hidden, SLOT_DIM)
-        self.value = nn.Linear(hidden, 1)
+        self.value = nn.Linear(hidden, 4)   # multi-head: dmg / obj / surv / win
 
     def forward(self, x):
         h = self.trunk(x)
@@ -45,7 +45,7 @@ class PolicyNet(nn.Module):
             flag=self.flag_logits(h),
             use=self.use_logits(h),
             slot=self.slot_logits(h),
-            value=self.value(h).squeeze(-1),
+            value=self.value(h),
         )
 
 
@@ -117,4 +117,4 @@ def act_one(policy, obs_np, deterministic=False):
         "fire": bool(a[4] > 0.5), "crouch": bool(a[5] > 0.5), "reload": bool(a[6] > 0.5),
         "use": USES[int(a[7])], "weapon_slot": int(a[8]),
     }
-    return action, act[0], float(lp[0]), float(val[0])
+    return action, act[0], float(lp[0]), float(val[0].sum()) if val.dim() > 1 else float(val[0])
