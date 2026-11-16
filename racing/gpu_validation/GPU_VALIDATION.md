@@ -114,6 +114,32 @@ a full JSONL decision log, returns `max_abs_n`, `first_offtrack`, lap times,
 total time and log SHA-256; `damage` is null because RaceSim does not expose
 a platform damage flag.
 
+## Observation adapter semantics
+
+`training/obs2_adapter.py` maps one RaceSim OBS2 row to the v8 platform
+observation without importing CUDA:
+
+- `preview.rows` = `[15*k, pvK_curv, pvK_grade, pvK_wl, pvK_wr, pvK_zone]`;
+  base_agent reads row[1] as curvature and row[2] as grade.
+- `tick` and `decision` are passed from the runner (`step`, `step//2`),
+  not fixed at 0.
+- `aid_zone=None`, `aid_available=False`, `override_available=False`:
+  OBS2 does not expose the platform aid grant/zone. These are explicit
+  "not available" semantics, not fabricated grants.
+- `rivals=[]`: this is a single-car A/B runner, not a traffic replay.
+- `self.throttle/brake` are 0 because OBS2 does not expose them; no claim is
+  made that they are the platform values.
+- `weather` is the runner's wet value, not a platform forecast replay.
+
+Smoke tests:
+
+```bash
+python -m unittest -v test_gpu_adapter.py
+```
+
+`test_v8_first_step` calls `v8_agent.act()` once on the adapted observation;
+`test_fields_and_tick` checks tick 0 -> 124 and `decision` 0 -> 62.
+
 ## Commands
 
 Local code check:

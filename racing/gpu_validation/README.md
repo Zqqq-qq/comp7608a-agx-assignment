@@ -1,4 +1,4 @@
-# GPU validation bundle
+﻿# GPU validation bundle
 
 Owner: @QiuQiu-xuan (branch `racing/gpu-wall-bc-validation-qiuqiuxuan`)
 
@@ -15,7 +15,7 @@ gpu_validation/
   candidate_patch_v8/        v8 agent + design/plan/mechanics
   training/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
-    platform_features.py     platform obs -> BC feature vector
+    platform_features.py     platform obs -> BC feature vector\n    obs2_adapter.py          RaceSim OBS2 -> v8 platform obs (CPU-testable)\n    test_gpu_adapter.py      v8 first-step smoke + tick evolution
     wall_model.py            per-s CPU wall/damage proxy
     parkland_line.npz        platform finisher reference line
     wall_limits_all.npz      learned damage limits
@@ -37,7 +37,7 @@ gpu_validation/
 ## Tests
 
 ```bash
-python -m unittest -v test_adapter.py test_bc_policy.py test_wall_model.py
+python -m unittest -v test_adapter.py test_bc_policy.py test_wall_model.py test_gpu_adapter.py
 ```
 
 ## Path note
@@ -50,3 +50,4 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
