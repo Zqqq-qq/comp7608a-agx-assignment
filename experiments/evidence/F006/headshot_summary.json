@@ -1,0 +1,13 @@
+{
+  "matches": 20,
+  "hits": 10517,
+  "headshot_rate": 0.1812,
+  "part_distribution": {
+    "head": 1906,
+    "upper": 7548,
+    "lower": 1044,
+    "chest": 19
+  },
+  "avg_damage_per_hit": 33.83,
+  "avg_head_damage": 95.28
+}

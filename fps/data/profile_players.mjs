@@ -174,7 +174,8 @@ for (const mid of wanted) {
     }
     if (best !== null) acc(fr.name).engage.push(best);
   }
-  for (const s of stats.values()) s.rounds += rounds;
+  // only players who actually appear in THIS match get the rounds counted
+  for (const [name, s] of stats.entries()) if (s.matches.has(mid)) s.rounds += rounds;
 }
 
 const rows = [...stats.entries()].map(([name, s]) => {
