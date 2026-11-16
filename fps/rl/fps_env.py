@@ -161,7 +161,8 @@ class Env:
     def __init__(self, map_name="molo", seed=0, learner_seat=0,
                  npc_pool=("official-v2", "baseline", "cautious"),
                  win_target=2, live_seconds=30.0, terminate_on_death=True,
-                 sound_model="spatial", curriculum="full", duel_gap=6.0, force_carrier=False,
+                 sound_model="spatial", curriculum="full", duel_gap=6.0, duel_gap_range=None,
+                 force_carrier=False,
                  weight_profile=None, rng=None):
         self.map_name = map_name
         self.map = Map(map_name)
@@ -178,6 +179,7 @@ class Env:
         self.curriculum = curriculum
         self.duel_gap = duel_gap
         self.weight_profile = weight_profile or ("combat" if curriculum != "full" else "objective")
+        self.duel_gap_range = duel_gap_range
         self.force_carrier = force_carrier
         self._last_round = -1
         self.world = None
@@ -403,6 +405,9 @@ class Env:
         self.decisions = 0
         self.episode_return = 0.0
         self.done = False
+        if self.duel_gap_range:
+            lo, hi = self.duel_gap_range
+            self.duel_gap = float(self.rng.uniform(lo, hi))
         self.mem = np.zeros(5, dtype=np.float32)
         self._mem_age = 5.0
         self.duel_enemy = None
@@ -418,6 +423,7 @@ class Env:
         if self.force_carrier:
             self._assign_bomb_to_learner()
         self._last_round = self.world.round
+        self._ev_idx = len(self.world.events)
         self._prev = self._hp_snapshot()
         self._prev_pot = self._potential(self.world, self.learner_seat)
         self._prev_wins = list(self.world.wins)
@@ -466,6 +472,13 @@ class Env:
         r_heads["dmg"] += self.REWARD["dmg_dealt"] * dealt
         r_heads["dmg"] -= self.REWARD["dmg_taken"] * taken
         r_heads["dmg"] += self.REWARD["kill"] * max(0, kills - self._prev_kills)
+        # hit-efficiency shaping: reward hits, charge for shots that miss
+        new_events = world.events[self._ev_idx:]
+        self._ev_idx = len(world.events)
+        my_fires = sum(1 for e in new_events if e.get("type") == "fire" and e.get("player") == seat)
+        my_hits = sum(1 for e in new_events if e.get("type") == "hit" and e.get("player") == seat)
+        if my_fires or my_hits:
+            r_heads["dmg"] += 0.02 * my_hits - 0.006 * my_fires
         if action.get("fire") and not (obs_all[seat].get("visible") or []):
             r_heads["dmg"] -= 0.0005        # ammo discipline
 
