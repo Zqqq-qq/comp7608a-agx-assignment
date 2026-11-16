@@ -1,4 +1,4 @@
-# GPU validation bundle
+﻿# GPU validation bundle
 
 Owner: @QiuQiu-xuan (branch `racing/gpu-wall-bc-validation-qiuqiuxuan`)
 
@@ -39,7 +39,7 @@ gpu_validation/
 ## Tests
 
 ```bash
-python -m unittest -v test_adapter.py test_bc_policy.py test_wall_model.py test_gpu_adapter.py
+python -m unittest -v test_adapter.py test_bc_policy.py test_wall_model.py test_gpu_adapter.py test_gpu_runner_import.py
 ```
 
 ## Path note
@@ -52,4 +52,5 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
 

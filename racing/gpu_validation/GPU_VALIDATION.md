@@ -135,7 +135,7 @@ observation without importing CUDA:
 Smoke tests:
 
 ```bash
-python -m unittest -v test_gpu_adapter.py
+python -m unittest -v test_gpu_adapter.py test_gpu_runner_import.py
 ```
 
 `test_v8_first_step` calls `v8_agent.act()` once on the adapted observation;
@@ -189,4 +189,5 @@ separately, because RaceSim does not expose a legal "wall damage" boolean.
   validation bundle only.
 - v8 has never been uploaded to the platform. Platform latest remains v7.
 - A CPU 4-lap result is not a platform result.
+
 
