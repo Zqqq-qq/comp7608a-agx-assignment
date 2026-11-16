@@ -133,12 +133,12 @@ observation without importing CUDA:
   decision) and the adapter fills those fields from it; the first decision
   falls back to zero. This avoids the previous all-zero BC input mismatch.
 - `weather` is the runner's wet value, not a platform forecast replay.
-- The v8 wrapper and `BCPolicy.apply` each currently have their own
-  Parkland guard. For an apples-to-apples final-action guard, run with
-  `--no-internal-parkland-guard` (disables both) and apply one shared guard
-  to the final action; do not compare a double-guarded arm to a
-  single-guarded arm. The existing ablation in the PR used a local variant
-  and is diagnostic only.
+- The v8 wrapper and `BCPolicy.apply` each have a Parkland guard, but they
+  are **disabled by default** in this bundle (v8 opt-in with
+  `V8_ENABLE_PARKLAND_GUARD=1`; BC uses `parkland_guard=False`). Apply one
+  shared guard on the final action instead; do not compare a double-guarded
+  arm to a single-guarded arm. The existing ablation in the PR used a local
+  variant and is diagnostic only.
 - OBS2 throttle/brake/mode fields are filled from the runner's
   `prev_action` (the command actually applied at the previous decision),
   not zero; the first decision uses zero because there is no prior action.
@@ -200,5 +200,6 @@ separately, because RaceSim does not expose a legal "wall damage" boolean.
   validation bundle only.
 - v8 has never been uploaded to the platform. Platform latest remains v7.
 - A CPU 4-lap result is not a platform result.
+
 
 

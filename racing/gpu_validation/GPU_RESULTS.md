@@ -64,3 +64,13 @@ the fallback action; it does not mean the dry case finished.
 - Does not prove: a platform 4-lap result, platform wall damage, or that
   `0140cac` prev-action/guard changes work. Those need an independent rerun.
 - Do not upload v8 to the platform based on this table.
+
+## Follow-up after this table
+
+The GPU diagnostics showed the original v8 internal `_parkland_guard` was
+active in these runs, while disabling it produced a stable 180 s baseline
+(Yuxiao's local ablation). The validation bundle now **disables the
+Parkland guards by default** (v8 opt-in with `V8_ENABLE_PARKLAND_GUARD=1`;
+BC uses `parkland_guard=False`) and fills current throttle/brake/mode from
+`prev_action`. These are post-table changes and are **not** what this table
+measured; a new versioned GPU rerun is required.

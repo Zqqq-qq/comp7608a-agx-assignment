@@ -1,4 +1,4 @@
-"""Candidate wrapper: official starter + three targeted race fixes.
+﻿"""Candidate wrapper: official starter + three targeted race fixes.
 
 1. highland start-line -0.2 steer bias (validated on the 3 qualifying logs).
 2. crossover |n|<=2.5 s5250-5700 gain0.8 + brake>4 + highland n>3.0 (v8; v6 fast setup
@@ -69,7 +69,7 @@ def act(observation):
             action["steer"] = _clip(action["steer"] - 0.3 * (n - 3.0), -1.0, 1.0)
         elif n < -3.0:
             action["steer"] = _clip(action["steer"] + 0.3 * (-3.0 - n), -1.0, 1.0)
-    if track == "parkland" and not os.environ.get("V8_DISABLE_PARKLAND_GUARD"):
+    if track == "parkland" and os.environ.get("V8_ENABLE_PARKLAND_GUARD") == "1":
         _parkland_guard(action, car, s)
     _launch_assist(action, observation)
 
@@ -162,6 +162,7 @@ def _launch_assist(action, observation):
     action["throttle"] = max(float(action.get("throttle", 0.0)), 0.7)
     if float(car.get("ers_soc_mj", 0.0) or 0.0) > 0.25:
         action["ers_mode"] = 3
+
 
 
 
