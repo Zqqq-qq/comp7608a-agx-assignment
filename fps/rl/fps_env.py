@@ -366,8 +366,24 @@ class Env:
     def _hp_snapshot(self):
         return {q["seat"]: (q["hp"], q["alive"], q["team"]) for q in self.world.players}
 
+    def _zone_of(self, player):
+        best = None
+        for site in self.map.sites:
+            cx, cy = site["center"][0], site["center"][1]
+            d = math.hypot(player["x"] - cx, player["y"] - cy)
+            if d <= site["radius"] and (best is None or d < best[0]):
+                best = (d, site["id"])
+        return best[1] if best else None
+
     def _obs(self):
         raw = self.world.observe(self.learner_seat, first=self.decisions == 0)
+        # enrich teammates to the platform shape (zone + full equipment list) so the
+        # teammate-aware rules are testable locally
+        for entry in raw.get("teammates") or []:
+            q = self.world.players[entry["seat"]]
+            entry["zone"] = self._zone_of(q)
+            entry["equipment"] = [g["id"] for g in q["weapons"] if g]
+        raw["me"]["equipment"] = [g["id"] for g in self.world.players[self.learner_seat]["weapons"] if g]
         self._update_memory(raw)
         base = np.asarray(fps_features.encode(raw), dtype=np.float32)
         return np.concatenate([base, self._objective_features(raw), self.mem]), raw
