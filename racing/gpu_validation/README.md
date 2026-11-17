@@ -1,4 +1,4 @@
-﻿# GPU validation bundle
+# GPU validation bundle
 
 Owner: @QiuQiu-xuan (branch `racing/gpu-wall-bc-validation-qiuqiuxuan`)
 
@@ -12,12 +12,18 @@ It does **not** contain raw frames, `training.jsonl`, or platform logs.
 ```text
 gpu_validation/
   GPU_VALIDATION.md          request + exact return format
+  GPU_RESULTS.md             reported GPU results + audit
+  DRY_FALLBACK_REPORT.md     new dry top3 fallback validation (98,935 actions)
   candidate_patch_v8/        v8 agent + design/plan/mechanics
   training/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
     platform_features.py     platform obs -> BC feature vector
     obs2_adapter.py          RaceSim OBS2 -> v8 platform obs (CPU-testable)
-    test_gpu_adapter.py      v8 first-step smoke + tick evolution\n    test_gpu_runner_smoke.py runner run() init smoke (prev_action/speed)\n    analyze_gpu_logs.py      matched-s JSONL diagnostics (v8 vs BC)
+    test_gpu_adapter.py      v8 first-step smoke + tick evolution
+    test_gpu_runner_smoke.py runner run() init smoke (prev_action/speed)
+    analyze_gpu_logs.py      matched-s JSONL diagnostics (v8 vs BC)
+    validate_dry_fallback.py dry top3 fallback regression
+    build_dataset.py         frame feature extractor used by validator
     wall_model.py            per-s CPU wall/damage proxy
     parkland_line.npz        platform finisher reference line
     wall_limits_all.npz      learned damage limits
@@ -52,6 +58,7 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
 
 
 
