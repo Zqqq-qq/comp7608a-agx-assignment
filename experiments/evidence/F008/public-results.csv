@@ -1,0 +1,11 @@
+match_id,map,own_rounds,other_rounds,outcome,owner_log_available,v32_zip_identity_verified,kills,deaths,hp_damage,shots,hits,plants,defuses
+b82aba02-462b-4678-8f67-8e6d72bee6de,mirage-cs2-v54,13,11,win,False,False,4,16,726.5652,45,31,2,0
+8b350b82-5a89-4ed4-a8d6-65fa9c806f3a,molo-r3-v54,8,13,loss,True,True,14,17,2126.951,207,81,0,0
+7f17497d-03ac-48a8-9da9-56f90a71605f,mirage-cs2-v54,13,10,win,True,True,14,9,1686.0956,78,52,3,1
+2df4b71e-08bb-41a0-b899-ff4de556fb74,nevaio-r3-v54,10,13,loss,False,False,15,20,2241.0315,165,64,2,1
+42dffd6c-9c39-41f4-b9da-f3ef527a499e,mirage-cs2-v54,9,13,loss,True,True,9,14,1352.3844,65,41,1,1
+d51b7205-12a1-463c-8162-95a0ec1e997c,mirage-cs2-v54,13,11,win,False,False,10,17,1235.1704,64,34,3,1
+a068abeb-8e00-4176-84c0-c7430021ed3e,nevaio-r3-v54,6,13,loss,True,True,10,13,1249.5983,81,38,0,0
+15132d09-dd91-43d2-ad37-9879833fca6c,dust2-cs2-v54,13,5,win,True,True,3,15,778.2119,54,26,2,0
+e13d9e38-e77a-44c1-9eb2-f40b2645d172,molo-r3-v54,13,3,win,True,True,7,11,1102.0355,113,54,1,0
+9f96abff-94c7-4032-975b-c5599341415f,nevaio-r3-v54,12,12,draw,False,False,26,14,3111.2401,320,108,1,0

@@ -1,0 +1,112 @@
+{
+  "scope": "Short approximate-engine compatibility only; not official alignment or policy strength",
+  "candidate_source_sha256": "16b374380b941913838afd2a3a75192920b2c74a4f816c89cb3e2646f7a56421",
+  "runs": [
+    {
+      "id": "1194788d-4ecc-4a30-b0c1-34fc9b6ebc11",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "dust2",
+      "seed": 15330,
+      "preset": "quick",
+      "team_agents": [
+        "local-16b374380b941913",
+        "official-v2"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 13.56,
+      "policy_faults_total": 0
+    },
+    {
+      "id": "1a64b316-33ef-45fd-a327-07f235d7e7e3",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "mirage",
+      "seed": 15331,
+      "preset": "quick",
+      "team_agents": [
+        "official-v2",
+        "local-16b374380b941913"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 22.56,
+      "policy_faults_total": 0
+    },
+    {
+      "id": "b83dd537-871a-4f30-aecb-6633227ab230",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "borgo",
+      "seed": 15332,
+      "preset": "quick",
+      "team_agents": [
+        "local-16b374380b941913",
+        "official-v2"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2925,
+      "wall_seconds": 39.372,
+      "policy_faults_total": 0
+    },
+    {
+      "id": "efc2b5ab-ff02-4c4a-a48c-e2b955ac0a1d",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "molo",
+      "seed": 15333,
+      "preset": "quick",
+      "team_agents": [
+        "official-v2",
+        "local-16b374380b941913"
+      ],
+      "round_wins": [
+        3,
+        1
+      ],
+      "decisions": 3122,
+      "wall_seconds": 8.432,
+      "policy_faults_total": 0
+    },
+    {
+      "id": "18b29fe3-f31d-4df5-8ad6-d5a2f9e7768e",
+      "origin": "fpslab-local",
+      "approximation": true,
+      "rated": false,
+      "status": "completed",
+      "map": "nevaio",
+      "seed": 15334,
+      "preset": "quick",
+      "team_agents": [
+        "local-16b374380b941913",
+        "official-v2"
+      ],
+      "round_wins": [
+        2,
+        2
+      ],
+      "decisions": 2936,
+      "wall_seconds": 47.962,
+      "policy_faults_total": 0
+    }
+  ],
+  "lab_commit": "d486629a34ae4c200f264fbdb5b31c15e6cd1e70"
+}

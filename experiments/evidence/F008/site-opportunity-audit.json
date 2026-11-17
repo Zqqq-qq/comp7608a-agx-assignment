@@ -1,0 +1,487 @@
+{
+  "scope": "Recorded inputs only: braking does not prove a completed plant in a new trajectory",
+  "candidate_sha256": "16b374380b941913838afd2a3a75192920b2c74a4f816c89cb3e2646f7a56421",
+  "wrong_site_callbacks": 32,
+  "rows": [
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69042,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.5720023734276225,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69045,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572000845552,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69048,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.5720000785903245,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69051,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572000141538601,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69054,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572001101540393,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69057,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572003025640039,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69060,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.5720059845162115,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69063,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572010059409542,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69066,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572015354566739,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69069,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572022019897925,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69072,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.5720302940130955,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69075,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.5720405915619455,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69078,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572053697428638,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69081,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572071255307783,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69084,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 3.6238330311542732,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69087,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 3.5262559786188685,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69090,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 3.8699896380293644,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69093,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.326870587591577,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69096,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.757947935330691,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69099,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.71109278404069,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69102,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.663244323694834,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69105,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.6331193378451845,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69108,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.613973384600853,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69111,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.601655134687171,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69114,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.576042201743424,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69117,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.575881181010053,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69120,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.574513644638527,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69123,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.573647138084763,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69126,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.573102121851625,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69129,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572754870939937,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69132,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572530286374986,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "match_tick": 69135,
+      "round_index": 13,
+      "old_site": "A",
+      "legal_zone": [
+        "B"
+      ],
+      "speed": 4.572382538235514,
+      "new_action": {
+        "weapon_slot": 1,
+        "move_forward": 0.0,
+        "move_right": 0.0
+      }
+    }
+  ]
+}
