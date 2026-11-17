@@ -1,0 +1,677 @@
+{
+  "generated_at": "2026-11-17T08:21:34.355317+00:00",
+  "account": "Zqqq-qq",
+  "selection": "Latest 10 owner-participated finished FPS matches by finished_at across API pages 0 and 100; fixed selected.json snapshot.",
+  "validator_commit": "d486629a34ae4c200f264fbdb5b31c15e6cd1e70",
+  "validator_sha256": "f1ce89104c97e5176e47f426117737cd3f64ea76943f4dd3bb0836199d1444bb",
+  "matches": [
+    {
+      "match_id": "b82aba02-462b-4678-8f67-8e6d72bee6de",
+      "created_at": "2026-11-17T06:16:24.145622+00:00",
+      "finished_at": "2026-11-17T06:41:09.485860+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 8,
+      "team_initial": 1,
+      "map": "mirage-cs2-v54",
+      "score_own": [
+        13,
+        11
+      ],
+      "stats": {
+        "kills": 4,
+        "deaths": 16,
+        "hp_damage": 726.5652,
+        "fire": 45,
+        "hit": 31,
+        "plant_complete": 2,
+        "defuse_complete": 0
+      },
+      "public_files": [
+        {
+          "path": "matches/b82aba02-462b-4678-8f67-8e6d72bee6de/public-events.jsonl",
+          "sha256": "2799b6f9f8db35a03cb14089c964717a091f9c11a5271af39c65542ccb0acdc7",
+          "bytes": 1759977,
+          "rows": 5122,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/b82aba02-462b-4678-8f67-8e6d72bee6de/events"
+        },
+        {
+          "path": "matches/b82aba02-462b-4678-8f67-8e6d72bee6de/public-frames.jsonl.gz",
+          "sha256": "a67223523a3160da1de6861c17c2a1d7efb061d714e73132944a003cfa19aece",
+          "bytes": 56394223,
+          "rows": 69566,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/b82aba02-462b-4678-8f67-8e6d72bee6de/frames"
+        },
+        {
+          "path": "matches/b82aba02-462b-4678-8f67-8e6d72bee6de/public-static.jsonl",
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "bytes": 489297,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/b82aba02-462b-4678-8f67-8e6d72bee6de/static"
+        }
+      ],
+      "training": null,
+      "training_export_status": "platform_unavailable",
+      "training_export_receipt": "训练数据暂不可用，请稍后重试；若持续失败，请联系管理员。"
+    },
+    {
+      "match_id": "8b350b82-5a89-4ed4-a8d6-65fa9c806f3a",
+      "created_at": "2026-11-17T04:16:22.049029+00:00",
+      "finished_at": "2026-11-17T04:30:12.272671+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 6,
+      "team_initial": 1,
+      "map": "molo-r3-v54",
+      "score_own": [
+        8,
+        13
+      ],
+      "stats": {
+        "kills": 14,
+        "deaths": 17,
+        "hp_damage": 2126.951,
+        "fire": 207,
+        "hit": 81,
+        "plant_complete": 0,
+        "defuse_complete": 0
+      },
+      "public_files": [
+        {
+          "path": "matches/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/public-events.jsonl",
+          "sha256": "c2b435b8d411275842cdb6e096b0028273b94f510bd1b59c954a9366e5ca11b4",
+          "bytes": 1880762,
+          "rows": 5552,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/events"
+        },
+        {
+          "path": "matches/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/public-frames.jsonl.gz",
+          "sha256": "da932908c9302d0e73e1f35e66008a7ddc8796fa63d06a0c5acb336350250562",
+          "bytes": 34049758,
+          "rows": 36244,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/frames"
+        },
+        {
+          "path": "matches/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/public-static.jsonl",
+          "sha256": "d8ce573ea7cdc915d6cb297843c0f60984e671c8d17358301009ff93d387e9a9",
+          "bytes": 23969,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/static"
+        }
+      ],
+      "training": {
+        "path": "matches/8b350b82-5a89-4ed4-a8d6-65fa9c806f3a/training-8b350b82-5a89-4ed4-a8d6-65fa9c806f3a.jsonl",
+        "bytes": 92678790,
+        "sha256": "98306b54ff02e9652748a9ea6568cf8629c29df35f25f96beb80b4f568d5a08c",
+        "passed": true,
+        "rows": 30202,
+        "fault_decisions": 0,
+        "seat_matches": true,
+        "match_matches": true,
+        "version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+        "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+        "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+        "outcome_matches": true
+      },
+      "training_export_status": "saved_validated",
+      "training_export_receipt": "原件已实际保存并校验"
+    },
+    {
+      "match_id": "7f17497d-03ac-48a8-9da9-56f90a71605f",
+      "created_at": "2026-11-17T02:15:44.848004+00:00",
+      "finished_at": "2026-11-17T02:37:46.061643+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 2,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "score_own": [
+        13,
+        10
+      ],
+      "stats": {
+        "kills": 14,
+        "deaths": 9,
+        "hp_damage": 1686.0956,
+        "fire": 78,
+        "hit": 52,
+        "plant_complete": 3,
+        "defuse_complete": 1
+      },
+      "public_files": [
+        {
+          "path": "matches/7f17497d-03ac-48a8-9da9-56f90a71605f/public-events.jsonl",
+          "sha256": "dca2c9f6b76ade36f392f0c20ffa6f7ada853b3a3d8c37f4e9f3a9f2771e4d53",
+          "bytes": 1267115,
+          "rows": 3905,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/7f17497d-03ac-48a8-9da9-56f90a71605f/events"
+        },
+        {
+          "path": "matches/7f17497d-03ac-48a8-9da9-56f90a71605f/public-frames.jsonl.gz",
+          "sha256": "4f073fa0c54a2ba17efe152377e333a4caad3018056362f7bf3ea4c71040dac5",
+          "bytes": 42552151,
+          "rows": 60551,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/7f17497d-03ac-48a8-9da9-56f90a71605f/frames"
+        },
+        {
+          "path": "matches/7f17497d-03ac-48a8-9da9-56f90a71605f/public-static.jsonl",
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "bytes": 489297,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/7f17497d-03ac-48a8-9da9-56f90a71605f/static"
+        }
+      ],
+      "training": {
+        "path": "matches/7f17497d-03ac-48a8-9da9-56f90a71605f/training-7f17497d-03ac-48a8-9da9-56f90a71605f.jsonl",
+        "bytes": 168740908,
+        "sha256": "826d26199f246c8dff83ee0af7ace50e0813ed1fcbcfb073c5b682066bdeefdd",
+        "passed": true,
+        "rows": 50458,
+        "fault_decisions": 0,
+        "seat_matches": true,
+        "match_matches": true,
+        "version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+        "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+        "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+        "outcome_matches": true
+      },
+      "training_export_status": "saved_validated",
+      "training_export_receipt": "原件已实际保存并校验"
+    },
+    {
+      "match_id": "2df4b71e-08bb-41a0-b899-ff4de556fb74",
+      "created_at": "2026-11-17T00:00:03.060052+00:00",
+      "finished_at": "2026-11-17T00:18:20.021070+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 4,
+      "team_initial": 0,
+      "map": "nevaio-r3-v54",
+      "score_own": [
+        10,
+        13
+      ],
+      "stats": {
+        "kills": 15,
+        "deaths": 20,
+        "hp_damage": 2241.0315,
+        "fire": 165,
+        "hit": 64,
+        "plant_complete": 2,
+        "defuse_complete": 1
+      },
+      "public_files": [
+        {
+          "path": "matches/2df4b71e-08bb-41a0-b899-ff4de556fb74/public-events.jsonl",
+          "sha256": "88374293fedec2d29f9f5846297bf6ad27fe70215151c5321a585ace4abafcda",
+          "bytes": 1982036,
+          "rows": 6014,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/2df4b71e-08bb-41a0-b899-ff4de556fb74/events"
+        },
+        {
+          "path": "matches/2df4b71e-08bb-41a0-b899-ff4de556fb74/public-frames.jsonl.gz",
+          "sha256": "d2e17913ee1dd1edcb77b68fc403ad640c3ec8fe9d7f535c842087f97e25c880",
+          "bytes": 39877072,
+          "rows": 40528,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/2df4b71e-08bb-41a0-b899-ff4de556fb74/frames"
+        },
+        {
+          "path": "matches/2df4b71e-08bb-41a0-b899-ff4de556fb74/public-static.jsonl",
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "bytes": 32692,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/2df4b71e-08bb-41a0-b899-ff4de556fb74/static"
+        }
+      ],
+      "training": null,
+      "training_export_status": "platform_unavailable",
+      "training_export_receipt": "训练数据暂不可用，请稍后重试；若持续失败，请联系管理员。"
+    },
+    {
+      "match_id": "42dffd6c-9c39-41f4-b9da-f3ef527a499e",
+      "created_at": "2026-11-16T22:17:17.124621+00:00",
+      "finished_at": "2026-11-16T22:39:28.921139+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 0,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "score_own": [
+        9,
+        13
+      ],
+      "stats": {
+        "kills": 9,
+        "deaths": 14,
+        "hp_damage": 1352.3844,
+        "fire": 65,
+        "hit": 41,
+        "plant_complete": 1,
+        "defuse_complete": 1
+      },
+      "public_files": [
+        {
+          "path": "matches/42dffd6c-9c39-41f4-b9da-f3ef527a499e/public-events.jsonl",
+          "sha256": "98eac64c3f5a770253ca932efe35870c4d20a56ad4b1374992931f979a15f318",
+          "bytes": 985246,
+          "rows": 3296,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/42dffd6c-9c39-41f4-b9da-f3ef527a499e/events"
+        },
+        {
+          "path": "matches/42dffd6c-9c39-41f4-b9da-f3ef527a499e/public-frames.jsonl.gz",
+          "sha256": "db1096f9cfc957a948617987240d21f1497309e4ff1712d120752369c043701e",
+          "bytes": 42721362,
+          "rows": 59522,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/42dffd6c-9c39-41f4-b9da-f3ef527a499e/frames"
+        },
+        {
+          "path": "matches/42dffd6c-9c39-41f4-b9da-f3ef527a499e/public-static.jsonl",
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "bytes": 489297,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/42dffd6c-9c39-41f4-b9da-f3ef527a499e/static"
+        }
+      ],
+      "training": {
+        "path": "matches/42dffd6c-9c39-41f4-b9da-f3ef527a499e/training-42dffd6c-9c39-41f4-b9da-f3ef527a499e.jsonl",
+        "bytes": 154147831,
+        "sha256": "475459dc48a90def9af23da0cbe20eb522259b97ca8cd152594304227e5eb735",
+        "passed": true,
+        "rows": 49601,
+        "fault_decisions": 0,
+        "seat_matches": true,
+        "match_matches": true,
+        "version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+        "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+        "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+        "outcome_matches": true
+      },
+      "training_export_status": "saved_validated",
+      "training_export_receipt": "原件已实际保存并校验"
+    },
+    {
+      "match_id": "d51b7205-12a1-463c-8162-95a0ec1e997c",
+      "created_at": "2026-11-16T20:13:48.300572+00:00",
+      "finished_at": "2026-11-16T20:37:35.588551+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 2,
+      "team_initial": 0,
+      "map": "mirage-cs2-v54",
+      "score_own": [
+        13,
+        11
+      ],
+      "stats": {
+        "kills": 10,
+        "deaths": 17,
+        "hp_damage": 1235.1704,
+        "fire": 64,
+        "hit": 34,
+        "plant_complete": 3,
+        "defuse_complete": 1
+      },
+      "public_files": [
+        {
+          "path": "matches/d51b7205-12a1-463c-8162-95a0ec1e997c/public-events.jsonl",
+          "sha256": "2e088ab5e89cb79055c5bd8ae494146d5fecc69839bc556b77e65499fa4387b0",
+          "bytes": 1318858,
+          "rows": 4265,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/d51b7205-12a1-463c-8162-95a0ec1e997c/events"
+        },
+        {
+          "path": "matches/d51b7205-12a1-463c-8162-95a0ec1e997c/public-frames.jsonl.gz",
+          "sha256": "c03d888731c8b2308818908af229d6cb2ce90066da3640ffd8a990c97050988f",
+          "bytes": 51710598,
+          "rows": 65153,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/d51b7205-12a1-463c-8162-95a0ec1e997c/frames"
+        },
+        {
+          "path": "matches/d51b7205-12a1-463c-8162-95a0ec1e997c/public-static.jsonl",
+          "sha256": "06dc39a32b879f0d4898c57f5a6ab539c276aef6e60f095ac7de26a0a4dff33f",
+          "bytes": 489297,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/d51b7205-12a1-463c-8162-95a0ec1e997c/static"
+        }
+      ],
+      "training": null,
+      "training_export_status": "platform_unavailable",
+      "training_export_receipt": "训练数据暂不可用，请稍后重试；若持续失败，请联系管理员。"
+    },
+    {
+      "match_id": "a068abeb-8e00-4176-84c0-c7430021ed3e",
+      "created_at": "2026-11-16T18:19:16.392573+00:00",
+      "finished_at": "2026-11-16T18:31:39.826082+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 2,
+      "team_initial": 0,
+      "map": "nevaio-r3-v54",
+      "score_own": [
+        6,
+        13
+      ],
+      "stats": {
+        "kills": 10,
+        "deaths": 13,
+        "hp_damage": 1249.5983,
+        "fire": 81,
+        "hit": 38,
+        "plant_complete": 0,
+        "defuse_complete": 0
+      },
+      "public_files": [
+        {
+          "path": "matches/a068abeb-8e00-4176-84c0-c7430021ed3e/public-events.jsonl",
+          "sha256": "33e59a1b4d2d1ec584469a2e2810a30f4f3b4ac4039d8161f1a212be17e523aa",
+          "bytes": 1533292,
+          "rows": 4541,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/a068abeb-8e00-4176-84c0-c7430021ed3e/events"
+        },
+        {
+          "path": "matches/a068abeb-8e00-4176-84c0-c7430021ed3e/public-frames.jsonl.gz",
+          "sha256": "0b2fdee063ebb879d4ac0cbd5d31273704b78d40b1d6acd956cc3fc0785d507b",
+          "bytes": 32824979,
+          "rows": 36101,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/a068abeb-8e00-4176-84c0-c7430021ed3e/frames"
+        },
+        {
+          "path": "matches/a068abeb-8e00-4176-84c0-c7430021ed3e/public-static.jsonl",
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "bytes": 32692,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/a068abeb-8e00-4176-84c0-c7430021ed3e/static"
+        }
+      ],
+      "training": {
+        "path": "matches/a068abeb-8e00-4176-84c0-c7430021ed3e/training-a068abeb-8e00-4176-84c0-c7430021ed3e.jsonl",
+        "bytes": 93071406,
+        "sha256": "8f1510eecfaf146678189aa8d3629a87468be3a89249d3a6dffdd30339a6cd9d",
+        "passed": true,
+        "rows": 30084,
+        "fault_decisions": 0,
+        "seat_matches": true,
+        "match_matches": true,
+        "version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+        "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+        "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+        "outcome_matches": true
+      },
+      "training_export_status": "saved_validated",
+      "training_export_receipt": "原件已实际保存并校验"
+    },
+    {
+      "match_id": "15132d09-dd91-43d2-ad37-9879833fca6c",
+      "created_at": "2026-11-16T16:15:44.917603+00:00",
+      "finished_at": "2026-11-16T16:31:13.053087+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 1,
+      "team_initial": 0,
+      "map": "dust2-cs2-v54",
+      "score_own": [
+        13,
+        5
+      ],
+      "stats": {
+        "kills": 3,
+        "deaths": 15,
+        "hp_damage": 778.2119,
+        "fire": 54,
+        "hit": 26,
+        "plant_complete": 2,
+        "defuse_complete": 0
+      },
+      "public_files": [
+        {
+          "path": "matches/15132d09-dd91-43d2-ad37-9879833fca6c/public-events.jsonl",
+          "sha256": "88270c8157bd5943d8564c2b4f92d35fe97459509aceb0455d53cd57f9fa4b3e",
+          "bytes": 1266676,
+          "rows": 4350,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/15132d09-dd91-43d2-ad37-9879833fca6c/events"
+        },
+        {
+          "path": "matches/15132d09-dd91-43d2-ad37-9879833fca6c/public-frames.jsonl.gz",
+          "sha256": "607263c5304b028cd887e8518b59b570679ecbdf7a03d4dd489179c670e0bef9",
+          "bytes": 38953522,
+          "rows": 35218,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/15132d09-dd91-43d2-ad37-9879833fca6c/frames"
+        },
+        {
+          "path": "matches/15132d09-dd91-43d2-ad37-9879833fca6c/public-static.jsonl",
+          "sha256": "2f69d330ffb8caddc418801697a75b13e109f88fdfe6482ab57107d9a0b6bdec",
+          "bytes": 461959,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/15132d09-dd91-43d2-ad37-9879833fca6c/static"
+        }
+      ],
+      "training": {
+        "path": "matches/15132d09-dd91-43d2-ad37-9879833fca6c/training-15132d09-dd91-43d2-ad37-9879833fca6c.jsonl",
+        "bytes": 87502358,
+        "sha256": "a4587c52f088012d0b9e75e687370c24b2b9e51570869ee1dc2fbc2282179f33",
+        "passed": true,
+        "rows": 29347,
+        "fault_decisions": 0,
+        "seat_matches": true,
+        "match_matches": true,
+        "version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+        "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+        "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+        "outcome_matches": true
+      },
+      "training_export_status": "saved_validated",
+      "training_export_receipt": "原件已实际保存并校验"
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "created_at": "2026-11-16T14:14:39.336036+00:00",
+      "finished_at": "2026-11-16T14:29:47.514813+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 9,
+      "team_initial": 1,
+      "map": "molo-r3-v54",
+      "score_own": [
+        13,
+        3
+      ],
+      "stats": {
+        "kills": 7,
+        "deaths": 11,
+        "hp_damage": 1102.0355,
+        "fire": 113,
+        "hit": 54,
+        "plant_complete": 1,
+        "defuse_complete": 0
+      },
+      "public_files": [
+        {
+          "path": "matches/e13d9e38-e77a-44c1-9eb2-f40b2645d172/public-events.jsonl",
+          "sha256": "e7f2b18d128336c9ae75d600e4a09eea207618ba65dd6a79b6bb109597df6146",
+          "bytes": 1375221,
+          "rows": 4088,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/e13d9e38-e77a-44c1-9eb2-f40b2645d172/events"
+        },
+        {
+          "path": "matches/e13d9e38-e77a-44c1-9eb2-f40b2645d172/public-frames.jsonl.gz",
+          "sha256": "d63be76c1b2f8c86056dfe0f4e3979c33484dbb2ef9c173054c407d95bd4ed60",
+          "bytes": 33883224,
+          "rows": 34238,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/e13d9e38-e77a-44c1-9eb2-f40b2645d172/frames"
+        },
+        {
+          "path": "matches/e13d9e38-e77a-44c1-9eb2-f40b2645d172/public-static.jsonl",
+          "sha256": "d8ce573ea7cdc915d6cb297843c0f60984e671c8d17358301009ff93d387e9a9",
+          "bytes": 23969,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/e13d9e38-e77a-44c1-9eb2-f40b2645d172/static"
+        }
+      ],
+      "training": {
+        "path": "matches/e13d9e38-e77a-44c1-9eb2-f40b2645d172/training-e13d9e38-e77a-44c1-9eb2-f40b2645d172.jsonl",
+        "bytes": 84938456,
+        "sha256": "00118c1712aa4010fea8eb4cc03d9e5624cdb99fc1fa58347ca51fb8873e469f",
+        "passed": true,
+        "rows": 28531,
+        "fault_decisions": 0,
+        "seat_matches": true,
+        "match_matches": true,
+        "version_id": "e1faa6da-5043-484a-90cd-9a793a4cd19f",
+        "source_hash": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf",
+        "agent_id": "5733610a-85c7-4044-82da-ed993c50ba00",
+        "outcome_matches": true
+      },
+      "training_export_status": "saved_validated",
+      "training_export_receipt": "原件已实际保存并校验"
+    },
+    {
+      "match_id": "9f96abff-94c7-4032-975b-c5599341415f",
+      "created_at": "2026-11-16T12:00:03.697606+00:00",
+      "finished_at": "2026-11-16T12:23:22.690638+00:00",
+      "status": "succeeded",
+      "rated": true,
+      "test_period": false,
+      "voided": false,
+      "seat_api": 7,
+      "team_initial": 1,
+      "map": "nevaio-r3-v54",
+      "score_own": [
+        12,
+        12
+      ],
+      "stats": {
+        "kills": 26,
+        "deaths": 14,
+        "hp_damage": 3111.2401,
+        "fire": 320,
+        "hit": 108,
+        "plant_complete": 1,
+        "defuse_complete": 0
+      },
+      "public_files": [
+        {
+          "path": "matches/9f96abff-94c7-4032-975b-c5599341415f/public-events.jsonl",
+          "sha256": "ef3ffe0fc1d1cf37e3569052da2c00494ea3f293905e33e4cfd89f135d81a4b4",
+          "bytes": 2053623,
+          "rows": 5960,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/9f96abff-94c7-4032-975b-c5599341415f/events"
+        },
+        {
+          "path": "matches/9f96abff-94c7-4032-975b-c5599341415f/public-frames.jsonl.gz",
+          "sha256": "2952c4c9961475962e4b41dc4b9519adf2fa64d2a0135fa3e6a82e59de0fea77",
+          "bytes": 47603539,
+          "rows": 57586,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/9f96abff-94c7-4032-975b-c5599341415f/frames"
+        },
+        {
+          "path": "matches/9f96abff-94c7-4032-975b-c5599341415f/public-static.jsonl",
+          "sha256": "a9aa6cf15dab53182f274c998265f13274958c5efbf404b3dd5dbdcfb9f30386",
+          "bytes": 32692,
+          "rows": 1,
+          "json_validation": "passed",
+          "source_url": "https://agx.cool/api/v1/python-submissions/recordings/9f96abff-94c7-4032-975b-c5599341415f/static"
+        }
+      ],
+      "training": null,
+      "training_export_status": "platform_timeout",
+      "training_export_receipt": "训练数据请求超时，请重试下载。"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "path": "match-list.json",
+      "bytes": 456654,
+      "sha256": "93dfe13d4de4cc52c0d3adc414284fc1d069da837a70e58f44e672c52fdb5665"
+    },
+    {
+      "path": "match-list-page2.json",
+      "bytes": 455859,
+      "sha256": "029942b4f2e414ba5755bd7da73cb41838498b5591d0ce1afb2b3a84d21a9b47"
+    },
+    {
+      "path": "selected.json",
+      "bytes": 38410,
+      "sha256": "263aa8306730cd64cd50e6fd6f82f16d794cafcf38facfa33d55b87023ef1197"
+    },
+    {
+      "path": "public-downloads.json",
+      "bytes": 14006,
+      "sha256": "343f39ab1e712438d57ec317140fbc747bebb29e2734b10276217fb98ad1cee7"
+    },
+    {
+      "path": "public-validation.json",
+      "bytes": 7296,
+      "sha256": "aad4ee94bfccd000d9da4a3aeee120faef9838ff4dc77762e64a27fde81bc22b"
+    }
+  ],
+  "code_archive": [
+    {
+      "path": "versions/V3.2/AGX-FPS-V3.2.zip",
+      "bytes": 7621,
+      "sha256": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf"
+    },
+    {
+      "path": "versions/V3.2/agent.py",
+      "bytes": 26239,
+      "sha256": "5c094e8aeeff1a0d94fad448b9296b82d6fe4646de821cb7a0eaadd407d250ad"
+    },
+    {
+      "path": "versions/V3.2/changes.py",
+      "bytes": 17242,
+      "sha256": "623ef81df89dbdc323a55ac363733e51dbeabf2566b9fac2fb08a21f1a6ee205"
+    },
+    {
+      "path": "versions/V3.2/version.json",
+      "bytes": 3015,
+      "sha256": "b621da2b8b739d945a8165a6e7ac0c5259c8c08df980ca709a52454532544ea5"
+    }
+  ],
+  "recorded_at_beijing": "2026-11-17T16:24:22.189909+08:00"
+}
