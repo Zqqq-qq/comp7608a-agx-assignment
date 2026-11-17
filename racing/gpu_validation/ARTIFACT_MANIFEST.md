@@ -37,3 +37,14 @@ After upload, verify each asset download SHA-256 against the table and
 return the asset names/paths. Do not claim the upload until the assets are
 visible in the private release.
 
+For provenance, also return:
+
+```bash
+git rev-parse --short HEAD
+git status --porcelain
+```
+
+A run is only attributable to a commit if both are recorded with it. The
+hybrid 900 run currently lacks a printed SHA; do not call it commit-verified
+until that is supplied (or the run is repeated and the SHA is recorded).
+
