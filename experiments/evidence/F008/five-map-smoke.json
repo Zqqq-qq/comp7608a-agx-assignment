@@ -20,7 +20,8 @@
         2
       ],
       "decisions": 2936,
-      "wall_seconds": 13.56
+      "wall_seconds": 13.56,
+      "policy_faults_total": 0
     },
     {
       "id": "1a64b316-33ef-45fd-a327-07f235d7e7e3",
@@ -40,7 +41,8 @@
         2
       ],
       "decisions": 2936,
-      "wall_seconds": 22.56
+      "wall_seconds": 22.56,
+      "policy_faults_total": 0
     },
     {
       "id": "b83dd537-871a-4f30-aecb-6633227ab230",
@@ -60,7 +62,8 @@
         2
       ],
       "decisions": 2925,
-      "wall_seconds": 39.372
+      "wall_seconds": 39.372,
+      "policy_faults_total": 0
     },
     {
       "id": "efc2b5ab-ff02-4c4a-a48c-e2b955ac0a1d",
@@ -80,7 +83,8 @@
         1
       ],
       "decisions": 3122,
-      "wall_seconds": 8.432
+      "wall_seconds": 8.432,
+      "policy_faults_total": 0
     },
     {
       "id": "18b29fe3-f31d-4df5-8ad6-d5a2f9e7768e",
@@ -100,7 +104,8 @@
         2
       ],
       "decisions": 2936,
-      "wall_seconds": 47.962
+      "wall_seconds": 47.962,
+      "policy_faults_total": 0
     }
   ],
   "lab_commit": "d486629a34ae4c200f264fbdb5b31c15e6cd1e70"
