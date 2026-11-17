@@ -1,0 +1,72 @@
+[
+  {
+    "match_id": "b82aba02-462b-4678-8f67-8e6d72bee6de",
+    "status": "platform_unavailable",
+    "message": "训练数据暂不可用，请稍后重试；若持续失败，请联系管理员。",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "8b350b82-5a89-4ed4-a8d6-65fa9c806f3a",
+    "status": "saved_validated",
+    "message": "原件已实际保存并校验",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "7f17497d-03ac-48a8-9da9-56f90a71605f",
+    "status": "saved_validated",
+    "message": "原件已实际保存并校验",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "2df4b71e-08bb-41a0-b899-ff4de556fb74",
+    "status": "platform_unavailable",
+    "message": "训练数据暂不可用，请稍后重试；若持续失败，请联系管理员。",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "42dffd6c-9c39-41f4-b9da-f3ef527a499e",
+    "status": "saved_validated",
+    "message": "原件已实际保存并校验",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "d51b7205-12a1-463c-8162-95a0ec1e997c",
+    "status": "platform_unavailable",
+    "message": "训练数据暂不可用，请稍后重试；若持续失败，请联系管理员。",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "a068abeb-8e00-4176-84c0-c7430021ed3e",
+    "status": "saved_validated",
+    "message": "原件已实际保存并校验",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "15132d09-dd91-43d2-ad37-9879833fca6c",
+    "status": "saved_validated",
+    "message": "原件已实际保存并校验",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+    "status": "saved_validated",
+    "message": "原件已实际保存并校验",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  },
+  {
+    "match_id": "9f96abff-94c7-4032-975b-c5599341415f",
+    "status": "platform_timeout",
+    "message": "训练数据请求超时，请重试下载。",
+    "receipt_recorded_at_beijing": "2026-11-17T16:24:20.911931+08:00",
+    "note": "本次操作结束时补录最终状态；多次失败回执未逐次标记精确时间。页面导出原件只包含本人席位。"
+  }
+]
