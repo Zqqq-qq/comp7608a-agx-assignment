@@ -151,10 +151,12 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             lf.write(json.dumps(rec) + "\n")
             if step % 30 == 0:
                 trace.append(rec)
+            # status 2 is RaceSim's finished status; a completed fourth lap
+            # must not be reported as a retirement. Check laps first.
+            if lap >= 4:
+                break
             if status != 1:
                 retired = True
-                break
-            if lap >= 4:
                 break
         total_time = (step + 1) / 30.0
     finally:

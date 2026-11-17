@@ -115,6 +115,23 @@ This is the first clean v8-setup launch check; the Parkland guard is off.
 It is still not a 4-lap or platform result. BC's 30s offtrack is the next
 diagnostic target; compare at **matched s≈363**, not matched time.
 
+## v8 four-lap local GPU milestone (reported)
+
+Yuxiao reported an 18,000-decision-cap run of v8 on 8fc seat5/Parkland/
+wet=0.765167 using the `39df74d` instrumented runner:
+
+- `finished=true`, `laps=4`, `status=2`;
+- total time **435.233s**, lap times **[110.700, 106.400, 108.167, 109.933]**;
+- `first_offtrack=null`, `offtrack_count=0`, valid max |n|=6.125m;
+- `start_max_abs_steer=0.2036`, full-lock steps=0;
+- log SHA-256 `803fa2bd3a7936a431ae6f97ab43a28ee9df7e7def1f01efd076566e57d5358b`.
+
+This is a **local GPU RaceSim result only**, not a platform result. The
+runner summary was buggy: it set `retired=true` for `status=2` before
+checking `lap>=4`. Fixed in the current branch: completed laps are checked
+first; `status=2` on lap 4 is no longer a retirement. A regression test
+`test_four_lap_status2_is_not_retired` covers it.
+
 ## What this does and does not prove
 
 - Proves: the original-snapshot matrix ran; stock v8 and BC both fail to
