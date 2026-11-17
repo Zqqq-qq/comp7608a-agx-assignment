@@ -30,6 +30,10 @@ MESH_FILES = {'dust2-cs2-v54': ('map_positions.f32', 'map_penetration-materials.
               'mirage-cs2-v54': ('mirage_positions.f32', 'mirage_penetration-materials.u8')}   # Mirage: Awpy rebuild, byte-identical to the platform mesh
 VIS_H, VIS_V = math.radians(55.0), math.radians(45.0)      # validated on Dust2 (tools/vis_rule.py)
 VIS_FRACS = (0.9, 0.75, 0.55, 0.3)
+# Bomb beeps, ticks since plant_complete: complete deterministic schedule reconstructed from 140 recorded plants
+# (tools/audio_beep.py; every offset 0..2400 was sampled at least once, so the table is exact). Fast kind from offset 1800.
+BEEP_SLOW = frozenset([0, 60, 119, 177, 233, 288, 341, 393, 444, 493, 541, 588, 634, 679, 723, 765, 806, 846, 885, 923, 960, 996, 1032, 1067, 1101, 1134, 1166, 1197, 1228, 1258, 1287, 1315, 1343, 1370, 1396, 1422, 1447, 1471, 1495, 1518, 1541, 1563, 1584, 1605, 1625, 1645, 1664, 1683, 1701, 1719, 1737, 1754, 1771, 1787])
+BEEP_FAST = frozenset([1803, 1818, 1833, 1848, 1862, 1876, 1890, 1903, 1916, 1929, 1941, 1953, 1965, 1976, 1987, 1998, 2009, 2019, 2029, 2039, 2049, 2058, 2067, 2076, 2085, 2093, 2101, 2109, 2117, 2125, 2133, 2141, 2149, 2157, 2165, 2173, 2181, 2189, 2197, 2205, 2213, 2221, 2229, 2237, 2245, 2253, 2261, 2269, 2277, 2285, 2293, 2301, 2309, 2317, 2325, 2333, 2341, 2349, 2357, 2365, 2373, 2381, 2389, 2397])
 FLOOR_DIR = os.environ.get('FPS_FLOOR_DIR', './fps_data/data/floor')
 
 BUY_END, LIVE_END_REL, POST = 360, 360 + 6900, 300
@@ -652,10 +656,9 @@ class Arena:
         self.audio.step(prev, self._audio_state(), self.events[n0:], self.tick)
         b = self.bomb
         if b and b['state'] == 'planted' and b.get('fuse_end'):
-            left = b['fuse_end'] - self.tick
-            # ASSUMPTION (unrecorded schedule): beep every 60 ticks, every 30 in the last 10 s
-            if left > 0 and (self.tick - b['planted_tick']) % (30 if left <= 600 else 60) == 0:
-                self.audio.bomb_beep(b['position'], fast=left <= 600)
+            off = self.tick - b['planted_tick']
+            if off in BEEP_SLOW or off in BEEP_FAST:
+                self.audio.bomb_beep(b['position'], fast=off in BEEP_FAST)
 
     def _tick_inner(self):
         self.tick += 1
@@ -710,6 +713,9 @@ class Arena:
                         self.events.append(dict(ev, event_id=f'{self.seed}:{self.event_serial + 1}', round_index=self.round_index))
                         self.event_serial += 1
             for ev in self.grenades.step(t, self.players):
+                if ev.get('type') == 'detonate' and ev.get('kind') in ('molotov', 'incgrenade') and ev.get('position'):
+                    self.audio.buf.append(dict(kind='fire_started', position=list(ev['position']), source=None, radius=None,
+                                               directional=False, local_only=False, remote_only=False, occludable=False))
                 self.events.append(dict(ev, event_id=f'{self.seed}:{self.event_serial + 1}', round_index=self.round_index))
                 self.event_serial += 1
         # ---- bomb timer
@@ -849,10 +855,16 @@ class Arena:
             p.held = held
             if p.alive and not self.finished and self.phase != 'post' or (p.alive and self.phase == 'post'):
                 self._one_shots(p, held)
-        for _ in range(3):
+        for k in range(3):
             if self.finished: break
             self._tick()
+            if k < 2:
+                self.audio.flush()       # platform delivers only the decision tick's emitters (fit on our training.jsonl)
         self.audio_events = self.audio.flush()
+        # burning fires: one looping 'fire_ambient' emitter per active fire at every decision (radius 24, non-directional)
+        for f in getattr(self.grenades, 'fires', []):
+            self.audio_events.append(dict(kind='fire_ambient', position=list(f['position']), source=f['id'], radius=24.0,
+                                          directional=False, local_only=False, remote_only=False, occludable=False))
         obs = self.observations()
         ev = self.events[n0:]
         return obs, ev, self.finished, dict(tick=self.tick, round_wins=list(self.round_wins), faults=list(self.faults))

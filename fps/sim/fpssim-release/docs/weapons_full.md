@@ -149,7 +149,7 @@ the shooter's own target entry).  Arena should pass `first=p.ws.knife_first` and
 
 ## 7. Arena smoke test
 
-`tools/selfplay.py --map nevaio-r3-v54 --max-steps 1000` on node 3823 with these files: no errors, faults 0
+`tools/selfplay.py --map nevaio-r3-v54 --max-steps 1000` on one GPU node with these files: no errors, faults 0
 (156 fire, 49 hit, 7 reload_start / 6 commit / 4 finish).  `tools/weap_smoke.py` (random buys incl. awp / shotguns)
 was too slow on the shared Arena to finish within the time box; shotgun / knife / scope paths were exercised by
 direct WeaponSystem / combat unit calls only.

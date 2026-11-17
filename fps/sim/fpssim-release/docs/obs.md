@@ -140,3 +140,17 @@ Emitter source of truth: the frames' omniscient `audio_events`. Per-kind configs
 6. `visible[].parts` naming and set (head/chest/abdomen from Arena; no limbs) and whether teammates appear in `visible`.
    We output enemies only.
 7. The exact visibility instant (tick start vs decision boundary). Recordings only bound it to ±2.5 ticks.
+
+## Sounds: listener rules fit on our own training.jsonl (2026-11-17)
+12 private matches (our seat's training.jsonl + public frames). With the frame's emitters of the decision tick
+(audio_events + audio_ambient), `sounds_for` now reproduces the observed `sounds` exactly: 137,526/137,526 decisions,
+5,880/5,880 entries.
+- Only emitters of the **decision tick itself** are delivered; the two intermediate ticks' emitters are dropped (Arena flushes them).
+- Heard from others: footstep (remote copy, r 25), land_hard (r 30), land_soft (r 25), jump (r 16), grenade_bounce, bomb_beep(_fast),
+  bomb_planted/exploded/defused, fire_started, fire_ambient (one looping emitter per active fire, r 24, non-directional).
+  Own: footstep, land_hard/soft, reload -> self/self. **Never heard: gunshots** (own or others'), draw, grenade_thrown, bomb_plant start, defuse start, flash.
+- Dead listeners hear nothing. No occlusion effect at all, and banks are not merged (one landing gives 2 or 3 entries).
+- Distance from the listener's **feet** to the emitter: near < 8 m, mid < 20 m, else far; no position gives unknown/unknown.
+- Direction is **mirrored**: source on the listener's right gives 'left'. 'center' when |sin(relative azimuth)| < 0.2; non-directional kinds give 'unknown'.
+- Emitter side: the footstep cadence follows the cs2-web rule (1.85 m accumulator with carry, silent when crouching or walking or at speed < 2.5 m/s);
+  vs public frames F1 0.67-0.76, with 84-89% within +-1 tick (limited by 24 Hz interpolation). The bomb-beep schedule is exact (arena BEEP_*).

@@ -9,7 +9,7 @@ Each platform-specific change (60 Hz tick, recoil index, economy values and so o
 
 ## Quick start
 ```bash
-pip install numpy
+pip install numpy            # GPU simulator: also torch with CUDA
 # data root (see "Data" below): ./fps_data/{data/static, ref/assets, fps_platform/kit/agent}
 python3 tools/selfplay.py --map nevaio-r3-v54 --seed 1 --agent fps_data/fps_platform/kit/agent/agent.py
 ```
@@ -20,6 +20,22 @@ obs = ar.reset(map_id='borgo-r3-v54', seed=1)        # 10 observations in the pl
 obs, events, done, info = ar.step(actions)            # 10 action dicts in the platform action contract (one 20 Hz decision)
 ```
 A full match takes about 1 to 2 minutes of wall time in one process (whitebox maps). Dust2 is slower because it uses the exact triangle mesh.
+
+## GPU simulator (`gpusim/`)
+A batched CUDA port of the same referee: thousands of matches in parallel on one GPU, built from CUDA C++ kernels (JIT-compiled through
+`torch.utils.cpp_extension.load_inline`) and vectorized PyTorch. Every module was parity-tested against `fpssim`, and the integrated
+`GpuSim` matches the CPU `Arena` end to end: same seeds and actions, 0 differences over 4 full Dust2 matches (12,000 decisions each) and
+shorter runs on Mirage, Borgo and Nevaio.
+```python
+from gpusim.sim import GpuSim
+sim = GpuSim('nevaio-r3-v54', E=16384, device='cuda', seed=1)
+sim.reset()
+sim.step(actions)              # dict of [E,10] tensors (see gpusim/SPEC.md and docs/gpu_sim.md), one 20 Hz decision = 3 ticks
+obs = sim.observe()            # fixed-size observation tensor for training (gpusim/obs.py)
+```
+Throughput on one workstation GPU (random actions, grenades and player collision on): about 1.06M env-decisions/s on Nevaio and 0.45M
+on Dust2 at E=16384, roughly 100x the CPU simulator on 20 cores. Requires PyTorch with CUDA and a CUDA toolkit for the JIT build.
+Module docs: `docs/gpu_move.md`, `docs/gpu_grenades.md`, `docs/gpu_vis_obs.md`, `docs/gpu_rounds.md`, `docs/gpu_sim.md`.
 
 ## Data (not included)
 Paths are relative to `./fps_data` (edit the constants in `fpssim/arena.py` and `fpssim/common.py` to move it):
@@ -53,16 +69,20 @@ Paths are relative to `./fps_data` (edit the constants in `fpssim/arena.py` and 
 | Visibility | visibility.py | exact on Dust2/Mirage | per enemy pair 0.99971-0.999999 (Mirage 0.99996) |
 | Mirage mesh | tools/mirage_*.py | byte-identical geometry | bullets 9,675/9,675 exact; wallbangs 1,850/1,854 with rebuilt materials |
 | Observations and event views | obs.py | near-exact | per-seat event views 0.9965; schema-valid |
+| Sounds: delivery into observations | obs.py, arena.py | exact | 137,526/137,526 decisions on our own training.jsonl (12 private matches) |
+| Sounds: emitters | obs.AudioEmitter, arena.py | footsteps near-exact; bomb beeps exact | footstep F1 0.67-0.76, 84-89% within +-1 tick (24 Hz-limited) |
 
 ## Known gaps
 - **Mirage**: the geometry rebuilds byte-identically from Awpy (see Data). The penetration materials are reconstructed from replays rather than
   the platform file, so a few wallbangs differ. Without the rebuilt mesh, the fallback approximation (contest kit contours) is not usable.
 - Whitebox maps: the platform has an unpublished "visible-world" mesh with facade trim, so rare line-of-sight and grenade differences remain.
-- Assumptions: the whitebox buy zone, bomb-beep schedule, some sound details, the grenade prime/release minimum hold, and a few observation fields (see `docs/obs.md`).
+- Assumptions: the whitebox buy zone (spawn-pad circles as on Dust2/Mirage) and a few observation fields such as `teammates.zone` (see `docs/obs.md`).
+  The 200 ms minimum grenade prime follows cs2-web `game.js`, which the platform documentation says it copies.
+- Sounds: the platform delivers only the decision tick's emitters, never gunshots, mirrors left/right and ignores occlusion (see `docs/obs.md`).
 - Single-bullet spread is not reproducible because the platform's seeds are hidden; only the distribution matches.
 - Knife, shotguns and SCAR20/SG553 scopes are ported from cs2-web but do not appear in the public replays.
 
 ## Layout
-`fpssim/` simulator · `validate/` alignment scripts (each prints its numbers; they need replays) · `docs/` per-module notes · `tools/` self-play runner and frame extractor.
+`fpssim/` CPU simulator · `gpusim/` GPU simulator and its parity tests · `validate/` alignment scripts (each prints its numbers; they need replays) · `docs/` per-module notes · `tools/` self-play runner and frame extractor.
 
 See NOTICE for attribution.

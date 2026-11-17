@@ -279,7 +279,11 @@ class VisModel:
 
 # ======================================================================================= sounds
 NEAR, MID = 8.0, 20.0
-CENTER_PAN = 0.25          # |pan| below this -> 'center'   (ASSUMPTION, not observable without training.jsonl)
+CENTER_PAN = 0.20          # |sin(relative azimuth)| below this -> 'center' (fit on our own training.jsonl, 100% on clean pairs)
+# Which emitters reach `sounds` (fit on 12 of our own training.jsonl exports vs the public frames' audio_events):
+HEARD_BY_OTHERS = frozenset({'footstep', 'bomb_beep', 'bomb_beep_fast', 'grenade_bounce', 'bomb_planted', 'bomb_exploded', 'bomb_defused',
+                             'land_hard', 'land_soft', 'jump', 'fire_ambient', 'fire_started'})
+HEARD_BY_SELF = frozenset({'footstep', 'land_hard', 'land_soft', 'reload'})   # gunshots, jumps, others' landings, reloads... never appear
 
 
 def _pan(listener, pos):
@@ -294,50 +298,44 @@ def _pan(listener, pos):
 
 
 def _audible(a, listener, seat, los=None):
-    """-> None (not heard) or (direction, distance_band)."""
-    src = a.get('source')
-    if a.get('local_only') and src != seat:
-        return None
-    if a.get('remote_only') and src == seat:
-        return None
+    """-> None (not heard) or (direction, distance_band).  Platform rules fit on our own training.jsonl (12 matches):
+    only emitters of the decision tick itself are delivered (Arena drops the two intermediate ticks); kinds whitelisted
+    above; own sounds -> self/self; no position -> unknown/unknown; beyond `radius` (footstep 25 m) -> not heard;
+    NO occlusion effect; distance bands near < 8 m, mid < 20 m, else far (ear to emitter position);
+    direction: the platform's stereo label is MIRRORED (source on the listener's right -> 'left'),
+    'center' when |sin(relative azimuth)| < 0.2, 'unknown' for non-directional kinds."""
+    src = a.get('source'); kind = a.get('kind')
     if src == seat:
-        return ('self', 'self')
+        return ('self', 'self') if (kind in HEARD_BY_SELF and not a.get('remote_only')) else None
+    if a.get('local_only') or kind not in HEARD_BY_OTHERS:
+        return None
     pos = a.get('position')
     if pos is None:
         return ('unknown', 'unknown')
-    ear = (listener['x'], listener['y'], listener['z'] + EYE[bool(listener.get('crouch'))])
+    ear = (listener['x'], listener['y'], listener['z'])      # distance is measured from the listener's FEET (fit: 0 band errors)
     d = math.dist(ear, pos)
     r = a.get('radius')
     if r is not None and d > r:
         return None
-    occluded = False
-    if a.get('occludable') and los is not None:
-        tgt = (pos[0], pos[1], pos[2] + (a.get('target_height') or 0.0))
-        occluded = not los(ear, tgt)
     if a.get('directional', True):
-        pan = _pan(listener, pos)
-        direction = 'center' if abs(pan) < CENTER_PAN else ('right' if pan > 0 else 'left')
+        dx, dy = pos[0] - ear[0], pos[1] - ear[1]
+        rel = math.atan2(-dy, dx) - listener['yaw']          # > 0: source to the listener's right (platform yaw convention)
+        sn = math.sin(rel)
+        direction = 'center' if abs(sn) < CENTER_PAN else ('left' if sn > 0 else 'right')
     else:
         direction = 'unknown'
-    if occluded:
-        band = 'unknown'                 # filter-only cue keeps distance unknown (doc 5)
-    else:
-        band = 'near' if d < NEAR else ('mid' if d < MID else 'far')
+    band = 'near' if d < NEAR else ('mid' if d < MID else 'far')
     return (direction, band)
 
 
 def sounds_for(view, seat, los=None):
     """Heard sounds for `seat` from view['audio_events'] (emitters accumulated since the previous decision).
-    Banks of one physical sound (same kind/source/position) are merged."""
+    Every emitter is its own entry (the platform does NOT merge banks: a landing gives 2-3 identical entries)."""
     me = view['players'][seat]
     if not me.get('alive', True):
         return []
     out, seen = [], set()
     for a in view.get('audio_events') or []:
-        key = (a.get('kind'), a.get('source'), tuple(a['position']) if a.get('position') else None)
-        if key in seen:
-            continue
-        seen.add(key)
         r = _audible(a, me, seat, los)
         if r is None:
             continue
@@ -689,6 +687,7 @@ class AudioEmitter:
     SOFT_LAND, HARD_LAND = -1.5, -5.2
 
     def __init__(self):
+        self.acc = {}
         self.buf = []
         self.last_step = {}
 
@@ -704,19 +703,28 @@ class AudioEmitter:
             if not b.get('alive'):
                 continue
             pos = (b['x'], b['y'], b['z'])
+            # cs2-web client/footstep-system.js remote rule, run per 60 Hz tick: accumulate the horizontal step distance while
+            # grounded, not crouching/walking and 2.5 <= speed <= 12 m/s; emit when acc >= 1.85 and keep acc % 1.85; reset the
+            # accumulator on crouch/walk or speed < 1 m/s, and on teleports (> 2.5 m in one tick). Fit on public frames
+            # (tools/audio_fit.py): sampled-tick F1 0.67-0.76, recorded steps within +-1 tick 0.84-0.89 (rest = 24 Hz interpolation).
             sd = b.get('step_distance', 0.0)
-            last = self.last_step.get(s, sd)
+            move = sd - self.last_step.get(s, sd)
+            self.last_step[s] = sd
             speed = math.hypot(b.get('vx', 0.0), b.get('vy', 0.0))
-            silent = b.get('crouch') or b.get('walk') or speed < self.RUN_SPEED
-            if b.get('grounded') and not silent:
-                if sd - last >= self.FOOT_INTERVAL or sd < last:
-                    # one physical step = a remote copy (others; directional, occludable) + a local copy (self only)
+            quiet = b.get('crouch') or b.get('walk')
+            acc = self.acc.get(s, 0.0)
+            if move < 0 or move > 2.5:
+                acc = 0.0
+            elif b.get('grounded') and not quiet and self.RUN_SPEED <= speed <= 12.0:
+                acc += move
+                if acc >= self.FOOT_INTERVAL:
+                    acc %= self.FOOT_INTERVAL
                     self._ev('footstep', pos, s, 25.0, 0.28, exponent=1.5, remote_only=True, target_height=0.9)
                     self._ev('footstep', pos, s, 25.0, 0.28, exponent=1.5, local_only=True, directional=False,
                              occludable=False, target_height=0.0)
-                    self.last_step[s] = sd
-            else:
-                self.last_step[s] = sd
+            elif quiet or speed < 1.0:
+                acc = 0.0
+            self.acc[s] = acc
             if a.get('grounded') and not b.get('grounded') and b.get('vz', 0.0) > 1.5:
                 self._ev('jump', pos, s, 16.0, 0.18, exponent=1.6, occludable=False, target_height=0.0)
             if not a.get('grounded') and b.get('grounded') and a.get('vz', 0.0) <= self.SOFT_LAND:

@@ -355,6 +355,9 @@ class Projectile:
                     resting=self.resting, bounces=self.bounces, throw_mode=self.mode, throw_strength=self.strength)
 
 
+PRIME_MIN_TICKS = 12                 # 200 ms minimum hold between prime and throw (cs2-web readyAt)
+
+
 class GrenadeSystem:
     def __init__(self, geom, mesh=None, damage_cb=None, item_id_fn=None, path_ticks=36):
         self.world = make_contact(geom, mesh)
@@ -438,7 +441,10 @@ class GrenadeSystem:
         """Throw state machine for one player and one physics tick (call every tick with the held action).
 
         prime  : start / keep holding `throw` (needs count>0); re-priming another kind replaces it.
-        release: throw the primed kind on the first tick >= throw_ready (pending until then).
+        release: throw the primed kind on the first tick >= max(prime tick + PRIME_MIN_TICKS, throw_ready) (pending until then).
+                 cs2-web game.js: readyAt = max(primedAt + 200 ms, nextShotAt); the platform doc says utility rules copy game.js
+                 and every deadline is rounded up to the first 60 Hz tick -> 12 ticks. Our own training.jsonl agrees
+                 (112/112 throws execute on the first tick the release applies, all >= 18 ticks after the prime).
         cancel : drop the prime.  Death / not live -> call cancel(seat) (Arena).
         Returns the events produced (the throw event); throws mutate p.nades / p.throw_ready."""
         seat = _get(p, 'seat')
@@ -472,7 +478,7 @@ class GrenadeSystem:
             ready = _get(p, 'throw_ready', None)
             if ready is None:
                 ready = self.throw_ready.get(seat, 0)
-            if tick >= ready:
+            if tick >= ready and tick >= cur['tick'] + PRIME_MIN_TICKS:
                 kind = cur['kind']
                 if nades.get(kind, 0) <= 0:
                     self.primed.pop(seat, None)
