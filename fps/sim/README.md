@@ -79,6 +79,23 @@ F006 §8.1 记录过阻塞点：用本仓库 FPS Lab 的 2.5D 几何重建"看�
 
 **这些资产未经许可确认不要提交进本仓库。**
 
+
+## 我们跑过的校验（2026-11-17）
+
+数据准备（全部来自公开接口，**未入库**）：`fpssim_data/data/static/static_{molo,nevaio,borgo,mirage}-*.json`、
+`fpssim_data/data/rec/{a4ceca9f,99338ada}/{static.json,events.jsonl}`。
+
+| 检查 | 命令 | 结果 | 判定 |
+| --- | --- | --- | --- |
+| 移动解析解（nevaio） | `python -m validate.movement_smoke static_nevaio-r3-v54.json` | 稳速 **4.0958**（=5.461×0.75）、松手 1 s 后 **0.0**、撞墙停在 **8.3**（期望 8.3）、坡顶 **2.4001**（ramp z1=2.4） | ✅ 全部对上 |
+| 移动解析解（borgo / molo） | 同上 | 撞墙 4.3 / 9.3、坡顶 0；但脚本按 nevaio 的箱子与坡道位置写死 | ⚠️ 脚本不适用，非仿真器问题 |
+| 静态射线 vs 开火端点（nevaio） | `python -m validate.los rec/a4ceca9f` | 618 次开火；无命中样本 218：**94.0% < 0.05 m**、96.3% < 1 m，**中位误差 1.4e-14** | ✅ 几何一致 |
+| 静态射线 vs 开火端点（molo） | `python -m validate.los rec/99338ada` | 1387 次开火；无命中样本 626：**84.7% < 0.05 m**、93.5% < 1 m，**中位误差 1.6e-14** | ✅ 几何一致 |
+| **可见性复核** | `python -m validate.visibility <job> 0 1 1 <out>` | **无法运行**：`validate/visibility.py` 依赖 `tools/vis_pairs.py` 与 `tools/grenade_extract.py`，**两者不在发布包内** | ❌ 阻塞 |
+
+**结论**：移动与静态几何在本机复现良好（射线端点中位误差 ~1e-14）；但**其最关键的可见性声明，当前发布包无法自证**——
+需要作者补上 `tools/vis_pairs.py`、`tools/grenade_extract.py`（以及可选的 `tmp/gren/<job>.json` 生成步骤）。
+
 ## 使用建议
 
 1. 先跑 `validate/movement_smoke.py`、`validate/los.py`（只需 static JSON，不需要网格资产）；
