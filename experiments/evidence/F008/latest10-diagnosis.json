@@ -1,0 +1,726 @@
+{
+  "scope": "10 public matches; 6 owner logs, all already used for diagnosis; missing 4 owner logs; not held-out or causal A/B",
+  "public_totals": {
+    "kills": 112,
+    "deaths": 146,
+    "hp_damage": 15609.283900000002,
+    "fire": 1192,
+    "hit": 529,
+    "plant_complete": 15,
+    "defuse_complete": 4
+  },
+  "scores": {
+    "win": 5,
+    "loss": 4,
+    "draw": 1
+  },
+  "legal_log_totals": {
+    "live_alive": 126833,
+    "visible": 1886,
+    "fire_requests": 988,
+    "moving_fire_requests": 814,
+    "plant_requests": 420,
+    "defuse_requests": 200,
+    "windows": 366,
+    "carrier_callbacks": 9022,
+    "matched_actual_fires": 598,
+    "moving_actual_fires": 494,
+    "in_legal_zone_not_requesting_plant": 165,
+    "low_progress_windows": 43,
+    "wrong_selected_site_in_legal_zone": 32
+  },
+  "matches": [
+    {
+      "match_id": "8b350b82-5a89-4ed4-a8d6-65fa9c806f3a",
+      "source_sha256": "98306b54ff02e9652748a9ea6568cf8629c29df35f25f96beb80b4f568d5a08c",
+      "counts": {
+        "live_alive": 15243,
+        "visible": 667,
+        "fire_requests": 354,
+        "moving_fire_requests": 307,
+        "plant_requests": 0,
+        "defuse_requests": 0,
+        "windows": 26,
+        "carrier_callbacks": 423,
+        "matched_actual_fires": 207,
+        "moving_actual_fires": 181
+      },
+      "site_examples": [],
+      "low_progress_windows": []
+    },
+    {
+      "match_id": "7f17497d-03ac-48a8-9da9-56f90a71605f",
+      "source_sha256": "826d26199f246c8dff83ee0af7ace50e0813ed1fcbcfb073c5b682066bdeefdd",
+      "counts": {
+        "live_alive": 38653,
+        "visible": 232,
+        "fire_requests": 134,
+        "moving_fire_requests": 106,
+        "plant_requests": 180,
+        "defuse_requests": 100,
+        "windows": 141,
+        "carrier_callbacks": 2863,
+        "in_legal_zone_not_requesting_plant": 54,
+        "low_progress_windows": 18,
+        "matched_actual_fires": 78,
+        "moving_actual_fires": 62
+      },
+      "site_examples": [
+        {
+          "tick": 7026,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.099638072735041,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7029,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.335696960745777,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7032,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.260955253875276,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7035,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.371057345432619,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7038,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.536192604346397,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7041,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.407396768378174,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7044,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.236038777492492,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 7047,
+          "round": 1,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.166859271926752,
+          "grounded": true,
+          "visible": 0
+        }
+      ],
+      "low_progress_windows": [
+        {
+          "start": 24378,
+          "end": 24978,
+          "round": 4
+        },
+        {
+          "start": 76257,
+          "end": 76857,
+          "round": 12
+        },
+        {
+          "start": 76860,
+          "end": 77460,
+          "round": 12
+        },
+        {
+          "start": 77463,
+          "end": 78063,
+          "round": 12
+        },
+        {
+          "start": 78066,
+          "end": 78666,
+          "round": 12
+        },
+        {
+          "start": 78669,
+          "end": 79269,
+          "round": 12
+        },
+        {
+          "start": 79272,
+          "end": 79872,
+          "round": 12
+        },
+        {
+          "start": 79875,
+          "end": 80475,
+          "round": 12
+        },
+        {
+          "start": 80478,
+          "end": 81078,
+          "round": 12
+        },
+        {
+          "start": 81081,
+          "end": 81681,
+          "round": 12
+        },
+        {
+          "start": 81684,
+          "end": 82284,
+          "round": 12
+        },
+        {
+          "start": 98214,
+          "end": 98814,
+          "round": 15
+        },
+        {
+          "start": 114117,
+          "end": 114717,
+          "round": 17
+        },
+        {
+          "start": 125001,
+          "end": 125601,
+          "round": 19
+        },
+        {
+          "start": 135174,
+          "end": 135774,
+          "round": 20
+        },
+        {
+          "start": 138960,
+          "end": 139560,
+          "round": 21
+        },
+        {
+          "start": 139563,
+          "end": 140163,
+          "round": 21
+        },
+        {
+          "start": 146889,
+          "end": 147489,
+          "round": 22
+        }
+      ]
+    },
+    {
+      "match_id": "42dffd6c-9c39-41f4-b9da-f3ef527a499e",
+      "source_sha256": "475459dc48a90def9af23da0cbe20eb522259b97ca8cd152594304227e5eb735",
+      "counts": {
+        "live_alive": 28437,
+        "visible": 223,
+        "fire_requests": 103,
+        "moving_fire_requests": 69,
+        "plant_requests": 60,
+        "defuse_requests": 100,
+        "windows": 93,
+        "carrier_callbacks": 1661,
+        "in_legal_zone_not_requesting_plant": 17,
+        "low_progress_windows": 15,
+        "matched_actual_fires": 65,
+        "moving_actual_fires": 45
+      },
+      "site_examples": [
+        {
+          "tick": 84417,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.1392532223433465,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84420,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.378347640204321,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84423,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.297108813952894,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84426,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.399348914666094,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84429,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.541548948809237,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84432,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.41118614094577,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84435,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.3206000527282304,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 84438,
+          "round": 11,
+          "selected": "B",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.257490254009733,
+          "grounded": true,
+          "visible": 0
+        }
+      ],
+      "low_progress_windows": [
+        {
+          "start": 120435,
+          "end": 121035,
+          "round": 17
+        },
+        {
+          "start": 121641,
+          "end": 122241,
+          "round": 17
+        },
+        {
+          "start": 124377,
+          "end": 124977,
+          "round": 18
+        },
+        {
+          "start": 124980,
+          "end": 125580,
+          "round": 18
+        },
+        {
+          "start": 125583,
+          "end": 126183,
+          "round": 18
+        },
+        {
+          "start": 126186,
+          "end": 126786,
+          "round": 18
+        },
+        {
+          "start": 126789,
+          "end": 127389,
+          "round": 18
+        },
+        {
+          "start": 127392,
+          "end": 127992,
+          "round": 18
+        },
+        {
+          "start": 127995,
+          "end": 128595,
+          "round": 18
+        },
+        {
+          "start": 128598,
+          "end": 129198,
+          "round": 18
+        },
+        {
+          "start": 129201,
+          "end": 129801,
+          "round": 18
+        },
+        {
+          "start": 129804,
+          "end": 130404,
+          "round": 18
+        },
+        {
+          "start": 133746,
+          "end": 134346,
+          "round": 19
+        },
+        {
+          "start": 134952,
+          "end": 135552,
+          "round": 19
+        },
+        {
+          "start": 141306,
+          "end": 141906,
+          "round": 20
+        }
+      ]
+    },
+    {
+      "match_id": "a068abeb-8e00-4176-84c0-c7430021ed3e",
+      "source_sha256": "8f1510eecfaf146678189aa8d3629a87468be3a89249d3a6dffdd30339a6cd9d",
+      "counts": {
+        "live_alive": 16543,
+        "visible": 217,
+        "fire_requests": 139,
+        "moving_fire_requests": 121,
+        "plant_requests": 0,
+        "defuse_requests": 0,
+        "windows": 43,
+        "low_progress_windows": 9,
+        "carrier_callbacks": 1841,
+        "matched_actual_fires": 81,
+        "moving_actual_fires": 68
+      },
+      "site_examples": [],
+      "low_progress_windows": [
+        {
+          "start": 25947,
+          "end": 26547,
+          "round": 6
+        },
+        {
+          "start": 38571,
+          "end": 39171,
+          "round": 9
+        },
+        {
+          "start": 39174,
+          "end": 39774,
+          "round": 9
+        },
+        {
+          "start": 40983,
+          "end": 41583,
+          "round": 9
+        },
+        {
+          "start": 71679,
+          "end": 72279,
+          "round": 15
+        },
+        {
+          "start": 72282,
+          "end": 72882,
+          "round": 15
+        },
+        {
+          "start": 84018,
+          "end": 84618,
+          "round": 17
+        },
+        {
+          "start": 84621,
+          "end": 85221,
+          "round": 17
+        },
+        {
+          "start": 85224,
+          "end": 85824,
+          "round": 17
+        }
+      ]
+    },
+    {
+      "match_id": "15132d09-dd91-43d2-ad37-9879833fca6c",
+      "source_sha256": "a4587c52f088012d0b9e75e687370c24b2b9e51570869ee1dc2fbc2282179f33",
+      "counts": {
+        "live_alive": 13950,
+        "visible": 191,
+        "fire_requests": 69,
+        "moving_fire_requests": 60,
+        "plant_requests": 120,
+        "defuse_requests": 0,
+        "windows": 31,
+        "low_progress_windows": 1,
+        "carrier_callbacks": 1501,
+        "in_legal_zone_not_requesting_plant": 50,
+        "matched_actual_fires": 54,
+        "moving_actual_fires": 48
+      },
+      "site_examples": [
+        {
+          "tick": 77631,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.097499036798579,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 77634,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.097050772341628,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 77637,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.096749999460424,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 77640,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.096545038267638,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 77643,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.096545038267638,
+          "grounded": false,
+          "visible": 0
+        },
+        {
+          "tick": 77646,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.096545038267638,
+          "grounded": false,
+          "visible": 0
+        },
+        {
+          "tick": 77649,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 4.096545038267638,
+          "grounded": false,
+          "visible": 0
+        },
+        {
+          "tick": 77652,
+          "round": 15,
+          "selected": "A",
+          "zones": [
+            "A"
+          ],
+          "speed": 0.1801594837995841,
+          "grounded": false,
+          "visible": 0
+        }
+      ],
+      "low_progress_windows": [
+        {
+          "start": 37806,
+          "end": 38406,
+          "round": 7
+        }
+      ]
+    },
+    {
+      "match_id": "e13d9e38-e77a-44c1-9eb2-f40b2645d172",
+      "source_sha256": "00118c1712aa4010fea8eb4cc03d9e5624cdb99fc1fa58347ca51fb8873e469f",
+      "counts": {
+        "live_alive": 14007,
+        "visible": 356,
+        "fire_requests": 189,
+        "moving_fire_requests": 151,
+        "plant_requests": 60,
+        "defuse_requests": 0,
+        "windows": 32,
+        "carrier_callbacks": 733,
+        "in_legal_zone_not_requesting_plant": 44,
+        "wrong_selected_site_in_legal_zone": 32,
+        "matched_actual_fires": 113,
+        "moving_actual_fires": 90
+      },
+      "site_examples": [
+        {
+          "tick": 69042,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.5720023734276225,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69045,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.572000845552,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69048,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.5720000785903245,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69051,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.572000141538601,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69054,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.572001101540393,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69057,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.572003025640039,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69060,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.5720059845162115,
+          "grounded": true,
+          "visible": 0
+        },
+        {
+          "tick": 69063,
+          "round": 13,
+          "selected": "A",
+          "zones": [
+            "B"
+          ],
+          "speed": 4.572010059409542,
+          "grounded": true,
+          "visible": 0
+        }
+      ],
+      "low_progress_windows": []
+    }
+  ]
+}

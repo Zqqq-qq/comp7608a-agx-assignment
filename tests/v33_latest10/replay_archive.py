@@ -13,7 +13,7 @@ BASE_SHA='5c094e8aeeff1a0d94fad448b9296b82d6fe4646de821cb7a0eaadd407d250ad'
 ap=argparse.ArgumentParser();ap.add_argument('--archive',required=True);ap.add_argument('--out',required=True);args=ap.parse_args()
 archive=Path(args.archive);manifest=json.loads((archive/'manifest.json').read_text())
 base=archive/'versions/V3.2/agent.py';assert hashlib.sha256(base.read_bytes()).hexdigest()==BASE_SHA
-source=ROOT/'fps/candidates/v3.3-171630/agent.py'
+source=ROOT/'fps/candidates/v3.3-171642/agent.py'
 def module(path,name,flags):
     spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     m.CONFIG.update(flags);return m

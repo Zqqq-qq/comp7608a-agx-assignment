@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,math
 from pathlib import Path
 ap=argparse.ArgumentParser();ap.add_argument('--archive',required=True);ap.add_argument('--out',required=True);a=ap.parse_args()
-R=Path(a.archive);source=Path(__file__).resolve().parents[2]/'fps/candidates/v3.3-171630/agent.py'
+R=Path(a.archive);source=Path(__file__).resolve().parents[2]/'fps/candidates/v3.3-171642/agent.py'
 sp=importlib.util.spec_from_file_location('site_audit',source);v=importlib.util.module_from_spec(sp);sp.loader.exec_module(v)
 manifest=json.loads((R/'manifest.json').read_text());rows=[]
 for item in manifest['matches']:

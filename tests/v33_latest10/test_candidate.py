@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
-spec=importlib.util.spec_from_file_location('v33_latest10',ROOT/'fps/candidates/v3.3-171630/agent.py')
+spec=importlib.util.spec_from_file_location('v33_latest10',ROOT/'fps/candidates/v3.3-171642/agent.py')
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 
 def gun(kind='ak47'):
