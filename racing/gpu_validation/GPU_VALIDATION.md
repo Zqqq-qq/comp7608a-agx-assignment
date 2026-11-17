@@ -114,9 +114,25 @@ python gpu_runner.py --track parkland --wet 0.765167 \
   --policy bc --out bc_8fc.json --log bc_8fc.jsonl
 ```
 
+Clean v8-setup launch check (use seat5, 120 decisions):
+
+```bash
+python gpu_runner.py --track parkland --wet 0.765167 \
+  --initial-state initial_states/8fc_parkland_seat5.json \
+  --policy v8 --max-decisions 120 --out v8_seat5_120.json --log v8_seat5_120.jsonl
+python gpu_runner.py --track parkland --wet 0.765167 \
+  --initial-state initial_states/8fc_parkland_seat5.json \
+  --policy bc --max-decisions 120 --out bc_seat5_120.json --log bc_seat5_120.jsonl
+```
+
+Acceptance for this 120-step check: `start_max_abs_steer < 0.5`,
+`start_full_lock_steps == 0`, `first_offtrack == null`, `status == 1`.
+Only after that should a longer run/4-lap test be attempted.
+
 For 0bd use `--wet 0.346639 --initial-state initial_states/0bd_parkland_seat4.json`.
 For e535/a014/dry use official grid and their wet values. The runner writes
-a full JSONL decision log, returns `max_abs_n`, `first_offtrack`, lap times,
+a full JSONL decision log, returns `max_abs_n`, `max_abs_n_valid`,
+`start_max_abs_steer`, `start_full_lock_steps`, `first_offtrack`, lap times,
 total time and log SHA-256; `damage` is null because RaceSim does not expose
 a platform damage flag.
 

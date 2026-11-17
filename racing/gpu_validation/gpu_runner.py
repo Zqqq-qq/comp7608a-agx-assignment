@@ -87,6 +87,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     max_abs_n = 0.0
     max_abs_n_valid = 0.0
     n_after_off_steps = 0
+    start_max_abs_steer = 0.0
+    start_full_lock_steps = 0
     offtrack_count = 0
     first_off = None
     lap_times = []
@@ -105,6 +107,10 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             else:
                 ab = av
             prev_action = ab
+            if speed < 1.0:
+                start_max_abs_steer = max(start_max_abs_steer, abs(float(ab["steer"])))
+                if abs(float(ab["steer"])) > 0.5:
+                    start_full_lock_steps += 1
             sim.host["act"][0] = [ab["throttle"], ab["brake"], ab["steer"],
                                   ab["ers_mode"], ab["aero_mode"], int(bool(ab["override"]))]
             sim.race_step(2)
@@ -150,6 +156,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             "max_abs_n": round(max_abs_n, 3),
             "max_abs_n_valid": round(max_abs_n_valid, 3),
             "n_after_off_steps": n_after_off_steps,
+            "start_max_abs_steer": round(start_max_abs_steer, 4),
+            "start_full_lock_steps": start_full_lock_steps,
             "offtrack_count": offtrack_count,
             "first_offtrack": first_off, "lap_times_s": lap_times,
             "total_time_s": round(total_time, 3), "steps": step + 1,
@@ -163,10 +171,11 @@ def main():
     ap.add_argument("--policy", required=True, choices=["v8", "bc"])
     ap.add_argument("--initial-state", default="")
     ap.add_argument("--log", default="")
+    ap.add_argument("--max-decisions", type=int, default=18000)
     ap.add_argument("--out", default="")
     a = ap.parse_args()
-    out = run(a.track, a.wet, a.policy, initial_state=(a.initial_state or None),
-              log_path=(a.log or None))
+    out = run(a.track, a.wet, a.policy, max_decisions=a.max_decisions,
+              initial_state=(a.initial_state or None), log_path=(a.log or None))
     print(json.dumps({k: v for k, v in out.items() if k != "trace"}, indent=1))
     if a.out:
         json.dump(out, open(a.out, "w"), indent=1)
@@ -174,6 +183,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
