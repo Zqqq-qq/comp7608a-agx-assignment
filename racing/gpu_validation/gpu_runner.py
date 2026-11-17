@@ -89,6 +89,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     n_after_off_steps = 0
     start_max_abs_steer = 0.0
     start_full_lock_steps = 0
+    max_abs_heading_error = 0.0
+    max_abs_yaw_rate = 0.0
     offtrack_count = 0
     first_off = None
     lap_times = []
@@ -100,6 +102,11 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
         for step in range(max_decisions):
             o = sim.obs2()[0]
             speed = _f(o, "speed")
+            heading_error = _f(o, "heading_error")
+            yaw_rate = _f(o, "yaw_rate")
+            steer_actual = _f(o, "steer")
+            max_abs_heading_error = max(max_abs_heading_error, abs(heading_error))
+            max_abs_yaw_rate = max(max_abs_yaw_rate, abs(yaw_rate))
             pobs = obs2_to_platform(o, T.L, wet, tick=2 * step, track_id=track_id, prev_action=prev_action)
             av = v8_agent.act(pobs)
             if policy == "bc":
@@ -136,7 +143,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
                 last_lap_time = t; last_lap = lap
             rec = {"step": step, "time_s": round(t, 3), "lap": lap, "status": status,
                    "s": round(s, 3), "n": round(n, 3), "speed": round(speed, 3),
-                   "offtrack": bool(off),
+                   "offtrack": bool(off), "heading_error": round(heading_error, 5),
+                   "yaw_rate": round(yaw_rate, 5), "steer_actual": round(steer_actual, 4),
                    "throttle": round(float(ab["throttle"]), 4),
                    "brake": round(float(ab["brake"]), 4),
                    "steer": round(float(ab["steer"]), 4)}
@@ -161,6 +169,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             "n_after_off_steps": n_after_off_steps,
             "start_max_abs_steer": round(start_max_abs_steer, 4),
             "start_full_lock_steps": start_full_lock_steps,
+            "max_abs_heading_error": round(max_abs_heading_error, 5),
+            "max_abs_yaw_rate": round(max_abs_yaw_rate, 5),
             "offtrack_count": offtrack_count,
             "first_offtrack": first_off, "lap_times_s": lap_times,
             "total_time_s": round(total_time, 3), "steps": step + 1,
@@ -186,6 +196,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 

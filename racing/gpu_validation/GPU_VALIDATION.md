@@ -132,7 +132,8 @@ Only after that should a longer run/4-lap test be attempted.
 For 0bd use `--wet 0.346639 --initial-state initial_states/0bd_parkland_seat4.json`.
 For e535/a014/dry use official grid and their wet values. The runner writes
 a full JSONL decision log, returns `max_abs_n`, `max_abs_n_valid`,
-`start_max_abs_steer`, `start_full_lock_steps`, `first_offtrack`, lap times,
+`start_max_abs_steer`, `start_full_lock_steps`, `max_abs_heading_error`,
+`max_abs_yaw_rate`, `first_offtrack`, lap times,
 total time and log SHA-256; `damage` is null because RaceSim does not expose
 a platform damage flag.
 
@@ -185,7 +186,8 @@ python training/analyze_gpu_logs.py v8.jsonl bc.jsonl --target-s 363.353
 ```
 
 It reports first offtrack, valid max |n| before offtrack, final state, and
-the nearest row to a target s with throttle/brake/steer/speed/n.
+the nearest row to a target s with throttle/brake/steer/steer_actual/
+heading_error/yaw_rate/speed/n.
 
 ## Commands
 
@@ -234,6 +236,7 @@ separately, because RaceSim does not expose a legal "wall damage" boolean.
   validation bundle only.
 - v8 has never been uploaded to the platform. Platform latest remains v7.
 - A CPU 4-lap result is not a platform result.
+
 
 
 
