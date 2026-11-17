@@ -19,6 +19,8 @@ Add these assets (do not commit raw JSONL to Git):
 | `bc_seat5_900_diag.jsonl` | `results/seat5_900_diag/bc.jsonl` | `3973b50a633595670af7328e7accfe3988ce2990be6104614e7bb42d67498d23` |
 | `v8_seat5_180.json` | `results/seat5_180/v8.json` | (reported JSON; hash TBD) |
 | `v8_seat5_180.jsonl` | `results/seat5_180/v8.jsonl` | `1d0e04094b5b7f6cebf69f4d57a293e90cba154eafc6365e8e82a2f4b4ec0515` |
+| `bc_v8steer_900.json` | `results/seat5_900_hybrid/bc_v8steer.json` | (reported JSON; hash TBD) |
+| `bc_v8steer_900.jsonl` | `results/seat5_900_hybrid/bc_v8steer.jsonl` | `901eb24dbb68751672f7d2c95f321e3c010ca82391738d7cee10d72bf26af30d` |
 
 Upload commands (run on the machine that has the files):
 
@@ -27,9 +29,11 @@ gh release upload GPU-Validation-Results-10-Stock-AB-Cases \
   results/seat5_4laps/v8.json results/seat5_4laps/v8.jsonl \
   results/seat5_900_diag/v8.json results/seat5_900_diag/v8.jsonl \
   results/seat5_900_diag/bc.json results/seat5_900_diag/bc.jsonl \
-  results/seat5_180/v8.json results/seat5_180/v8.jsonl
+  results/seat5_180/v8.json results/seat5_180/v8.jsonl \
+  results/seat5_900_hybrid/bc_v8steer.json results/seat5_900_hybrid/bc_v8steer.jsonl
 ```
 
 After upload, verify each asset download SHA-256 against the table and
 return the asset names/paths. Do not claim the upload until the assets are
 visible in the private release.
+

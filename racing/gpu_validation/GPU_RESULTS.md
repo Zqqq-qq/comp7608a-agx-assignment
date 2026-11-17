@@ -132,6 +132,23 @@ checking `lap>=4`. Fixed in the current branch: completed laps are checked
 first; `status=2` on lap 4 is no longer a retirement. A regression test
 `test_four_lap_status2_is_not_retired` covers it.
 
+## Bounded hybrid 900-step diagnostic (reported)
+
+`--policy bc --bc-steer-source v8`, 8fc seat5/Parkland/wet=0.765167,
+900 decisions:
+
+- status/retired: 1/false;
+- first_offtrack: null; offtrack_count: 0;
+- max_abs_n_valid: 5.497m; n_after_off_steps: 0;
+- max heading error: 0.13082 rad; max yaw rate: 0.35225 rad/s;
+- 0 laps (30s cap); JSONL SHA-256
+  `901eb24dbb68751672f7d2c95f321e3c010ca82391738d7cee10d72bf26af30d`.
+
+This matches the earlier local `longitudinal_only` ablation and supports BC
+steering as the near-term instability source, but it is a **30s diagnostic**,
+not a long-run or 4-lap result. Source files are not yet in the private
+release; upload/verification is still pending.
+
 ## What this does and does not prove
 
 - Proves: the original-snapshot matrix ran; stock v8 and BC both fail to
