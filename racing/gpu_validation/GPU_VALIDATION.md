@@ -129,6 +129,19 @@ Acceptance for this 120-step check: `start_max_abs_steer < 0.5`,
 `start_full_lock_steps == 0`, `first_offtrack == null`, `status == 1`.
 Only after that should a longer run/4-lap test be attempted.
 
+Bounded hybrid branch (BC longitudinal + v8 steer):
+
+```bash
+python gpu_runner.py --track parkland --wet 0.765167 \
+  --initial-state initial_states/8fc_parkland_seat5.json \
+  --policy bc --bc-steer-source v8 --max-decisions 900 \
+  --out bc_v8steer_900.json --log bc_v8steer_900.jsonl
+```
+
+`--bc-steer-source bc` is the default full BC; `v8` keeps the fallback
+steer and only applies BC throttle/brake. This is a diagnostic branch, not
+a proven policy.
+
 For 0bd use `--wet 0.346639 --initial-state initial_states/0bd_parkland_seat4.json`.
 For e535/a014/dry use official grid and their wet values. The runner writes
 a full JSONL decision log, returns `max_abs_n`, `max_abs_n_valid`,
@@ -236,6 +249,7 @@ separately, because RaceSim does not expose a legal "wall damage" boolean.
   validation bundle only.
 - v8 has never been uploaded to the platform. Platform latest remains v7.
 - A CPU 4-lap result is not a platform result.
+
 
 
 

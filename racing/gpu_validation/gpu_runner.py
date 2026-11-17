@@ -74,7 +74,7 @@ def make_sim(track_id, wet, initial_state=None):
     return T, sim, wet
 
 
-def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path=None):
+def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path=None, bc_steer_source="bc"):
     T, sim, wet = make_sim(track_id, wet, initial_state)
     v8_agent.init(dict(weights_dir=os.path.join(HERE, "candidate_patch_v8"), seat=0,
                        contract_id="rsi-racing-4.4", role="driver", seed=0))
@@ -112,7 +112,7 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             if policy == "bc":
                 feat = platform_to_features(pobs, T.L)
                 ab = bc.apply(feat, av, wet=float(wet), gap_ahead=None, track_id=track_id,
-                              parkland_guard=False)
+                              parkland_guard=False, steer_source=bc_steer_source)
             else:
                 ab = av
             prev_action = ab
@@ -186,9 +186,11 @@ def main():
     ap.add_argument("--log", default="")
     ap.add_argument("--max-decisions", type=int, default=18000)
     ap.add_argument("--out", default="")
+    ap.add_argument("--bc-steer-source", choices=["bc", "v8"], default="bc")
     a = ap.parse_args()
     out = run(a.track, a.wet, a.policy, max_decisions=a.max_decisions,
-              initial_state=(a.initial_state or None), log_path=(a.log or None))
+              initial_state=(a.initial_state or None), log_path=(a.log or None),
+              bc_steer_source=a.bc_steer_source)
     print(json.dumps({k: v for k, v in out.items() if k != "trace"}, indent=1))
     if a.out:
         json.dump(out, open(a.out, "w"), indent=1)
@@ -196,6 +198,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 

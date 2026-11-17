@@ -38,6 +38,16 @@ class BCPolicyTest(unittest.TestCase):
             out = self.p.apply(obs[i, 0], fallback, wet=0.0)
             self.assertEqual(out, fallback)
 
+    def test_v8_steer_bounded_hybrid(self):
+        obs = self.sample["obs"][0, 0]
+        fallback = {"throttle": 0.2, "brake": 0.1, "steer": 0.2,
+                    "ers_mode": 2, "aero_mode": 1, "override": True,
+                    "aid": True, "pit_request": True, "pit_compound": "medium"}
+        out = self.p.apply(obs, fallback, wet=0.7, steer_source="v8")
+        self.assertEqual(out["steer"], fallback["steer"])
+        self.assertEqual(out["ers_mode"], fallback["ers_mode"])
+        self.assertEqual(out["pit_request"], fallback["pit_request"])
+
     def test_wet_changes_controls_only(self):
         obs = self.sample["obs"][0, 0]
         fallback = {"throttle": 0.2, "brake": 0.1, "steer": 0.05,

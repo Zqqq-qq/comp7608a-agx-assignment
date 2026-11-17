@@ -1,4 +1,4 @@
-﻿"""Compare v8/BC GPU JSONL at matched track position.
+"""Compare v8/BC GPU JSONL at matched track position.
 
 Usage:
   python analyze_gpu_logs.py v8.jsonl bc.jsonl --target-s 363.353 --window 20
@@ -41,7 +41,8 @@ def main():
     out = {"v8": summary(v8), "bc": summary(bc)}
     if args.target_s is not None:
         rv, rb = nearest(v8, args.target_s), nearest(bc, args.target_s)
-        keys = ["step", "time_s", "s", "n", "speed", "throttle", "brake", "steer",\n                "steer_actual", "heading_error", "yaw_rate", "offtrack", "status"]
+        keys = ["step", "time_s", "s", "n", "speed", "throttle", "brake", "steer",
+                "steer_actual", "heading_error", "yaw_rate", "offtrack", "status"]
         out["matched_s"] = {"target": args.target_s,
                             "v8": {k: rv.get(k) for k in keys},
                             "bc": {k: rb.get(k) for k in keys}}

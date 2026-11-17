@@ -23,6 +23,7 @@ gpu_validation/
     test_gpu_runner_smoke.py runner run() init smoke (prev_action/speed)
     analyze_gpu_logs.py      matched-s JSONL diagnostics (v8 vs BC)
     validate_dry_fallback.py dry top3 fallback regression
+    --bc-steer-source v8   bounded BC longitudinal + v8 steer diagnostic
     build_dataset.py         frame feature extractor used by validator
     wall_model.py            per-s CPU wall/damage proxy
     parkland_line.npz        platform finisher reference line
@@ -58,6 +59,7 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
 
 
 

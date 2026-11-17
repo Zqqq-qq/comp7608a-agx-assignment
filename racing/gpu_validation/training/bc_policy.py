@@ -1,4 +1,4 @@
-﻿"""Wet-gated BC policy v4.
+"""Wet-gated BC policy v4.
 
 Wet + low-speed/lap0 uses the start throttle head; otherwise the general
 throttle head. Brake/steer are per-action ridge v2. Dry actions are returned
@@ -84,7 +84,7 @@ class BCPolicy:
         ])
 
     def apply(self, features, fallback_action, wet, gap_ahead=None, track_id=None,
-              parkland_guard=False):
+              parkland_guard=False, steer_source="bc"):
         action = dict(fallback_action)
         if float(wet) < 0.3:
             return action
@@ -97,7 +97,9 @@ class BCPolicy:
                          fallback_throttle=float(fallback_action.get("throttle", 0.0)))
         action["throttle"] = float(p[0])
         action["brake"] = 0.0 if (start and float(raw[0]) < 1.0) else float(p[1])
-        action["steer"] = float(p[2])
+        if steer_source == "bc":
+            action["steer"] = float(p[2])
+        # steer_source == "v8": keep the v8 fallback steer (bounded hybrid)
         if track_id == "parkland" and parkland_guard:
             n = float(raw[4])
             s_abs = float(raw[5]) * 5795.843
