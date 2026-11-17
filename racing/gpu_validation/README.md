@@ -17,7 +17,7 @@ gpu_validation/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
     platform_features.py     platform obs -> BC feature vector
     obs2_adapter.py          RaceSim OBS2 -> v8 platform obs (CPU-testable)
-    test_gpu_adapter.py      v8 first-step smoke + tick evolution\n    test_gpu_runner_smoke.py runner run() init smoke (prev_action/speed)
+    test_gpu_adapter.py      v8 first-step smoke + tick evolution\n    test_gpu_runner_smoke.py runner run() init smoke (prev_action/speed)\n    analyze_gpu_logs.py      matched-s JSONL diagnostics (v8 vs BC)
     wall_model.py            per-s CPU wall/damage proxy
     parkland_line.npz        platform finisher reference line
     wall_limits_all.npz      learned damage limits
@@ -52,6 +52,7 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
 
 
 

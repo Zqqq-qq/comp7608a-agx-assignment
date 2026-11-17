@@ -101,6 +101,20 @@ distance. The runner now reports `max_abs_n_valid` and
   early-offtrack evidence is still dominated by full-lock launch steering,
   but setup isolated A/B has not been run.
 
+## Follow-up after the stock matrix (seat5 clean v8 setup)
+
+Yuxiao ran the current `d4c5207` on 8fc **seat5** (the state matching the
+frozen v8 setup), wet=0.765167:
+
+| Run | v8 | BC |
+|---|---|---|
+| 120 steps (4s) | PASS: status1, start max steer .2036, full-lock 0, first_offtrack null | PASS: status1, start max steer .0303, full-lock 0, first_offtrack null |
+| 900 steps (30s) | status1, first_offtrack null, valid max |n| 5.998 | **FAIL at t=12.800s, s=363.353, n=-7.663**; 502 offtrack steps; raw max n 287.964 is post-offtrack projection |
+
+This is the first clean v8-setup launch check; the Parkland guard is off.
+It is still not a 4-lap or platform result. BC's 30s offtrack is the next
+diagnostic target; compare at **matched s≈363**, not matched time.
+
 ## What this does and does not prove
 
 - Proves: the original-snapshot matrix ran; stock v8 and BC both fail to

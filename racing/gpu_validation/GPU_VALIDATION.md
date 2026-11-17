@@ -1,4 +1,4 @@
-﻿# GPU validation request: v8 wall/line + BC throttle
+# GPU validation request: v8 wall/line + BC throttle
 
 Branch owner: @QiuQiu-xuan  
 Requested by: @QiuQiu-xuan  
@@ -175,6 +175,18 @@ python -m unittest -v test_gpu_adapter.py test_gpu_runner_import.py test_gpu_run
 `test_fields_and_tick` checks tick 0 -> 248 and `decision` 0 -> 248,
 and the official six preview columns.
 
+## Log analysis
+
+When a 900-step BC offtrack appears, compare v8/BC at the same track
+position, not the same wall-clock time:
+
+```bash
+python training/analyze_gpu_logs.py v8.jsonl bc.jsonl --target-s 363.353
+```
+
+It reports first offtrack, valid max |n| before offtrack, final state, and
+the nearest row to a target s with throttle/brake/steer/speed/n.
+
 ## Commands
 
 Local code check:
@@ -222,6 +234,7 @@ separately, because RaceSim does not expose a legal "wall damage" boolean.
   validation bundle only.
 - v8 has never been uploaded to the platform. Platform latest remains v7.
 - A CPU 4-lap result is not a platform result.
+
 
 
 
