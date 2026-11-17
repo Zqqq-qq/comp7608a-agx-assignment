@@ -95,9 +95,11 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
     last_lap = 0
     last_lap_time = 0.0
     retired = False
+    prev_action = None
     try:
         for step in range(max_decisions):
             o = sim.obs2()[0]
+            speed = _f(o, "speed")
             pobs = obs2_to_platform(o, T.L, wet, tick=2 * step, track_id=track_id, prev_action=prev_action)
             av = v8_agent.act(pobs)
             if policy == "bc":
@@ -117,7 +119,7 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
             sim.pull_race()
             lap = int(sim.rq["lap"][0][0]); status = int(sim.rq["status"][0][0])
             t = step / 30.0
-            n = _f(o, "n"); s = _f(o, "s"); speed = _f(o, "speed")
+            n = _f(o, "n"); s = _f(o, "s")
             max_abs_n = max(max_abs_n, abs(n))
             if first_off is None:
                 max_abs_n_valid = max(max_abs_n_valid, abs(n))
@@ -149,7 +151,8 @@ def run(track_id, wet, policy, max_decisions=18000, initial_state=None, log_path
         total_time = (step + 1) / 30.0
     finally:
         lf.close()
-    log_sha = hashlib.sha256(open(log_path, "rb").read()).hexdigest()
+    with open(log_path, "rb") as lf_hash:
+        log_sha = hashlib.sha256(lf_hash.read()).hexdigest()
     return {"track": track_id, "wet": wet, "policy": policy, "finished": bool(lap >= 4),
             "laps": lap, "status": status, "retired": retired,
             "damage": None, "damage_source": "not exposed by RaceSim; use platform A/B",
