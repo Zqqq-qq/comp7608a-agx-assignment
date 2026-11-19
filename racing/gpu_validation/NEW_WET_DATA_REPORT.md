@@ -23,17 +23,21 @@ report, not here.
 
 ## Current BC on this new wet holdout
 
-Using the existing BC weights (no retraining), sampled every 5th step:
+Using the existing BC weights (no retraining), all 150 steps per window:
 
 | action | MAE |
 |---|---:|
-| throttle | 0.0886 |
-| brake | 0.0280 |
-| steer | 0.0203 |
+| throttle | 0.08943 |
+| brake | 0.02779 |
+| steer | 0.02024 |
 
 This is a holdout baseline, not a trained result. It does not fix the
 closed-loop steering instability seen in GPU; it gives a clean new wet set
 for a later lateral-state-aware retrain.
+
+Dataset SHA-256:
+`2704f7728763dec59fe6414ff7421afbd12bd67784609d0981219d23ae2bcf96`.
+See `NEW_WET_HOLDOUT.md` for the match-level holdout rules.
 
 ## Next
 

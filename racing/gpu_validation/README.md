@@ -15,6 +15,8 @@ gpu_validation/
   GPU_RESULTS.md             reported GPU results + audit
   DRY_FALLBACK_REPORT.md     corrected damp fallback validation (29,747 actions)
   NEW_WET_DATA_REPORT.md     new wet top3/4-lap data (121 windows)
+  NEW_WET_HOLDOUT.md         match-level holdout rules + metrics
+  RELEASE_VERIFICATION.md    release asset/provenance audit
   candidate_patch_v8/        v8 agent + design/plan/mechanics
   training/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
@@ -60,6 +62,7 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
 
 
 
