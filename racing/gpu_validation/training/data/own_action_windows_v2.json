@@ -1,0 +1,89 @@
+{
+ "windows": 438,
+ "matches": 20,
+ "sources": {
+  "0bd2bf7a-0ed4-417d-abcd-54f489cd555e": {
+   "track": "parkland",
+   "training_sha256": "ce304e2cfd0bf6359f3af03ce121f37f2d38002889c522b6395be87d107c526f"
+  },
+  "295b5393-e34a-430c-9336-355250d425a7": {
+   "track": "parkland",
+   "training_sha256": "6b14f7c66a292c0241139a197aafdc9081f11a9f906bf7d52c2689f179ee85af"
+  },
+  "32b25c03-afcb-492d-8927-0d38437839fe": {
+   "track": "highland",
+   "training_sha256": "9fdf4b11532d002c5aca60d6d3d30b08cbd6bcb26481b89482f3956b3081a466"
+  },
+  "49fbc7a5-92bc-449d-bc0a-40e05bfd0cda": {
+   "track": "parkland",
+   "training_sha256": "72286e571cc06854108a78cf38b3d5c60191ed5e5f14a79a348e0586a02cbe1e"
+  },
+  "6fae3afd-a3a6-41b6-825e-26d96dd91f04": {
+   "track": "crossover",
+   "training_sha256": "47fcedb2a447df6bfa627eb384823cc72ef0e7cf33b9ac2bab56e0fe3c1e3b14"
+  },
+  "72ebc899-a889-435a-9cc4-4043ace8359a": {
+   "track": "crossover",
+   "training_sha256": "b2bb59e1a49e61a0fb812257545ad0b273b751ac940886066b3c6692c3082b03"
+  },
+  "72f479cc-fb91-4453-8f65-2a6df69d1b33": {
+   "track": "parkland",
+   "training_sha256": "158896f5167748a47259478acdae9498043c5c8d0ddfb91e7740c9afd09ad1ed"
+  },
+  "7a0d7def-4383-4dcc-89f6-a88f10eba168": {
+   "track": "highland",
+   "training_sha256": "2f04ebe05e435e71ae7cf36e5f43b1020f3081d167354a4a0e58c6828590803f"
+  },
+  "7cb3ab23-73f5-4039-9f7e-a670f7213a53": {
+   "track": "crossover",
+   "training_sha256": "7c755671e922153b3d98910fa4d013869e71b9e251e7619a177eb1c5c7a9de7a"
+  },
+  "8fc99b1b-644b-4a5e-b46c-ee5543d9a7b7": {
+   "track": "parkland",
+   "training_sha256": "d8334017f3224281259f72a8ca446606a4c92d3d6b240ad1412d27aeb62ec721"
+  },
+  "90af4a76-4d1a-4374-b165-35c10400eb17": {
+   "track": "parkland",
+   "training_sha256": "2d5e741e839d1adbd11b678b2fab9b4a322ec21117c667079a9c7b7ccd08ef0c"
+  },
+  "9dac20e7-be91-4201-bee9-09aa945a7bbd": {
+   "track": "highland",
+   "training_sha256": "2fa374589f0c47bde9fa97fabef781919c7ddb099f28c7bc04f1a1c72807fcc3"
+  },
+  "9fff6350-c8ba-4e00-8a75-9dad242de111": {
+   "track": "parkland",
+   "training_sha256": "7dec854eecd8d6c48f90c379d5b930c06e62cacd528d91dc11dbaaff03521663"
+  },
+  "a014a6f1-1edd-408b-8d7a-73d2026139f2": {
+   "track": "crossover",
+   "training_sha256": "6c96024460503d2c8c8307e4324161f8fa46507428d799a9aa78a5b0ab3c60a8"
+  },
+  "abb67d05-5cdf-4fb2-8403-39fe9791c7c6": {
+   "track": "parkland",
+   "training_sha256": "076403e9415bd1ce659c751d0008b827da86ae78d892a25acd7246e0a4c87ac4"
+  },
+  "b4b3f3e0-1514-4819-94c8-dea00ed9022a": {
+   "track": "crossover",
+   "training_sha256": "286fa53c5f4e695091fe4871ef78dde84850edd03748fe8e66db9ef2e24b9f45"
+  },
+  "b6ca7963-78f1-41bf-9657-1eb9afc32928": {
+   "track": "crossover",
+   "training_sha256": "89c5c46cde9e73f1ca98d17eb598b391cd6ab5bfe94cc8462bab958d03617535"
+  },
+  "bcc44669-5482-4b79-afec-6c5a1be3cf30": {
+   "track": "crossover",
+   "training_sha256": "3f2cb92be3ffa58d7a6ea2668491fdcb241571882712ec59a32f0965487e041b"
+  },
+  "c3ce138c-e7d6-49b8-9c41-0f48ed6adfec": {
+   "track": "parkland",
+   "training_sha256": "881983152e8886f87c0ddaf12836e2433246d1a596b9b76baf81ec66bb946b74"
+  },
+  "e53561eb-1462-4033-b1c1-35280513ae99": {
+   "track": "highland",
+   "training_sha256": "236dbe3efe6c15fe491f8635abad25a8baff1dcc09a8d7419b7424973b6fa018"
+  }
+ },
+ "sha256": "136e7730dce8de35c57582e046351b6bf62dfe940c0c12456b895acef35046b8",
+ "action_source": "training.jsonl.applied_action",
+ "note": "obs state controls are not action labels"
+}

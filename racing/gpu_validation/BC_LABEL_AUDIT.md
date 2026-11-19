@@ -60,7 +60,7 @@ unaffected because it returns the v8 action unchanged.
 
 ## Corrected data available now
 
-`training/data/own_action_windows.npz` is built from the 20 own
+`training/data/own_action_windows_v2.npz` is built from the 20 own
 `training.jsonl` runs, and its action comes from `applied_action`:
 
 - 438 windows / 151-state/150-action;
@@ -68,7 +68,8 @@ unaffected because it returns the v8 action unchanged.
   - throttle mean abs diff 0.03654;
   - brake 0.00808;
   - steer 0.05967, nonzero 99.995%;
-- metadata: `own_action_windows.json`.
+- metadata: `own_action_windows_v2.json`;
+- SHA-256: `136e7730dce8de35c57582e046351b6bf62dfe940c0c12456b895acef35046b8`.
 
 This is a valid **own-car** applied-action dataset, but not top-3 behavior.
 
@@ -88,7 +89,8 @@ do not claim a top-3 action BC.
 1. Do not retrain or tune BC on the current top-3 labels.
 2. Keep `new_wet_windows` as a feature/behavior holdout only; its actions
    are state telemetry, not commands.
-3. Build the corrected baseline from `own_action_windows.npz` with a
+3. Build the corrected baseline from `own_action_windows_v2.npz` with a
    match-level split.
 4. Add `heading_error/yaw_rate` only after the label semantics are fixed.
 5. Do not use BC GPU results as evidence for policy superiority.
+

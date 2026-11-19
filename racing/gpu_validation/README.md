@@ -18,6 +18,7 @@ gpu_validation/
   NEW_WET_HOLDOUT.md         match-level holdout rules + metrics
   RELEASE_VERIFICATION.md    release asset/provenance audit
   BC_LABEL_AUDIT.md          state-vs-action label audit
+  OWN_ACTION_DATA_AUDIT.md   own applied_action provenance/freshness
   candidate_patch_v8/        v8 agent + design/plan/mechanics
   training/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
@@ -29,7 +30,8 @@ gpu_validation/
     validate_dry_fallback.py dry top3 fallback regression
     --bc-steer-source v8   bounded BC longitudinal + v8 steer diagnostic
     build_dataset.py         frame feature extractor used by validator
-    build_own.py             own applied_action dataset builder
+    build_own_action_v2.py   own applied_action v2 builder
+    build_own.py             legacy own dataset builder
     wall_model.py            per-s CPU wall/damage proxy
     parkland_line.npz        platform finisher reference line
     wall_limits_all.npz      learned damage limits
@@ -64,6 +66,7 @@ export GPUSIM_REF=/path/to/gpusim/sim/ref
 
 For the GPU runner, prefer `RaceSim` observations directly and only reuse
 `BCPolicy` and `platform_features`.
+
 
 
 
