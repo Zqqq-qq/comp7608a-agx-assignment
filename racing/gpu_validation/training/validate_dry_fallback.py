@@ -23,9 +23,7 @@ DATA_ROOT = os.environ.get(
     r"C:\Users\25934\Documents\deepseek-harness\default-workspace\_racing_sim_validation",
 )
 MATCHES = [
-    "0f001959-cad2-446a-95ab-aebbe655bd87",
     "61b1e60b-e906-494a-b476-41e381721782",
-    "6b4b3aed-f84e-4d88-878a-ce5499841a86",
 ]
 
 
@@ -104,4 +102,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

@@ -13,7 +13,8 @@ It does **not** contain raw frames, `training.jsonl`, or platform logs.
 gpu_validation/
   GPU_VALIDATION.md          request + exact return format
   GPU_RESULTS.md             reported GPU results + audit
-  DRY_FALLBACK_REPORT.md     new dry top3 fallback validation (98,935 actions)
+  DRY_FALLBACK_REPORT.md     corrected damp fallback validation (29,747 actions)
+  NEW_WET_DATA_REPORT.md     new wet top3/4-lap data (121 windows)
   candidate_patch_v8/        v8 agent + design/plan/mechanics
   training/
     bc_policy.py             wet-gated BC (MLP throttle + ridge brake/steer)
