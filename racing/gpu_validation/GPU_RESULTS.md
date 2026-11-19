@@ -6,6 +6,11 @@ runner, no runtime monkeypatch, default RaceSim deadline.
 GPU: RTX 4060 Laptop 8 GB, WSL2 Ubuntu 20.04, CUDA 12.6; selftests PASS.
 Source of numbers: PR #46 comment by @Yuxiao-Liu233, 2026-11-16.
 
+**BC-label caveat (2026-11-19):** the top-3 BC models were trained with
+same-frame state controls as labels, not `applied_action`. All BC full /
+hybrid / steer-only conclusions in this file are withdrawn as policy
+evidence. See `BC_LABEL_AUDIT.md`. v8 results are unaffected.
+
 ## Top line
 
 - 10/10 executions completed and produced JSON + JSONL; none is `not_run`.

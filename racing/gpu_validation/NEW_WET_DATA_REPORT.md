@@ -1,4 +1,4 @@
-# New wet top-3 / 4-lap data (from platform)
+﻿# New wet top-3 / 4-lap data (from platform)
 
 The static forecast being dry does not mean the race is dry: weather-change
 events can make the race wet. I corrected the earlier misclassification.
@@ -31,7 +31,7 @@ Using the existing BC weights (no retraining), all 150 steps per window:
 | brake | 0.02779 |
 | steer | 0.02024 |
 
-This is a holdout baseline, not a trained result. It does not fix the
+This is a holdout baseline, not a trained result. The actions are same-frame state controls, not verified applied actions; see `BC_LABEL_AUDIT.md`. It does not fix the
 closed-loop steering instability seen in GPU; it gives a clean new wet set
 for a later lateral-state-aware retrain.
 
@@ -47,3 +47,4 @@ See `NEW_WET_HOLDOUT.md` for the match-level holdout rules.
 - The top-3 cars use different ballast/fuel setups; current BC features do
   not encode setup. Filter by setup or add setup features before mixing.
 - No GPU result is claimed from this data yet.
+

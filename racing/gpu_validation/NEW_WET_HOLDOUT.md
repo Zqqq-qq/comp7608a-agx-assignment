@@ -1,6 +1,6 @@
-# New wet match-level holdout
+﻿# New wet match-level holdout
 
-Status: **holdout only; no training**.
+Status: **holdout only; no training**. Labels in this file are same-frame state controls, not verified `applied_action`; see `BC_LABEL_AUDIT.md`.
 
 ## Matches
 
@@ -45,3 +45,4 @@ result.
 Use this holdout only after the lateral-state-aware steering branch exists.
 Until then, release verification and v8 e535/a014 four-lap tests have higher
 priority.
+
