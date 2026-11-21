@@ -1,0 +1,169 @@
+{
+  "match": {
+    "id": "0609dd19-11ca-41bc-959c-56370f569a89",
+    "game_id": "fps",
+    "competition_id": "2a97f94f-816a-52b7-b4b8-5925db160245",
+    "mode": "ranked",
+    "status": "succeeded",
+    "trigger": "auto",
+    "rated": true,
+    "test_period": false,
+    "is_canary": false,
+    "created_at": "2026-11-20T02:00:04.305053+00:00",
+    "started_at": null,
+    "finished_at": "2026-11-20T02:18:09.835593+00:00",
+    "error": null,
+    "result": {
+      "winner": 1,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "teams": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "round_wins": [
+        2,
+        13
+      ],
+      "forfeits": [
+        {
+          "seat": 2,
+          "reason": "budget_exhausted",
+          "category": "timeout_budget",
+          "tick": 26268,
+          "hand": null
+        }
+      ]
+    },
+    "replay_state": "available",
+    "replay_availability": "available",
+    "owner": "Jun040504",
+    "own_participant": {
+      "seat": 6,
+      "team": 1,
+      "role": 0,
+      "rating_change": {
+        "before": 986.842,
+        "after": 1031.98,
+        "delta": 45.138000000000034
+      }
+    },
+    "captured_at": "2026-11-21T15:15:05.967436+00:00",
+    "match_url": "https://agx.cool/#/matches/0609dd19-11ca-41bc-959c-56370f569a89"
+  },
+  "verification": {
+    "id": "0609dd19-11ca-41bc-959c-56370f569a89",
+    "training_complete_verified": true,
+    "training_raw_sha256": "a75395a83893201e867295310863b0fba4402aef799b52b4e3f451b20ea5b62f",
+    "training_raw_bytes": 107515767,
+    "observation_rows": 33066,
+    "observation_raw_bytes": 107514851,
+    "observation_sha256": "4445c23742970e82d662baa259b77d1aeb3a81ddf7a627a5ac6735b2a4caa1d9",
+    "metadata": {
+      "type": "metadata",
+      "schema": "agent-tournament.training-export.v2",
+      "complete": false,
+      "job_id": "0609dd19-11ca-41bc-959c-56370f569a89",
+      "game_id": "fps",
+      "rules_version": "rsi-fps-5.5",
+      "participants": [
+        {
+          "seat": 6,
+          "agent_id": "8d9baafc-dccb-4f70-9506-5502c733f571",
+          "version_id": "8ddde565-659d-463b-b39e-6db714255528",
+          "source_hash": "13f4d7bf242a826068b227988edf2ba180b9d283e555463c092a5f6563ee17d7",
+          "team": 1,
+          "role": 0
+        }
+      ],
+      "decision_encoding": "original-jsonl-bytes",
+      "observation_semantics": "recorded_policy_input",
+      "completion_record": "export_complete",
+      "seed": 1147207178
+    },
+    "export_complete": {
+      "type": "export_complete",
+      "complete": true,
+      "rows": 33066,
+      "raw_bytes": 107514851,
+      "sha256": "4445c23742970e82d662baa259b77d1aeb3a81ddf7a627a5ac6735b2a4caa1d9",
+      "seat_calls": {
+        "6": 33066
+      }
+    },
+    "json_error_lines": [],
+    "map_id": "borgo-r3-v54",
+    "first_tick": 0,
+    "last_tick": 99195,
+    "components": [
+      {
+        "name": "training.jsonl.gz",
+        "raw_sha256": "a75395a83893201e867295310863b0fba4402aef799b52b4e3f451b20ea5b62f",
+        "raw_bytes": 107515767,
+        "observation_rows": 33066,
+        "observation_sha256": "4445c23742970e82d662baa259b77d1aeb3a81ddf7a627a5ac6735b2a4caa1d9",
+        "export_complete_verified": true
+      },
+      {
+        "name": "events.jsonl.gz",
+        "raw_sha256": "fe6f133b1e0c3603f0a1775ae516fe4caca3c8484b6c25577ba0af3a10a45a36",
+        "raw_bytes": 1444846,
+        "validation": "gzip CRC and raw SHA-256; no platform completeness footer"
+      },
+      {
+        "name": "static.jsonl.gz",
+        "raw_sha256": "3f75b1bc94101c7762f799626fd1af86d86c423551d5c4f67b4d07c02a2eae2a",
+        "raw_bytes": 27368,
+        "validation": "gzip CRC and raw SHA-256; no platform completeness footer"
+      }
+    ],
+    "gaps": []
+  },
+  "score_outcome": "win",
+  "archive_name": "agx-0609dd19-11ca-41bc-959c-56370f569a89.zip",
+  "archive_sha256": "e916f20e27e2db312c35ec3019c9ffaa7ad82d94f7a1c553c8f7c458ed755007",
+  "archive_bytes": 5232972,
+  "remote_asset": {
+    "id": 776229358,
+    "name": "agx-0609dd19-11ca-41bc-959c-56370f569a89.zip",
+    "size": 5232972,
+    "url": "https://api.github.com/repos/Zqqq-qq/comp7608a-agx-assignment/releases/assets/776229358",
+    "browser_download_url": "https://github.com/Zqqq-qq/comp7608a-agx-assignment/releases/download/untagged-3c2d32d9da756ccc8c02/agx-0609dd19-11ca-41bc-959c-56370f569a89.zip",
+    "digest": "sha256:e916f20e27e2db312c35ec3019c9ffaa7ad82d94f7a1c553c8f7c458ed755007",
+    "state": "uploaded",
+    "remote_digest_verified": true,
+    "local_sha256": "e916f20e27e2db312c35ec3019c9ffaa7ad82d94f7a1c553c8f7c458ed755007"
+  },
+  "visible_own_fault_events": [],
+  "fault_count_scope": "Own-seat fault events visible in archived events only; absence is not a no-fault guarantee."
+}
