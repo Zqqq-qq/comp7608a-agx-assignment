@@ -1,0 +1,21 @@
+{
+  "api_snapshot": {
+    "endpoint": "/api/v1/matches",
+    "filters": {
+      "agent_id": "8d9baafc-dccb-4f70-9506-5502c733f571",
+      "game_id": "fps"
+    },
+    "pagination_complete": true,
+    "count": 62,
+    "captured_at": "2026-11-21T23:15:05.967436+08:00"
+  },
+  "training_endpoint": "/api/v1/python-submissions/jobs/{match_id}/training.jsonl?seat={own_seat}",
+  "recording_endpoint": "/api/v1/python-submissions/recordings/{match_id}/{events|static}",
+  "integrity": "export_complete.complete, rows, raw_bytes and SHA-256 independently recomputed; raw file and archive SHA-256 retained",
+  "remote_integrity": "All 62 GitHub asset sizes and server SHA-256 digests match local archives",
+  "privacy": "No API credentials, session files, machine paths, contact details or account profile exported. Match snapshots retain own seat/team and game result fields; opponent display names omitted.",
+  "scope": "Ended FPS matches of this agent returned by this frozen API snapshot; future matches, other agents or other games are not asserted.",
+  "new_matches_or_agent_changes": false,
+  "new_experiment_created": false,
+  "main_modified": false
+}
