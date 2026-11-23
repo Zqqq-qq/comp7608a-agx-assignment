@@ -1,0 +1,76 @@
+{
+  "record_id": "FPS_EXTERNAL_V22_20261123",
+  "display_version": "external-v22",
+  "source": "Zqqq-qq supplied submission_v22.zip on 2026-11-23; author header says o55man, original URL/author permission/license not supplied",
+  "base_commit": "7333e0ae78094741e79646a9297cc75283866b18",
+  "source_modified": false,
+  "zip": {
+    "path": "submission_v22.zip",
+    "size_bytes": 126467,
+    "sha256": "04d198a22a8fb1d9ca946958d0af5f9546817b28a670e68b98fff8febc03d94f"
+  },
+  "files": [
+    {
+      "path": "agent.py",
+      "size_bytes": 78990,
+      "sha256": "bbe3b4175dccd13c00f7f10529b837c821d079176849bea3534a3c326f8d0743"
+    },
+    {
+      "path": "chokes.py",
+      "size_bytes": 4172,
+      "sha256": "2c62bf9b43c9422d492c3aa5cb4bec69b4a096122298af24bf8e991d4e3e9db3"
+    },
+    {
+      "path": "ct_holds.py",
+      "size_bytes": 1318,
+      "sha256": "bf310fafd0f625a7983b3431843964dd6e7795bf9c75bd05e171ab51c13d2961"
+    },
+    {
+      "path": "danger.py",
+      "size_bytes": 113043,
+      "sha256": "9997e4ed26948d4ac0b97df46f7ed09bd845407aa45444d0eaec83356b97741a"
+    },
+    {
+      "path": "features.py",
+      "size_bytes": 1920,
+      "sha256": "32345489c7bbe8517d55f78a437c282de7678416bef786e9c91011190cc3efee"
+    },
+    {
+      "path": "navfix.py",
+      "size_bytes": 576,
+      "sha256": "591a0ef06f947bbd0c20effffcb44bb757c5c95f8a07af2a58666a88020d9d76"
+    },
+    {
+      "path": "postplant.py",
+      "size_bytes": 4064,
+      "sha256": "5a1d981a9f94acb5cc82e549975fe1ab7cfb740fc6a8020e21b8a6ff76ceb7d4"
+    },
+    {
+      "path": "rat_corners.py",
+      "size_bytes": 5518,
+      "sha256": "dceec85ac836251b54b398b1518e92aafbc758c97f09cdcdd47b2bb347bfaa31"
+    },
+    {
+      "path": "top_smokes.py",
+      "size_bytes": 4311,
+      "sha256": "e3d0646c5f3a26ce1e6b486004eb3c2bd99511ae369144071e6813531f64e3cd"
+    },
+    {
+      "path": "walkgraph.py",
+      "size_bytes": 103545,
+      "sha256": "9d09c804d16f282687897833c9ad10746baa7620b01c2416a07b51d78fdf61e6"
+    }
+  ],
+  "total_source_bytes": 317457,
+  "features_file": "features.py",
+  "platform": {
+    "user_report": "Zqqq-qq reports already using this code on a new account; not independently verified",
+    "account": null,
+    "submission_id": null,
+    "version_id": null,
+    "enabled_at": null,
+    "match_ids": []
+  },
+  "training_provenance": "Generated priors/graphs claim public replay origin in comments; raw data, generation scripts and splits not included",
+  "verification": "See check-results.json; no new AGX upload, activation or match performed by Codex"
+}
