@@ -9,7 +9,9 @@
 
 ## 赛车官方工具与赛道数据
 
-- [AGX Racing Kit](https://agx.cool/docs/schema/kits/agx-racing-kit.zip)（4,463,804 B，SHA-256 `8ACFEC6452AE2B4EBBB348498AB1F25B2C1FFBE58A6FF8F1F330C82C24D73AA1`）：本地标定/优化/打包工具 + 三条赛道 `mapdata` + 最小策略（`agent/agent.py` 4,584 B）；不是平台提交 starter，也不含比赛引擎。
+- [AGX Racing Kit](https://agx.cool/docs/schema/kits/agx-racing-kit.zip)：本地标定/优化/打包工具 + 三条赛道 `mapdata` + 最小策略（`agent/agent.py` 4,584 B）；不是平台提交 starter，也不含比赛引擎。
+  - 2026-11-13 快照：4,463,804 B，SHA-256 `8ACFEC6452AE2B4EBBB348498AB1F25B2C1FFBE58A6FF8F1F330C82C24D73AA1`（历史值，保留）。
+  - **2026-11-15 复核：已更新** —— 4,763,795 B，SHA-256 `653c41811cd11970f73fc21b23c131e68095023c820d9869a8eb24d573332afa`；本次包内清单与**增量待核实**见 [平台资料复核](../docs/platform-resync-20261115.md)（旧包字节我未保存；赛车侧影响由赛车组核对）。
 - [三条赛道地图数据](https://agx.cool/docs/schema/maps/racing.html)：Parkland / Highland / Crossover，NPZ / JSON / SVG / PNG。
 
 以上为外部链接，未随仓库归档；使用前读 kit 的 `README.md` / `SKILL.md`，并以平台准入为准。
