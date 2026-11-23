@@ -1,0 +1,37 @@
+{
+ "windows": 121,
+ "matches": 2,
+ "tracks": [
+  "crossover",
+  "parkland"
+ ],
+ "features": [
+  "speed",
+  "throttle",
+  "brake",
+  "steer",
+  "n",
+  "s_norm",
+  "gear",
+  "rpm",
+  "ers_soc",
+  "ers_mode",
+  "aero_mode",
+  "override",
+  "t_fl",
+  "t_fr",
+  "t_rl",
+  "t_rr",
+  "w_fl",
+  "w_fr",
+  "w_rl",
+  "w_rr",
+  "fuel",
+  "g_lat",
+  "g_long",
+  "wetness",
+  "rain",
+  "lap",
+  "compound"
+ ]
+}

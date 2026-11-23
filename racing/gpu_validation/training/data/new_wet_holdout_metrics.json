@@ -1,0 +1,35 @@
+{
+ "holdout_matches": [
+  "0f001959-cad2-446a-95ab-aebbe655bd87",
+  "6b4b3aed-f84e-4d88-878a-ce5499841a86"
+ ],
+ "windows": 121,
+ "samples": 18150,
+ "mae": {
+  "throttle": 0.08943,
+  "brake": 0.02779,
+  "steer": 0.02024
+ },
+ "per_match": {
+  "0f001959-cad2-446a-95ab-aebbe655bd87": {
+   "windows": 9,
+   "samples": 1350,
+   "mae": {
+    "throttle": 0.07804,
+    "brake": 0.026,
+    "steer": 0.02379
+   }
+  },
+  "6b4b3aed-f84e-4d88-878a-ce5499841a86": {
+   "windows": 112,
+   "samples": 16800,
+   "mae": {
+    "throttle": 0.09034,
+    "brake": 0.02794,
+    "steer": 0.01996
+   }
+  }
+ },
+ "sha256": "2704f7728763dec59fe6414ff7421afbd12bd67784609d0981219d23ae2bcf96",
+ "training": false
+}

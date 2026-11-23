@@ -1,0 +1,94 @@
+{
+ "case": "0bd_parkland_seat4",
+ "match_id": "0bd2bf7a-0ed4-417d-abcd-54f489cd555e",
+ "track": "parkland",
+ "seat": 4,
+ "source": "platform frame 75720, t=1262.0000; only this state is exported, not raw frames",
+ "track_length_m": 5795.843091436305,
+ "weather": {
+  "condition": "damp",
+  "rain_probability": 0.15,
+  "rain_intensity": 0.0,
+  "track_wetness": 0.346639,
+  "air_temp_c": 24.0,
+  "track_temp_c": 27.2269
+ },
+ "frame": {
+  "tick": 75720,
+  "time": 1262.0
+ },
+ "state": {
+  "x": -504.317,
+  "y": -931.559,
+  "yaw": -4.69211,
+  "z": 180.001,
+  "vx": 0.0,
+  "vy": 0.0,
+  "yaw_rate": 0.0,
+  "delta": 0.0,
+  "speed_mps": 0.0,
+  "gear": 1,
+  "rpm": 0.0,
+  "ers_soc_mj": 3.0,
+  "fuel_kg": 12.0,
+  "tyre_temp_c": [
+   88.0,
+   88.0,
+   88.0,
+   88.0
+  ],
+  "tyre_wear": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "brake_temp_c": [
+   400.0,
+   400.0,
+   400.0,
+   400.0
+  ],
+  "ride_height_mm": [
+   40.0,
+   75.0
+  ],
+  "compound": "soft",
+  "status": "racing",
+  "s": 5786.93096016416,
+  "n": 3.4995396415267863,
+  "i_trk": 2893,
+  "dist": -8.912131272145416
+ },
+ "design_summary": {
+  "front_wing": 20.0,
+  "rear_wing": 22.0,
+  "ride_height_mm": [
+   40.0,
+   75.0
+  ],
+  "ballast_kg": 40.0,
+  "weight_front_pct": 45.0,
+  "gear_ratios": [
+   4.1,
+   2.95,
+   2.3,
+   1.9,
+   1.62,
+   1.38,
+   1.18,
+   1.0
+  ],
+  "final_drive": 5.4,
+  "brake_bias_front_pct": 59.0,
+  "radiator_opening": 0.7,
+  "fuel_load_kg": 12.0,
+  "ers_harvest_level": 5,
+  "start_compound": "soft"
+ },
+ "env": {
+  "wet": 0.346639,
+  "air": 24.0,
+  "trk_t": 27.2269
+ }
+}
