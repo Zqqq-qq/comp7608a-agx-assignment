@@ -1,5 +1,9 @@
 # Tactical FPS
 
+## 外部 V22 研究线（2026-11-23）
+
+Zqqq-qq 提供的 [完整原样 ZIP、源码与核验入口](candidates/external-v22-20261123/README.md) 已独立归档。请全组阅读 [策略拆解、对手截图线索与双线测试方案](research/external-v22-and-opponent-notes.md)：保留各自原策略，研究线分开记录；多账号/协作须先确认平台及课程规则。截图中的排名、协议与提升数字未独立核验，V22 不取代组内 V3.x 或官方 baseline。
+
 资料状态（2026-11-13）：已有官方本地优化工具包与五张地图入口，见 [资源说明](RESOURCES.md)。已检查下载内容，尚未在本机运行该工具包。先前的最小协议包见 [BASELINE.md](BASELINE.md)，与新工具包分开保存。
 
 ## 最新官方资源

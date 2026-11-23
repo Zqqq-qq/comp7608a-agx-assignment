@@ -1,0 +1,20 @@
+[
+  {
+    "file": "user-note-1.png",
+    "size_bytes": 378037,
+    "sha256": "b51c254c15956b755acdabc9f27aa002431af73056836aa13d9214f2e3455878",
+    "status": "User-supplied secondary narrative; raw match evidence and authorship not independently verified"
+  },
+  {
+    "file": "user-note-2.png",
+    "size_bytes": 683715,
+    "sha256": "2455fa1c5c95cc405c0995d6e0188c60fac8cf01135c2d85ef8396fcf0fe0498",
+    "status": "User-supplied secondary narrative; raw match evidence and authorship not independently verified"
+  },
+  {
+    "file": "user-note-3.png",
+    "size_bytes": 421625,
+    "sha256": "1871787f7c5a767106a7bc62607c1dafec6f0791031b751088efffb7c7aac54f",
+    "status": "User-supplied secondary narrative; raw match evidence and authorship not independently verified"
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "scope": "package/import/graph checks; optional offline observation replay, NOT simulation or admission",
+  "zip_sha256": "04d198a22a8fb1d9ca946958d0af5f9546817b28a670e68b98fff8febc03d94f",
+  "files": [
+    "agent.py",
+    "chokes.py",
+    "ct_holds.py",
+    "danger.py",
+    "features.py",
+    "navfix.py",
+    "postplant.py",
+    "rat_corners.py",
+    "top_smokes.py",
+    "walkgraph.py"
+  ],
+  "errors": [],
+  "python": "3.13.16",
+  "graphs": {
+    "borgo-r3-v54": {
+      "nodes": 1777,
+      "edges_keys": 1777
+    },
+    "nevaio-r3-v54": {
+      "nodes": 1965,
+      "edges_keys": 1965
+    }
+  },
+  "active_features": {
+    "v14_maps": [
+      "borgo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54"
+    ],
+    "choke": true,
+    "choke_kinds": [
+      "flashbang"
+    ],
+    "choke_maps": [
+      "mirage-cs2-v54"
+    ],
+    "navfix": true,
+    "ledgejump": true,
+    "dijkstra": true,
+    "dijkstra_maps": [
+      "dust2-cs2-v54"
+    ],
+    "stopfire": true,
+    "airhold": true,
+    "walkgraph": true,
+    "walkgraph_maps": [
+      "borgo-r3-v54",
+      "nevaio-r3-v54"
+    ],
+    "walkgraph_risk": 0.35,
+    "headcenter": true,
+    "unpeek": "reload",
+    "ct_rotate": true,
+    "postplant_v14": true,
+    "reflex_v15": true,
+    "beep_retake": true,
+    "reflex_maps": [
+      "borgo-r3-v54",
+      "molo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "mirage_hurt_hp": 14.0,
+    "top_smokes": "attack",
+    "top_smokes_maps": [
+      "molo-r3-v54",
+      "borgo-r3-v54",
+      "nevaio-r3-v54",
+      "dust2-cs2-v54"
+    ],
+    "bimodal_glance": true,
+    "glance_maps": [
+      "mirage-cs2-v54",
+      "nevaio-r3-v54"
+    ],
+    "corner_sweep": true,
+    "sweep_maps": [
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "headcenter_maps": [
+      "borgo-r3-v54",
+      "molo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "postplant_v14_maps": [
+      "borgo-r3-v54",
+      "molo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "unpeek_maps": [
+      "borgo-r3-v54",
+      "molo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "ct_rotate_maps": [
+      "borgo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "airhold_maps": [
+      "borgo-r3-v54",
+      "nevaio-r3-v54",
+      "mirage-cs2-v54",
+      "dust2-cs2-v54"
+    ],
+    "smoke_fix": true,
+    "smoke_t_pad": 4.0,
+    "dust2_rampfix": true,
+    "anti_strobe": "v2",
+    "feedforward_eye": true,
+    "smart_duck": true,
+    "safe_airhold": "v2",
+    "d2_mir_sweep_v20": true,
+    "reflex_fix_v20": "dm_clean",
+    "ct_retake_aim_v20": "d2",
+    "dust2_mid_cross": "slit2",
+    "sweep_fix_v21": "d2",
+    "dust2_navfix_v21": true,
+    "mirage_winsill_v22": "pure",
+    "must_buy_v22": true
+  },
+  "package_cpu_seconds": 0.099598,
+  "offline_replay": {
+    "source_file_sha256": "fb1342b46c7808883763afa42c552177022e14f61f1637e504d1f57a25082ac5",
+    "source_name": "training-e85b7249-0252-45be-a90f-05fc6e67d5fb.jsonl",
+    "limit": 2000,
+    "observations": 2000,
+    "nonempty_actions": 1881,
+    "phases": {
+      "buy": 120,
+      "live": 1880
+    },
+    "maps": {
+      "mirage-cs2-v54": 2000
+    },
+    "direct_errors": [],
+    "observe_errors": [],
+    "cpu_seconds": 0.154421,
+    "limit_note": "Open-loop historical observations; no action changes the replay world; no official protocol validator, CPU container or score test."
+  },
+  "status": "checks_completed"
+}
