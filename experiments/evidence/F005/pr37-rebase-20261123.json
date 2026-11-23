@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-23",
+  "pr": 37,
+  "operator": "Jun040504",
+  "base_main": "19535a844e2f721a44ac75110d7f7afbab38b79c",
+  "original_head": "db3b61f2fd9bd3d79d0d10e92bf62b83abc93c4e",
+  "backup_branch": "fps/jun040504-v01-before-rebase-20261123",
+  "original_commits": [
+    "25fd8d6dc276c8e480f6734cf3f04d2c01a1ff0b",
+    "db3b61f2fd9bd3d79d0d10e92bf62b83abc93c4e"
+  ],
+  "replayed_commits": [
+    "84360c56ddfd60c4e2c106845d82d03c0fbd8a59",
+    "0449a28d7e478ed071066986231a671f7f13f251"
+  ],
+  "resolved_files": [
+    "docs/ai-use.md",
+    "docs/contributions.md",
+    "experiments/index.csv"
+  ],
+  "resolution": "完整保留基点 main 内容，再追加原 PR 的 Jun F005 记录。保留原始 commit/包身份字段，旧 commit 可由备份分支取回。",
+  "validation": {
+    "candidate_and_existing_evidence_files_unchanged": 32,
+    "comparison_tree_sha": "ede33d239fac796eac1049acea66ea48ddd33769",
+    "csv_columns_and_unique_ids": true,
+    "code_or_zip_changed": false,
+    "tests_rerun": false
+  },
+  "scope": "仅同步 PR 分支；不合并 main，不操作 AGX，不新增比赛或性能结果。原评审不代替对新 head 的复核。"
+}

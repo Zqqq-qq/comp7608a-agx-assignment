@@ -1,0 +1,83 @@
+{
+  "version": "jun-v0.1",
+  "owner": "Jun040504",
+  "date": "2026-11-16",
+  "source_commit": "25fd8d6dc276c8e480f6734cf3f04d2c01a1ff0b",
+  "source_commit_status": "Exact tested source archived in this commit; later metadata commit does not alter agent bytes",
+  "source_sha256": "23d97a382851d89833da4a90e275b4a30568c59e256aae10eccf5855536b7a54",
+  "config": {
+    "combat": true,
+    "objectives": true,
+    "navigation": true,
+    "economy": true,
+    "combat_mobility": true,
+    "memory": true,
+    "scan": false,
+    "sound": false
+  },
+  "parameters": {
+    "rifle_engage_m": 208.0768,
+    "pistol_engage_m": 104.0384,
+    "close_m": 7.0,
+    "stop_speed": 0.09,
+    "memory_ticks": 60,
+    "scan_angle": 0.22,
+    "stuck_ticks": 60,
+    "escape_ticks": 24,
+    "blocked_edge_ticks": 600,
+    "spawn_stagger_ticks": 12,
+    "defuse_margin_s": 0.35,
+    "safe_reload_distance_m": 10.0,
+    "aim_settle_ticks": 12,
+    "combat_strafe_ticks": 24,
+    "combat_lateral": 0.65,
+    "damage_evade_ticks": 24,
+    "sound_scan_ticks": 18,
+    "sound_scan_cooldown_ticks": 60,
+    "sound_scan_angle": 0.45
+  },
+  "zip": {
+    "path": "fps/candidates/jun040504-v0.1/jun-v0.1.zip",
+    "bytes": 8149,
+    "sha256": "9fbb43b4211cffe0e58c1ace3254d24f8305174d0f79998dcf48bb2906ad3a40",
+    "files": [
+      "agent.py"
+    ],
+    "packaging": "Single-file package of exactly the tested source; not uploaded to AGX"
+  },
+  "experiment": "F005",
+  "local_record_ids": [
+    "JUN-LOCAL-001",
+    "JUN-LOCAL-002"
+  ],
+  "local_checks": {
+    "synthetic_tests": 53,
+    "five_map_quick_smokes": 5,
+    "smoke_faults": 0,
+    "four_arm_matches": 80,
+    "experiment_faults": 0
+  },
+  "agx_uploaded": false,
+  "agx_validated": false,
+  "agx_activated": false,
+  "agx_results": null,
+  "human_review": "Not recorded; no reviewer approval claimed",
+  "source_identity": {
+    "official_kit": {
+      "url": "https://agx.cool/docs/schema/kits/agx-fps-kit.zip",
+      "downloaded_date": "2026-11-16",
+      "sha256": "98e6d977efcfb2a51683c555c96c7d25061c73531d13effe3c4f77d34297de5c",
+      "original_retained_locally": true
+    },
+    "code_base": {
+      "commit": "74c904a8be2eefcbb9fdbb236c33e511149edbc8",
+      "path": "fps/candidates/v3.3.1/agent.py",
+      "sha256": "5c094e8aeeff1a0d94fad448b9296b82d6fe4646de821cb7a0eaadd407d250ad"
+    },
+    "v31": {
+      "commit": "16ca31b116569627bc0ca25e1ecab24e2b934035",
+      "path": "fps/agent/agent.py",
+      "sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496"
+    }
+  }
+}
