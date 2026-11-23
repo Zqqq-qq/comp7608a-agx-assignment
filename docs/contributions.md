@@ -62,3 +62,4 @@
 | 2026-11-13 | Zqqq-qq（明确要求）；Codex 协助整理 | 确认本人后续聚焦 FPS 策略迭代，明确同组审阅/全局与迁移全员确认、进度共享和留痕职责；其他成员确认待回复 | PR #11；docs/team-review.md | 全组 |
 | 2026-11-13 | Jun040504、Yuxiao-Liu233（各自确认）；Codex 协助补录 | 按本人评论录入 FPS 与赛车选择，纠正表格漏记：FPS 3/3、赛车 2/2；同步 Qiu 最新模块待协商说明。归组齐全不代表最新协作约定已全员确认或已 Approve | #11 评论 6851680338、6851856204、6851493170 | 全组 |
 | 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
+| 2026-11-15 | HowseaonLink（DSH 协助执行与整理） | 按平台实际字节与 openapi.json 复核工具包身份与接口能力（FPS kit 763,453→764,016 B、赛车 kit 4,463,804→4,763,795 B、轮次间隔结案、profile_digest 解释）；补齐 FPS 18 场逐场留痕、13 条上传/启用事件与 F002 实验记录；对 FPS Lab（PR #25）在本机 Windows 上复现 2 个阻塞 bug 并提出修复补丁（69/69 验证）。未执行平台写操作、未切换版本。成员判断与署名为本人确认 | PR #26、本 PR；docs/platform-resync-20261115.md；experiments/F002.md、MATCHES.md；PR #25 评论 | 待 FPS 同伴与全组审阅 |

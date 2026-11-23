@@ -40,3 +40,16 @@
 - 判断：以 QiuQiu-xuan 官方完整包作平台来源；PR #5 关闭与内容一致性明确归因作者核对，未冒称本次独立验证。保留 CSV 列和现有记录，未知不猜、失败保留、更正可追溯，区分教师要求和小组规范。
 - 验证：重读课件四页与当前仓库/PR 回复，检查相对链接和 Markdown 围栏；无上传、比赛、训练数据或模型结果。人类审阅待完成。
 - 关联：docs/assignment-recordkeeping；本次仅文档/空模板，不创建虚构 R/F 实验。
+
+## A006：FPS 接敌/感知问题的诊断与 CUDA 可行性评估
+
+- 日期、成员、工具：2026-11-15，HowseaonLink，DSH（DeepSeek Harness）
+- 输入：本人 2 场真实 `training.jsonl`（合计 71,779 条决策；按两场的 `export_complete` footer 重核：46,142 + 25,637）、18 场公开 `events`/`static`、平台 `GET /api/openapi.json` 与三个官方包的实际字节、FPS Lab PR #25 head `f3e0160`
+- AI 建议：
+  1. 把「0 开火 / 0 伤害」定位到「全场最近可见敌人 23.07 m / 28.40 m、`visible` 非空仅 0.6%」，据此建议先修接敌/感知分支，而不是继续调枪械参数；
+  2. FPS Lab 的性能剖析显示约 90% 时间在 `sight`/`prism_hit`（视线遮挡），建议先做 numpy 向量化后端、再考虑 CUDA，并要求与 CPU 参考逐事件对拍；
+  3. 指出 CUDA 后端在本组只有单人可验证，任何结论只能按「单人本地评估」记录。
+- 成员如何检查正确性：**待 HowseaonLink 确认**（本条由 agent 整理，按 AGENTS.md 第 11 条不代填成员已理解/已采纳）
+- 拒绝或未采纳的建议：暂未收到成员否决；若后续不采纳 v3.2 方向或 CUDA 路线，需在此补记理由
+- 实验结果与证据链接：诊断与数据见 [F002](../experiments/F002.md)；平台资料见 [平台资料复核（PR #26）](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/26)；FPS Lab 修复意见见 PR #25 评论。
+- 验证边界：诊断为本人真实日志与公开事件的统计，不是官方引擎对拍；numpy/CUDA 建议尚未实现，现有 GPU 数字只是工具链基线，不是训练或性能结论。
