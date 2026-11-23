@@ -1,0 +1,7 @@
+{
+  "('attack', False, False)": "equal",
+  "('defend', True, False)": "equal",
+  "('defend', False, True)": "equal",
+  "B_populated": "A",
+  "A_populated": "B"
+}

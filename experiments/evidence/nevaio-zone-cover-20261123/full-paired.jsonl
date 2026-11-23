@@ -1,0 +1,4 @@
+{"label": "baseline", "seed": 6401, "steps": 29080, "seats": [0, 5], "wins": [7, 8], "losses": [13, 13], "plants": [0.0, 2.0], "carrier_steps": [1347.0, 2523.0], "finished": [true, true]}
+{"label": "candidate", "seed": 6401, "steps": 29640, "seats": [0, 5], "wins": [7, 9], "losses": [13, 13], "plants": [0.0, 2.0], "carrier_steps": [1347.0, 2523.0], "finished": [true, true]}
+{"label": "baseline", "seed": 6402, "steps": 32840, "seats": [0, 5], "wins": [9, 13], "losses": [13, 1], "plants": [0.0, 2.0], "carrier_steps": [1862.0, 1456.0], "finished": [true, true]}
+{"label": "candidate", "seed": 6402, "steps": 23820, "seats": [0, 5], "wins": [13, 13], "losses": [9, 6], "plants": [3.0, 2.0], "carrier_steps": [2640.0, 1456.0], "finished": [true, true]}
