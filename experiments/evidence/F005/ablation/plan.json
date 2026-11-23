@@ -1,0 +1,107 @@
+{
+  "record_id": "JUN-LOCAL-002",
+  "created_at": "2026-11-16T02:52:22.368780+08:00",
+  "hypothesis": "Measure separate and combined sound/scanning effects against exact V3.1; no tuning during this experiment",
+  "maps": [
+    "dust2",
+    "mirage",
+    "borgo",
+    "molo",
+    "nevaio"
+  ],
+  "seeds": [
+    36160,
+    36161
+  ],
+  "candidate_teams": [
+    0,
+    1
+  ],
+  "preset": "quick",
+  "num_matches": 80,
+  "workers": 4,
+  "variants": {
+    "baseline": {
+      "sound": false,
+      "scan": false,
+      "id": "local-7838ca61db8caade",
+      "sha256": "7838ca61db8caadeabd53629b6544eb446b35accb94c6e974b930c90e2e0e89b",
+      "zip_sha256": "83119d47eeb971a8ef1a1ce280ab49104f3c9abc161bcb7310bfbc0cfadb807f"
+    },
+    "sound_only": {
+      "sound": true,
+      "scan": false,
+      "id": "local-f25cd6639008fbdd",
+      "sha256": "f25cd6639008fbdd5697f31904e17f1162216f01ef19bb946135f16160850fab",
+      "zip_sha256": "ca698056e9803aeb6888c3f483b6bc8c19b626cb59e71b2dc500ce57845d6ea2"
+    },
+    "scan_only": {
+      "sound": false,
+      "scan": true,
+      "id": "local-ca9b323002987771",
+      "sha256": "ca9b32300298777123312becbdb473f54746f8c94d943c97e7caf40f30ca2797",
+      "zip_sha256": "e75d7c6ede5f5b97c137026d05435b6343f9669cc233bc25f4fb2b2f6a982361"
+    },
+    "sound_and_scan": {
+      "sound": true,
+      "scan": true,
+      "id": "local-6b211b90a3c23fb5",
+      "sha256": "6b211b90a3c23fb59fdbe9e5cc9380f766f606c0872d4247c005b330ba01a584",
+      "zip_sha256": "a4af4087d23e59ab4adb10520db751d4c5bdcc067703be1addd50a305c8b937e"
+    }
+  },
+  "opponent": {
+    "label": "HowseaonLink V3.1",
+    "id": "local-edf072bef1511f0e",
+    "source_sha256": "edf072bef1511f0e74d1b5fc1124c01cc3bdf37c3f98cb61217d70bcc347a496",
+    "commit": "16ca31b116569627bc0ca25e1ecab24e2b934035"
+  },
+  "base_source_sha256": "23d97a382851d89833da4a90e275b4a30568c59e256aae10eccf5855536b7a54",
+  "base_config": {
+    "combat": true,
+    "objectives": true,
+    "navigation": true,
+    "economy": true,
+    "combat_mobility": true,
+    "memory": true,
+    "scan": false,
+    "sound": false
+  },
+  "parameters": {
+    "rifle_engage_m": 208.0768,
+    "pistol_engage_m": 104.0384,
+    "close_m": 7.0,
+    "stop_speed": 0.09,
+    "memory_ticks": 60,
+    "scan_angle": 0.22,
+    "stuck_ticks": 60,
+    "escape_ticks": 24,
+    "blocked_edge_ticks": 600,
+    "spawn_stagger_ticks": 12,
+    "defuse_margin_s": 0.35,
+    "safe_reload_distance_m": 10.0,
+    "aim_settle_ticks": 12,
+    "combat_strafe_ticks": 24,
+    "combat_lateral": 0.65,
+    "damage_evade_ticks": 24,
+    "sound_scan_ticks": 18,
+    "sound_scan_cooldown_ticks": 60,
+    "sound_scan_angle": 0.45
+  },
+  "fpslab_commit": "d486629a34ae4c200f264fbdb5b31c15e6cd1e70",
+  "runtime_zip_sha256": "9cfc40a775b1d1efd3ce908aca3c1640a2533d45b6aa6907f84f4853854b8218",
+  "primary_metric": "Candidate round-win share; paired by map, seed and candidate initial team",
+  "secondary_metrics": [
+    "match wins/losses/ties",
+    "damage",
+    "kills/deaths",
+    "actual fire events",
+    "visible observation frequency",
+    "sound eligibility frequency"
+  ],
+  "logging": "No training trajectories; save frozen code, engine snapshots, config, full local event logs, per-seat counters and summaries",
+  "interpretation": "Exploratory short approximate 5v5 games; not AGX, standard rules or statistically established general superiority",
+  "training": false,
+  "agx_upload": false,
+  "main_modified": false
+}
