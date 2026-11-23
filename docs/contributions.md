@@ -60,3 +60,4 @@
 | 2026-11-13 | Zqqq-qq（明确要求）；Codex 协助整理 | 确认本人后续聚焦 FPS 策略迭代，明确同组审阅/全局与迁移全员确认、进度共享和留痕职责；其他成员确认待回复 | PR #11；docs/team-review.md | 全组 |
 | 2026-11-13 | Jun040504、Yuxiao-Liu233（各自确认）；Codex 协助补录 | 按本人评论录入 FPS 与赛车选择，纠正表格漏记：FPS 3/3、赛车 2/2；同步 Qiu 最新模块待协商说明。归组齐全不代表最新协作约定已全员确认或已 Approve | #11 评论 6851680338、6851856204、6851493170 | 全组 |
 | 2026-11-13 | Zqqq-qq（提供资料、提出需求；Codex 协助） | 阅读外部坦克复盘，整理赛车 RL 与 FPS 迁移参考、来源和验证边界；成员审阅待完成 | docs/tank-rl-transfer-guide；A004；docs/rl/tank-lessons-and-transfer.md | 待全组讨论 |
+| 2026-11-23 | @Yuxiao-Liu233（提供平台日志、选择版本并指导方向）；ChatGPT/Codex 协助核对与归档 | 根据干地旧版 P10/DQ 原因保留 V3.1 换胎修复为当前平台 v4，核对两场 Highland P2 日志对应同一 ZIP 与版本 UUID；建立不可变源码/包及证据记录；下一版提速另行验证 | `racing/candidates/v31_dry_pit_20261122/`；`experiments/versions/RACING_V31_PLATFORM_V4_20261122.md`；`experiments/MATCHES.md`；本 PR | 赛车组 @QiuQiu-xuan 待审阅 |
