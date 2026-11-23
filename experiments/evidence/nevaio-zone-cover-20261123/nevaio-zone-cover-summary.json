@@ -1,0 +1,121 @@
+{
+  "complete": true,
+  "summary": [
+    {
+      "seed": 6201,
+      "label": "baseline",
+      "force_b": false,
+      "defense_n": 18,
+      "defense_wins": 2,
+      "sites": {
+        "null": 15,
+        "A": 3
+      },
+      "coverage_checks_max": 0,
+      "coverage_changes_max": 0,
+      "own_survived": 2
+    },
+    {
+      "seed": 6201,
+      "label": "zone_cover",
+      "force_b": false,
+      "defense_n": 18,
+      "defense_wins": 5,
+      "sites": {
+        "null": 13,
+        "A": 4,
+        "B": 1
+      },
+      "coverage_checks_max": 155,
+      "coverage_changes_max": 44,
+      "own_survived": 3
+    },
+    {
+      "seed": 6202,
+      "label": "baseline",
+      "force_b": false,
+      "defense_n": 6,
+      "defense_wins": 0,
+      "sites": {
+        "A": 1,
+        "null": 4,
+        "B": 1
+      },
+      "coverage_checks_max": 0,
+      "coverage_changes_max": 0,
+      "own_survived": 0
+    },
+    {
+      "seed": 6202,
+      "label": "zone_cover",
+      "force_b": false,
+      "defense_n": 6,
+      "defense_wins": 1,
+      "sites": {
+        "A": 2,
+        "B": 1,
+        "null": 3
+      },
+      "coverage_checks_max": 107,
+      "coverage_changes_max": 29,
+      "own_survived": 0
+    },
+    {
+      "seed": 6301,
+      "label": "baseline",
+      "force_b": true,
+      "defense_n": 12,
+      "defense_wins": 4,
+      "sites": {
+        "B": 11,
+        "null": 1
+      },
+      "coverage_checks_max": 0,
+      "coverage_changes_max": 0,
+      "own_survived": 1
+    },
+    {
+      "seed": 6301,
+      "label": "zone_cover",
+      "force_b": true,
+      "defense_n": 12,
+      "defense_wins": 6,
+      "sites": {
+        "B": 10,
+        "null": 2
+      },
+      "coverage_checks_max": 89,
+      "coverage_changes_max": 48,
+      "own_survived": 4
+    },
+    {
+      "seed": 6302,
+      "label": "baseline",
+      "force_b": true,
+      "defense_n": 6,
+      "defense_wins": 1,
+      "sites": {
+        "B": 6
+      },
+      "coverage_checks_max": 0,
+      "coverage_changes_max": 0,
+      "own_survived": 1
+    },
+    {
+      "seed": 6302,
+      "label": "zone_cover",
+      "force_b": true,
+      "defense_n": 6,
+      "defense_wins": 2,
+      "sites": {
+        "B": 6
+      },
+      "coverage_checks_max": 79,
+      "coverage_changes_max": 39,
+      "own_survived": 1
+    }
+  ],
+  "candidate_sha256": "1fa065e033d2fd7d1f49aff1806f94624fda7173d4425b7ce7abec2a934f20e5",
+  "script_sha256": "a2dac26d850a1ca6f80c686802ca90f01012eeb78e702580687d6e41a5fd588e",
+  "base_sha256": "743ccdc4f1b15280dae899d4e5af64b893100e321d65fcd63303ed6ad6f1ebbf"
+}

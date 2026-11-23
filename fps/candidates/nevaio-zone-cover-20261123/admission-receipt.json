@@ -1,0 +1,24 @@
+{
+  "id": "3b656b95-3b39-49cd-9444-d981736bcfb6",
+  "agent_id": "6f70f640-1b0d-4392-b51e-0158438f6b35",
+  "runtime_id": "python-agent-v1",
+  "bundle_sha256": "3fe7ab9e505d6c05fd70b9905bea513dcf1f15b854e51d1168f9e1dd8e9805ae",
+  "profile_digest": "5d8ea6fe791a7ec221aa8f67a3fe18c98e8a6ec19a56b3ed8d593f6a608bca21",
+  "contract_id": "rsi-fps-5.5",
+  "game_id": "fps",
+  "rules_version": "rsi-fps-5.5",
+  "compressed_bytes": 7923,
+  "expanded_bytes": 27480,
+  "tensor_bytes": 0,
+  "files": {
+    "agent.py": {
+      "bytes": 27480,
+      "sha256": "1fa065e033d2fd7d1f49aff1806f94624fda7173d4425b7ce7abec2a934f20e5"
+    }
+  },
+  "admission": "passed",
+  "fault_code": null,
+  "created_at": "2026-11-23T02:08:42.335795+00:00",
+  "version_id": "036e9758-b145-4aac-8ff4-6a6cb52643a5",
+  "number": 10
+}

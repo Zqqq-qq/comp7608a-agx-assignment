@@ -1,0 +1,133 @@
+{
+  "package": "fps\\candidates\\nevaio-zone-cover-20261123\\agent.zip",
+  "sha256": "3fe7ab9e505d6c05fd70b9905bea513dcf1f15b854e51d1168f9e1dd8e9805ae",
+  "source_sha256": "1fa065e033d2fd7d1f49aff1806f94624fda7173d4425b7ce7abec2a934f20e5",
+  "baseline": ".agx-tools/pkg/AGX-FPS-v3.2-zqqq.zip",
+  "change": "Nevaio defense, unplanted, no visible/recent enemy: rebalance when teammate zone counts differ by at least 2, recheck every 120 ticks.",
+  "local_short": "normal 2/24 -> 6/24, B pressure 5/18 -> 8/18",
+  "full_match": [
+    {
+      "label": "baseline",
+      "seed": 6401,
+      "steps": 29080,
+      "seats": [
+        0,
+        5
+      ],
+      "wins": [
+        7,
+        8
+      ],
+      "losses": [
+        13,
+        13
+      ],
+      "plants": [
+        0.0,
+        2.0
+      ],
+      "carrier_steps": [
+        1347.0,
+        2523.0
+      ],
+      "finished": [
+        true,
+        true
+      ]
+    },
+    {
+      "label": "candidate",
+      "seed": 6401,
+      "steps": 29640,
+      "seats": [
+        0,
+        5
+      ],
+      "wins": [
+        7,
+        9
+      ],
+      "losses": [
+        13,
+        13
+      ],
+      "plants": [
+        0.0,
+        2.0
+      ],
+      "carrier_steps": [
+        1347.0,
+        2523.0
+      ],
+      "finished": [
+        true,
+        true
+      ]
+    },
+    {
+      "label": "baseline",
+      "seed": 6402,
+      "steps": 32840,
+      "seats": [
+        0,
+        5
+      ],
+      "wins": [
+        9,
+        13
+      ],
+      "losses": [
+        13,
+        1
+      ],
+      "plants": [
+        0.0,
+        2.0
+      ],
+      "carrier_steps": [
+        1862.0,
+        1456.0
+      ],
+      "finished": [
+        true,
+        true
+      ]
+    },
+    {
+      "label": "candidate",
+      "seed": 6402,
+      "steps": 23820,
+      "seats": [
+        0,
+        5
+      ],
+      "wins": [
+        13,
+        13
+      ],
+      "losses": [
+        9,
+        6
+      ],
+      "plants": [
+        3.0,
+        2.0
+      ],
+      "carrier_steps": [
+        2640.0,
+        1456.0
+      ],
+      "finished": [
+        true,
+        true
+      ]
+    }
+  ],
+  "uploaded": true,
+  "activated": true,
+  "admission": "passed",
+  "platform_number": 10,
+  "submission_id": "3b656b95-3b39-49cd-9444-d981736bcfb6",
+  "version_id": "036e9758-b145-4aac-8ff4-6a6cb52643a5",
+  "activation_observed_at": "2026-11-23T02:19:43.976Z"
+}

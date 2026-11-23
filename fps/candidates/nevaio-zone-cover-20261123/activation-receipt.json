@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-23T02:19:43.976Z",
+  "http": 200,
+  "body": {
+    "agent_id": "6f70f640-1b0d-4392-b51e-0158438f6b35",
+    "version_id": "036e9758-b145-4aac-8ff4-6a6cb52643a5",
+    "submission_id": "3b656b95-3b39-49cd-9444-d981736bcfb6",
+    "runtime_id": "python-agent-v1"
+  }
+}
