@@ -1,0 +1,33 @@
+name: Racing V4.9 Candidate Checks
+on:
+  push:
+    branches: [racing/v49-allround-attack-yuxiao]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and unit tests
+        run: |
+          cd racing/candidates/v49_allround_attack_20261125
+          python -m py_compile agent.py test_v49.py
+          python -m unittest -v test_v49.py
+      - name: Inspect submission ZIP
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          base=Path("racing/candidates/v49_allround_attack_20261125")
+          path=base/"platform_v49_allround_attack_experimental_20261125.zip"
+          with ZipFile(path) as z:
+              assert z.namelist()==["agent.py","design.json"],z.namelist()
+              for name in z.namelist():
+                  assert z.read(name)==(base/name).read_bytes(), name
+          print("ZIP root and source bytes match")
+          PY
