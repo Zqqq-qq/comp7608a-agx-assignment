@@ -1,0 +1,386 @@
+"""AGX Racing V4.4 grip-calibrated all-track pace pilot, based on V4.3.
+
+This is a *model-based controller*, not a trained reinforcement-learning model.
+It uses only public observations and does not load a track-specific plan.
+V4.4 increases the grip/braking pace pilot only in stable sectors supported
+by the logged no-slide telemetry, removes insignificant residual brake
+requests that suppress throttle, and adds gradual throttle/ERS recovery after
+short slide bursts. The conservative base wet model, steering, pit and vehicle
+design remain unchanged. This is a platform
+candidate, not proof of increased pace or a no-offtrack guarantee.
+The platform result, not offline replay, determines whether it improves pace.
+
+Version: v44-grip-calibrated-traction-recovery-20261123
+"""
+
+import math
+
+
+# Frozen V4 baseline gains; do not alter them when comparing the pilot.
+PARAMS = {
+    "heading_gain": 2.1,
+    "yaw_gain": 0.55,
+    "lane_gain": 0.95,
+    "dry_lat_accel": 10.2,
+    "dry_brake_accel": 6.4,
+    "steer_step": 0.19,
+}
+
+# Small estimated pace lifts, declining with wetness. These are hypotheses
+# for a platform A/B test, NOT claims about physical tyre grip.
+PACE_PILOT = {
+    "dry_lateral_gain": 0.14,
+    "wet_lateral_gain": 0.10,
+    "dry_braking_gain": 0.12,
+    "wet_braking_gain": 0.08,
+    "dry_speed_gain_mps": 2.0,
+    "wet_speed_gain_mps": 1.5,
+    "max_extra_throttle": 0.18,
+    "max_brake_release": 0.08,
+    "brake_deadband": 0.025,
+}
+
+# V4.3's Highland match showed rear sliding in about 18.5-21.0% of race
+# decisions, usually in short bursts. Keep its conservative torque caps;
+# progressive recovery prevents a full-torque rebound after each brief clear
+# interval. Higher wetness still gives a smaller allowed throttle.
+TRACTION = {
+    "dry_slide_throttle_cap": 0.88,
+    "wet_slide_throttle_cap": 0.65,
+    "max_yaw_cap_reduction": 0.08,
+    "yaw_reduction_onset": 0.13,
+    "yaw_reduction_span": 0.25,
+}
+
+WHEELBASE_M = 3.4
+STEER_MAX_RAD = 0.3
+
+# A race which has been wet is exempt from the dry two-compound requirement.
+# Keep this across observations because the track may dry before the finish.
+_race_wet_seen = False
+
+# Stateful traction recovery: attack immediately on a slide, release smoothly
+# over roughly 0.3-0.4 s to avoid a full-torque / ERS-3 rebound on the next tick.
+_traction_throttle_cap = 1.0
+_traction_clean_steps = 6
+_traction_phase = None
+
+
+def _clip(value, low, high):
+    return max(low, min(high, value))
+
+
+def _float(value, default=0.0):
+    try:
+        value = float(value)
+        return value if math.isfinite(value) else float(default)
+    except (TypeError, ValueError, OverflowError):
+        return float(default)
+
+
+def _weather(observation):
+    w = observation.get("weather") or {}
+    wet = _clip(_float(w.get("track_wetness"))
+                + _float(w.get("rain_intensity")) / 60, 0, 1)
+    return wet
+
+
+def _road_preview(observation):
+    preview = observation.get("preview") or {}
+    raw = preview.get("rows") or []
+    rows = []
+    for point in raw[:24]:
+        if not isinstance(point, (list, tuple)) or len(point) < 5:
+            continue
+        distance = _float(point[0], -1)
+        k = _float(point[1])
+        left = _float(point[3], 5.2)
+        right = _float(point[4], 5.2)
+        if 0 < distance <= 600 and left > 0 and right > 0:
+            rows.append((distance, _clip(k, -.15, .15), left, right))
+    return rows
+
+
+def _desired_speed(observation, rows, wet, n, speed, enable_pilot=True):
+    car = observation.get("self") or {}
+    required = ("heading_error", "yaw_rate", "front_sliding",
+                "rear_sliding", "pit_state")
+    safe_signals = all(key in car for key in required)
+
+    # Keep V4.3's conservative base wetness model. The measured grip lift is
+    # applied below only when lane, heading, yaw, walls and preview are safe.
+    lateral = PARAMS["dry_lat_accel"] * (1 - .48 * wet)
+    braking = PARAMS["dry_brake_accel"] * (1 - .42 * wet)
+    maximum = 68 - 16 * wet
+
+    # Boost only if there is runway, grip and steering margin.
+    phase = observation.get("phase")
+    safe_phase = phase in ("race", "qualifying")
+    safe_status = car.get("status") == "racing"
+    safe_pit = int(_float(car.get("pit_state"), 1.)) == 0
+    sliding = bool(car.get("front_sliding") or car.get("rear_sliding"))
+    factor = 0.
+    if (enable_pilot and safe_phase and safe_status and safe_pit and safe_signals
+            and not sliding and len(rows) >= 2):
+        heading = abs(_float(car["heading_error"]))
+        yaw = abs(_float(car["yaw_rate"]))
+        # Use both road boundaries, not a fixed distance from centerline.
+        road_margin = min(min(row[2], row[3]) for row in rows[:3]) - 1.3 - abs(n)
+        lane_factor = _clip((3.2 - abs(n)) / 2.2, 0., 1.)
+        wall_factor = _clip((road_margin - 1.3) / 2.2, 0., 1.)
+        heading_factor = _clip((0.16 - heading) / 0.12, 0., 1.)
+        yaw_factor = _clip((0.28 - yaw) / 0.18, 0., 1.)
+        # Leave tight, rapidly turning sectors at frozen V4 speed.
+        curvature = max(abs(row[1]) for row in rows[:3])
+        corner_factor = _clip((0.027 - curvature) / 0.016, 0., 1.)
+        factor = (lane_factor * wall_factor * heading_factor * yaw_factor
+                  * corner_factor)
+    lateral_gain = (PACE_PILOT["dry_lateral_gain"] * (1. - wet)
+                    + PACE_PILOT["wet_lateral_gain"] * wet)
+    braking_gain = (PACE_PILOT["dry_braking_gain"] * (1. - wet)
+                    + PACE_PILOT["wet_braking_gain"] * wet)
+    maximum_gain = (PACE_PILOT["dry_speed_gain_mps"] * (1. - wet)
+                    + PACE_PILOT["wet_speed_gain_mps"] * wet)
+    lateral *= 1 + lateral_gain * factor
+    braking *= 1 + braking_gain * factor
+    maximum += maximum_gain * factor
+    desired = maximum
+
+    # Backward braking envelope from each preview bend: a car must slow down
+    # *before* entering a corner, not after reaching its maximum curvature.
+    for distance, curvature, _, _ in rows:
+        corner_speed = math.sqrt(lateral / max(abs(curvature), 1e-4))
+        available = max(0.0, distance - 7.0)
+        cap = math.sqrt(corner_speed * corner_speed + 2 * braking * available)
+        desired = min(desired, cap)
+
+    if rows:
+        left = min(row[2] for row in rows[:3])
+        right = min(row[3] for row in rows[:3])
+        safe = (left if n >= 0 else right) - 1.3
+        if safe > 0 and abs(n) > safe - .5:
+            # Reduce speed when nearly touching a wall, but keep enough
+            # forward motion to recover controllability.
+            desired = min(desired, max(8., speed * .76))
+    return _clip(desired, 7., maximum)
+
+
+def _steering(observation, rows, wet, speed, n, heading, yaw_rate):
+    if rows:
+        k0 = rows[0][1]
+        k1 = rows[1][1] if len(rows) > 1 else k0
+        curvature = .85 * k0 + .15 * k1
+    else:
+        curvature = 0.0
+
+    # n_dot ~= speed*sin(heading_error). A positive offset needs a
+    # negative heading target so the car moves toward the centre.
+    v = max(8., speed)
+    target_heading = -math.atan2(PARAMS["lane_gain"] * n, v)
+    target_heading = _clip(target_heading, -.28, .28)
+    heading_error = heading - target_heading
+
+    # Heading_error_dot ~= yaw_rate - speed * road_curvature.
+    # This feedback cancels both lane displacement and yaw drift.
+    curvature_cmd = (
+        curvature
+        - PARAMS["heading_gain"] * heading_error / v
+        - PARAMS["yaw_gain"] * (yaw_rate - speed * curvature) / v
+    )
+    steer = WHEELBASE_M * curvature_cmd / STEER_MAX_RAD
+
+    car = observation.get("self") or {}
+    actual_steer = _float(car.get("steer")) / STEER_MAX_RAD
+    # Limit the control request relative to actual rack angle; wet starts
+    # need a slightly slower ramp to avoid immediate saturation.
+    ramp = PARAMS["steer_step"] * (1 - .2 * wet)
+    steer = _clip(steer, actual_steer - ramp, actual_steer + ramp)
+    return _clip(steer, -.88, .88)
+
+
+def _longitudinal(observation, rows, wet, speed, n, heading,
+                  enable_pilot=True):
+    target = _desired_speed(observation, rows, wet, n, speed,
+                            enable_pilot=enable_pilot)
+
+    # A front-slide flag is an immediate understeer warning. Do not let the
+    # more ambitious speed envelope keep asking for the same corner speed.
+    car = observation.get("self") or {}
+    if car.get("front_sliding"):
+        target = min(target, max(8.0, speed * .96))
+
+    # Extra margin for a car already pointing out of its lane.
+    if abs(heading) > .18:
+        target = min(target, max(8., speed * .83))
+
+    for rival in (observation.get("rivals") or []):
+        if not isinstance(rival, dict):
+            continue
+        gap = _float(rival.get("gap_m"), -1.)
+        lateral = _float(rival.get("dn"), 99.)
+        if 0. < gap < 45. and abs(lateral) < 2.5:
+            other_speed = _float(rival.get("speed_mps"), speed)
+            # Yield to a close same-lane car rather than cause a collision.
+            target = min(target, max(0., other_speed + max(0., gap - 10.) * .5))
+
+    if speed < 3. and target > 8.:
+        return .76, 0., target
+    error = target - speed
+    if error > 1.7:
+        return _clip(.72 + .045 * error, .72, 1.), 0., target
+    if error > .3:
+        return _clip(.25 + .20 * error, .2, .7), 0., target
+    if error < -.4:
+        return 0., _clip(.095 * (-error), 0., .9), target
+    return .08, 0., target
+
+
+def _traction_guard(observation, wet, throttle, brake, ers_mode):
+    """Limit traction-limited torque and recover it progressively.
+
+    The limiter uses only current public telemetry and short controller
+    memory. It does not infer hidden tyre slip ratios or future grip.
+    """
+    global _traction_throttle_cap, _traction_clean_steps, _traction_phase
+
+    phase = observation.get("phase")
+    if phase != _traction_phase:
+        _traction_phase = phase
+        _traction_throttle_cap = 1.0
+        _traction_clean_steps = 6
+
+    car = observation.get("self") or {}
+    if (car.get("status") != "racing"
+            or int(_float(car.get("pit_state"), 1.)) != 0):
+        _traction_throttle_cap = 1.0
+        _traction_clean_steps = 6
+        return throttle, brake, ers_mode
+
+    yaw = abs(_float(car.get("yaw_rate")))
+    yaw_risk = _clip(
+        (yaw - TRACTION["yaw_reduction_onset"])
+        / TRACTION["yaw_reduction_span"], 0., 1.)
+
+    if bool(car.get("rear_sliding")):
+        _traction_clean_steps = 0
+        cap = (TRACTION["dry_slide_throttle_cap"] * (1. - wet)
+               + TRACTION["wet_slide_throttle_cap"] * wet
+               - TRACTION["max_yaw_cap_reduction"] * yaw_risk)
+        # Attack immediately; never loosen an existing cap while sliding.
+        _traction_throttle_cap = min(_traction_throttle_cap, cap)
+        throttle = min(throttle, _traction_throttle_cap)
+        ers_mode = min(ers_mode, 1)
+    else:
+        # Smooth recovery after a slide. 0.035 per 30 Hz decision takes
+        # about 0.3-0.4 s to restore a typical wet-weather cap.
+        _traction_throttle_cap = min(
+            1.0, _traction_throttle_cap + 0.035)
+        if _traction_clean_steps < 6:
+            _traction_clean_steps += 1
+        throttle = min(throttle, _traction_throttle_cap)
+
+        # Avoid jumping directly from ERS 1 to ERS 3 on the first clean tick.
+        if _traction_clean_steps <= 2:
+            ers_mode = min(ers_mode, 1)
+        elif _traction_clean_steps <= 5:
+            ers_mode = min(ers_mode, 2)
+
+    return throttle, brake, ers_mode
+
+def init(context):
+    """Reset race-specific state for each platform match."""
+    global _race_wet_seen, _traction_throttle_cap
+    global _traction_clean_steps, _traction_phase
+    _race_wet_seen = False
+    _traction_throttle_cap = 1.0
+    _traction_clean_steps = 6
+    _traction_phase = None
+    return None
+
+
+def _pit_action(observation):
+    """Request one soft-to-medium stop in a race that has stayed dry.
+
+    The actual pit entry and transit are owned by the simulator. Start
+    requesting during lap 2 (zero-based lap == 1), and keep requesting
+    until the observation confirms a stop, rather than relying on timing
+    a single request at an unknown pit-entry coordinate.
+    """
+    global _race_wet_seen
+    if observation.get("phase") != "race":
+        return False, None
+
+    weather = observation.get("weather") or {}
+    if (_float(weather.get("track_wetness")) >= 0.5
+            or weather.get("condition") == "wet"):
+        _race_wet_seen = True
+    if _race_wet_seen:
+        return False, None
+
+    car = observation.get("self") or {}
+    if (car.get("status", "racing") != "racing"
+            or int(_float(car.get("pit_state"))) != 0
+            or int(_float(car.get("pit_stops"))) >= 1
+            or int(_float(car.get("lap"))) < 1):
+        return False, None
+
+    compound = car.get("compound", "soft")
+    target = "medium" if compound == "soft" else "soft"
+    return True, target
+
+
+def act(observation):
+    car = observation.get("self") or {}
+    wet = _weather(observation)
+    speed = max(0., _float(car.get("speed_mps")))
+    n = _float(car.get("n"))
+    heading = _float(car.get("heading_error"))
+    yaw_rate = _float(car.get("yaw_rate"))
+    rows = _road_preview(observation)
+
+    steer = _steering(observation, rows, wet, speed, n, heading, yaw_rate)
+    throttle, brake, _ = _longitudinal(observation, rows, wet, speed, n, heading)
+
+    # The V4 throttle mapping has two step thresholds. A small target-speed
+    # increase can otherwise trigger a *large* one-step throttle jump.
+    # Compare against V4's exact command on the same observation and limit
+    # extra throttle/brake release in both dry AND wet conditions.
+    baseline_throttle, baseline_brake, _ = _longitudinal(
+        observation, rows, wet, speed, n, heading, enable_pilot=False)
+    throttle = min(throttle,
+                   baseline_throttle + PACE_PILOT["max_extra_throttle"])
+    brake = max(brake,
+                baseline_brake - PACE_PILOT["max_brake_release"])
+    # Tiny residual braking must not cancel otherwise useful acceleration.
+    # V4.3 could request ~0.002-0.02 brake after its pilot release and then
+    # zero throttle because it tested brake > 0 rather than brake significance.
+    if 0. < brake < PACE_PILOT["brake_deadband"]:
+        brake = 0.
+    if brake > 0.:
+        throttle = 0.
+
+    if car.get("status", "racing") != "racing":
+        throttle, brake = 0., 0.
+
+    soc = _float(car.get("ers_soc_mj"))
+    straight = bool(rows) and max(abs(r[1]) for r in rows[:4]) < .004
+    ers_mode = 3 if soc > 1.6 and straight and speed > 20 else (1 if soc > .3 else 0)
+    aero_mode = 1 if wet > .3 or not straight else 0
+
+    throttle, brake, ers_mode = _traction_guard(
+        observation, wet, throttle, brake, ers_mode)
+
+    # Preserve V4's pit timing and tyre waiver, plus V4.2 steering and aero.
+    # Traction protection now releases throttle and ERS progressively.
+    pit_request, pit_compound = _pit_action(observation)
+    return {
+        "throttle": float(_clip(throttle, 0., 1.)),
+        "brake": float(_clip(brake, 0., 1.)),
+        "steer": float(_clip(steer, -1., 1.)),
+        "ers_mode": int(ers_mode),
+        "aero_mode": int(aero_mode),
+        "override": False,
+        "aid": False,
+        "pit_request": bool(pit_request),
+        "pit_compound": pit_compound,
+    }
