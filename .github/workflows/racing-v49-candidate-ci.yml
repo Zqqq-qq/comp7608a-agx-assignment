@@ -2,6 +2,8 @@ name: Racing V4.9 Candidate Checks
 on:
   push:
     branches: [racing/v49-allround-attack-yuxiao]
+  pull_request:
+    branches: [racing/v48-straight-pass-yuxiao]
   workflow_dispatch:
 jobs:
   check:
