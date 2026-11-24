@@ -5,7 +5,7 @@
 - 游戏 / 赛事：AGX Formula Racing，多赛道；`rsi-racing-4.4`（据仓库平台契约记录）。
 - 日期 / 提出需求：2026-11-24（北京时间）/ @Yuxiao-Liu233；ChatGPT/Codex 实现与检查，成员尚未复核。
 - 来源：2026-11-23 提供的 V4.4 `agent_v44.py`，本 PR 冻结副本 `racing/candidates/v45_alltrack_20261124/v44_reference/agent_v44.py`，SHA-256 `37164d116a2cbb5d0e5d8c9766c5234236ed1755a7fc1e38e18e1f3932cfb31c`；来源完整平台 ZIP/提交 commit：**待成员确认**。
-- 候选代码：`racing/candidates/v45_alltrack_20261124/agent.py`，SHA-256 `1961819dc0485c1c401cc10b3e448d972974aaed25b98c0dce0e88b4668fbdf5`；完整 Git commit 由本 PR 提交生成后可通过 PR 提交记录读取；本清单中未预填未知 SHA。
+- 候选代码：`racing/candidates/v45_alltrack_20261124/agent.py`，SHA-256 `1961819dc0485c1c401cc10b3e448d972974aaed25b98c0dce0e88b4668fbdf5`；候选源码已固定于完整 Git commit `c78233dce77482110aec1d564c408a602f1a0f7a`（后续记录更新不改变 `agent.py`）。
 - 实验：R007；候选仅为 V4.5 谨慎提速试探，详细配置与比较见 `experiments/R007-v45-platform-pilot.md`。
 
 ## 完整配置
