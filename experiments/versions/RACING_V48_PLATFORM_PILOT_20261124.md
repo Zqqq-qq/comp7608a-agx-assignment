@@ -5,7 +5,7 @@
 - 状态：**候选未提交平台，未通过平台准入/闭环验证，未合并 main**
 - 作者发起与问题背景：@Yuxiao-Liu233 追加新 V4.6 平台实战日志，希望更大胆地优化直线速度和超车；ChatGPT/Codex 协助实现、测试和归档。
 - 冻结基线：V4.7 源码（PR #58），叠加的新方案为 V4.8；其上一版本 V4.6（PR #57）的真实平台日志可以精确复现。
-- 候选源码 commit / Draft PR：待 GitHub 归档后填写。
+- 候选源码 commit / Draft PR：60e0ca228c3436c27e8806ce7cac5f46cf43d7d4；[Draft PR #59](https://github.com/Zqqq-qq/comp7608a-agx-assignment/pull/59)，尚未合并。
 - 候选包：`racing/candidates/v48_straight_pass_20261124/platform_v48_straight_pass_experimental_20261124.zip`
 - 文件构成：ZIP 根目录 `agent.py` 与 `design.json`，无目录条目、原始日志、外部库或训练权重。
 - 候选 ZIP 大小：**11,971 B**。
