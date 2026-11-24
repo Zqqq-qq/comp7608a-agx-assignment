@@ -3,7 +3,7 @@
 ## 来源与身份
 
 - 游戏与契约：AGX Formula Racing，`rsi-racing-4.4`；提出者 @Yuxiao-Liu233，ChatGPT/Codex 生成并审计，成员复核待进行。
-- 日期：2026-11-24（北京时间）；实验号 R008；GitHub 分支/PR/完整源码 commit：本分支创建后据实补齐。
+- 日期：2026-11-24（北京时间）；实验号 R008；GitHub 分支 `racing/v46-wet-overtake-yuxiao`；完整候选源码 commit `c48619e851b8c8d3edabf1f146b5aca19985b909`，后续仅记录更新不改变代理代码；PR 待本分支提出后见仓库 Pull requests。
 - 基线 V4.5：`v45_reference/agent_v45.py`，SHA-256 `1961819dc0485c1c401cc10b3e448d972974aaed25b98c0dce0e88b4668fbdf5`；平台 V4.5 ZIP SHA-256 `4e50d2d54795daca03061860992aac6e7183e4e904ba7654f919cc6d0caf6e12`；V4.5 归档 PR #56（独立于本候选）。
 - 候选源码：`agent.py`，SHA-256 `db88e0f7db3e33790111910a64524514fef79ec2c7aa19623c5f29bd799be1ca`。
 
