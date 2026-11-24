@@ -1,0 +1,56 @@
+{
+  "evidence_type": "off_policy_action_replay",
+  "experiment": "R009",
+  "environment": "Python 3.12.14 / rsi-racing-4.4 historical observations",
+  "platform_v47_not_run": true,
+  "source_reference": "frozen V4.6 versus V4.7, historical recorded actions all V4.5",
+  "logs": [
+    {
+      "job_id": "e7cd809b-69a4-4c82-a4ab-70cf8ce05426",
+      "track_context": "Crossover, inferred from this project's prior match logs",
+      "source_hash": "4e50d2d54795daca03061860992aac6e7183e4e904ba7654f919cc6d0caf6e12",
+      "export_complete": true,
+      "observations": 17996,
+      "frozen_v45_log_mismatches": 0,
+      "changed_from_v46": 2469,
+      "changed_qualifying": 648,
+      "changed_race": 1821,
+      "changed_while_sliding": 0,
+      "changed_near_wall": 0,
+      "changed_in_pit": 0,
+      "changed_wet_over_070": 0,
+      "changed_steering": 0,
+      "changed_other_fields": 0,
+      "max_added_throttle": 0.1,
+      "max_brake_release": 0.035,
+      "max_target_lift_mps": 1.8,
+      "positive_speed_lift_steps": 3529
+    },
+    {
+      "job_id": "f3fc8871-f9dc-4a23-9155-0436e934656c",
+      "track_context": "Highland extremely wet race",
+      "source_hash": "4e50d2d54795daca03061860992aac6e7183e4e904ba7654f919cc6d0caf6e12",
+      "export_complete": true,
+      "observations": 29918,
+      "frozen_v45_log_mismatches": 0,
+      "changed_from_v46": 277,
+      "changed_qualifying": 277,
+      "changed_race": 0,
+      "changed_while_sliding": 0,
+      "changed_near_wall": 0,
+      "changed_in_pit": 0,
+      "changed_wet_over_070": 0,
+      "changed_steering": 0,
+      "changed_other_fields": 0,
+      "max_added_throttle": 0.001835,
+      "max_brake_release": 0.001566,
+      "max_target_lift_mps": 0.08055,
+      "positive_speed_lift_steps": 335
+    }
+  ],
+  "limitations": [
+    "New V4.7 commands were not fed back into the physical simulator.",
+    "No collisions, lap times, grip trajectories or race ranks for V4.7 were measured.",
+    "There is no same-version Parkland platform replay in this pilot."
+  ]
+}
