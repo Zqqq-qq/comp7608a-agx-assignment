@@ -1,0 +1,56 @@
+{
+  "experiment": "R010-v48-straight-pass",
+  "date": "2026-11-24",
+  "policy": "V4.8 experimental; derived from V4.7; no platform run",
+  "method": "off-policy action replay of three complete historical platform exports",
+  "total_historical_observations": 72960,
+  "sources": [
+    {
+      "job_id": "07084b2a-d74a-43f1-a960-a6f4826bc6c5",
+      "source_version": "V4.6",
+      "source_hash": "7c42a7ec1579600b51186fb9b3e8a890881688b29eb3c3a87f6b2db02ff8ecbe",
+      "seat": 2,
+      "rows": 25046,
+      "historical_original_action_mismatches": 0,
+      "historical_qualifying_position": 8,
+      "historical_race_position": 4,
+      "historical_laps": 3,
+      "historical_fastest_lap_s": 210.873,
+      "v48_vs_v47_qualifying_longitudinal_changed": 640,
+      "v48_vs_v47_race_longitudinal_changed": 1054,
+      "v48_vs_v47_steering_changed": 551,
+      "v47_vs_v48_passing_intents": [6, 8]
+    },
+    {
+      "job_id": "e7cd809b-69a4-4c82-a4ab-70cf8ce05426",
+      "source_version": "V4.5",
+      "seat": 0,
+      "rows": 17996,
+      "historical_original_action_mismatches": 0,
+      "v48_vs_v47_qualifying_longitudinal_changed": 1206,
+      "v48_vs_v47_race_longitudinal_changed": 2622,
+      "v48_vs_v47_steering_changed": 496,
+      "v47_vs_v48_passing_intents": [2, 2]
+    },
+    {
+      "job_id": "f3fc8871-f9dc-4a23-9155-0436e934656c",
+      "source_version": "V4.5",
+      "seat": 4,
+      "rows": 29918,
+      "historical_original_action_mismatches": 0,
+      "v48_vs_v47_qualifying_longitudinal_changed": 1028,
+      "v48_vs_v47_race_longitudinal_changed": 71,
+      "v48_vs_v47_steering_changed": 4349,
+      "v47_vs_v48_passing_intents": [24, 30]
+    }
+  ],
+  "max_v48_extra_throttle_vs_v47": 0.24,
+  "max_v48_brake_release_vs_v47": 0.075,
+  "max_v48_abs_steering_delta_vs_v47": 0.08,
+  "additional_longitudinal_changes_during_historical_sliding": 0,
+  "additional_longitudinal_changes_during_historical_pit": 0,
+  "additional_longitudinal_changes_historical_wall_clearance_under_3m": 0,
+  "additional_longitudinal_changes_historical_close_same_lane_rival_under_15m": 0,
+  "new_platform_results": null,
+  "warning": "Historical observations are fixed. Action differences are not evidence of a faster or safer closed-loop race."
+}
