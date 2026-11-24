@@ -12,7 +12,7 @@
   冻结对照 `v46_reference/agent_v45.py`。
 - 本候选 `agent.py` SHA-256：
   `277b7b43cbe7fc1e84b3b3f8825974b45059de0c5f42cc1eb95a8186eccc7f6c`。
-- 候选源码 commit：**首次代码归档 commit 后更新**；全版本 PR 与合并状态待填写。
+- 候选源码 commit：**8edc929577df3c9eaa75786dd6b471672c87e7fe**；全版本 PR 与合并状态待填写。
 - 实验 R009：详见 `experiments/R009-v47-solo-pace.md`。
 
 ## 完整配置及来源
