@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=22mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,tabularx}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{heading}{HTML}{20364F}
+\definecolor{link}{HTML}{245D85}
+\definecolor{band}{HTML}{EDF2F7}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=link,
+  citecolor=link,
+  urlcolor=link,
+  pdftitle={AGX Tactical FPS Agent Report}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{1em}
+\titleformat{\section}{\sffamily\Large\bfseries\color{heading}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{heading}}{\thesubsection}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{1}
+
+\begin{document}
+
+
+This report reviews the Tactical FPS agent in \texttt{agent 2.zip}. It examines navigation,
+combat, and round objectives across Borgo, Dust2, Mirage, Molo, and Nevaio. The review draws on
+source code, static checks, and project records to explain the design, its limitations, and each
+team member’s contributions. The build’s performance in AGX matches remains unverified.
+
+\section{Strategy Design}
+
+\subsection{Controller and Information Flow}
+
+The program exposes two entry points, \texttt{init} and \texttt{act}. A stateful \texttt{Player}
+processes each observation, loads maps as needed, and resets tactical state between rounds. It
+selects equipment during the buy phase. During live play, it acts on visible opponents, sound
+cues, teammate information, bomb and weapon states, and map data. Its actions include movement,
+aiming, firing, purchases, grenade throws, and objective interactions. The archive contains ten
+Python files with a rule-based controller and static data tables, with no model weights or
+training code.
+
+\subsection{Navigation and Awareness}
+
+The controller can use breadth-first search or Dijkstra’s algorithm \cite{dijkstra1959} to
+navigate the graph supplied in the observation. On eligible routes in Borgo and Nevaio, it can
+use precomputed walk graphs that favor lower-risk segments and penalize elevation differences
+when matching endpoints. Map-specific edge filters and recovery logic handle difficult
+transitions. When no opponent is visible, historical risk directions and configured corner
+sweeps guide the agent’s view. Historical information informs routes and viewing directions,
+while the controller selects firing targets from currently visible opponents.
+
+Research on Counter-Strike describes how map layout shapes where opposing teams meet and what
+tactics they can use \cite{guttler2003}. Research on single-player FPS levels also examines how
+narrow passages and cover affect exposure \cite{hullett2010}. For this agent, corner sweeps can
+be evaluated by what the agent can see at an entrance, and post-plant positions by whether they
+provide both cover and a view of the objective.
+
+\subsection{Combat and Round Objectives}
+
+Combat begins when the controller selects a visible target, typically aiming for the head. It
+estimates target movement from recent observations and adjusts for recoil, its own stance, and
+rapid changes in the target’s posture. Firing depends on aim alignment, weapon spread, shot
+timing, and weapon readiness. On some maps, the agent adjusts its stance or movement during
+combat. It can move backward or strafe while reloading.
+
+On attack, the agent chooses a bombsite, retrieves dropped C4, and moves to designated cover
+after planting. On defense, it assigns an initial site, rotates when cues warrant it, and
+searches when the planted bomb is out of sight. Depending on the map, it can remember a
+previously observed bomb position or infer the site from sound cues and reports from teammates
+using a compatible protocol. Buying and grenade use depend on the map, side, and round state.
+
+\clearpage
+
+\section{AI Use}
+
+According to internal team records, a team member supplied the external V22 package and
+initiated its archival. Codex helped organize the original package and validation records,
+interpret feature switches, and identify which behaviors the source code supported. During
+evaluation, the team called the decision and observation-update methods directly to expose
+exceptions the wrapper might hide. The external author’s development process and any use of AI
+remain unverified.
+
+The internal F005 test record shows that a team member used Codex to help run local tests and
+organize the evidence. The member submitted results from four configurations for peer review,
+including unsuccessful runs. Some short matches had no enemy encounters, which limits what the
+comparison shows about combat. The review materials retained the test settings and outputs.
+
+During a match, the agent makes decisions using rules and lookup tables. Source comments
+attribute some inherited tables to offline analysis of public replays or match observations. The
+archive omits the underlying datasets, generation scripts, and validation splits. The available
+materials show how the program uses the tables. How the tables were generated and whether the
+team trained an FPS model for this build remain unverified. The source header credits o55man.
+
+Orkin describes another game AI architecture in F.E.A.R., where non-player characters search for
+action sequences in real time and distribute or cache expensive computations \cite{orkin2005}.
+This project selects actions directly from round state and predefined rules. Its runtime cost
+still needs to be measured, including the cost of pathfinding and other decision branches.
+
+\clearpage
+
+\section{Results and Reflection}
+
+\subsection{Validation of the Reviewed Archive}
+
+All ten files in the ZIP passed CRC and Python syntax checks. An independent static check
+decoded all five embedded walk graphs and confirmed that every edge endpoint referred to an
+existing node. A metadata scan of 203 local training exports from 179 matches found no source
+hash matching the reviewed ZIP or its main script. The build’s AGX version ID, official match
+results, and compliance with the platform’s compute budget remain unverified.
+
+\subsection{Reference Build and Scope of the Evidence}
+
+The team’s internal open-loop record shows that the external V22 build processed 2,000 recorded
+Mirage observations and returned 1,881 non-empty actions. Direct calls to the decision and
+observation-update methods recorded zero exceptions. The observations stayed fixed throughout
+the replay. The test establishes compatibility under those replay conditions. Effects on later
+game states, win rate, and platform compute use require separate measurements.
+
+\subsection{Design Strengths and Remaining Risks}
+
+Keeping configuration and reusable map data separate from the main controller allows individual
+features to be compared without regenerating input tables. Elevation-aware routing, objective
+tracking, and weapon-readiness checks address wrong-floor routes, pursuit of the wrong
+objective, and premature shots, respectively. Fixed landmarks, corners, and preferred routes
+need maintenance when maps change. Their effects may also vary with spawn location and opponent
+behavior.
+
+The public \texttt{act} wrapper catches a broad range of exceptions and can return an empty
+action. Evaluation should call \texttt{Player.act} and \texttt{Player.observe} directly to
+detect these failures. The retake logic estimates travel time from straight-line distance at 5
+m/s, then reserves five seconds for defusing with a kit or ten seconds without one. Obstacles,
+elevation changes, and combat can make this estimate optimistic. The passive radio decoder
+depends on compatible teammates, and sound alone can leave the bombsite ambiguous. Replays and
+controlled matches can test these risks.
+
+ViZDoom evaluates movement and shooting in one scenario and maze navigation in another
+\cite{kempka2016}. This project can evaluate combat, retakes, and movement recovery in separate
+scenarios, then use full matches to see how those behaviors work together.
+
+Further validation can measure time to reach the correct site, time to first see the C4, defuse
+completion time, first-shot delay, hit rate, and damage. For navigation, it can measure how long
+the agent issues movement commands without making progress and whether recovery restores
+progress along a route. Match results should record the AGX version ID actually used, the ZIP
+hash, and the match ID so each result can be traced to its build.
+
+\clearpage
+
+\section{Teamwork and Individual Contributions}
+
+The course team has three FPS members and two Racing members. All five share responsibility for
+organizing evidence and coordinating the report. The table summarizes contributions documented
+in the team’s internal work records.
+
+{\small\raggedright
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{22mm}>{\raggedright\arraybackslash}p{14mm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Member} & \textbf{Track} & \textbf{Documented Contribution} \\
+\midrule
+\rowcolor{band}
+Member 1 & FPS & Supplied the external V22 build, organized its archival, feature review, and open-loop validation, and invited FPS teammates to review it. \\
+Member 2 & FPS & Submitted a defensive coverage strategy for Nevaio and documented local GPU comparisons and the platform activation receipt for version 10. \\
+\rowcolor{band}
+Member 3 & FPS & Submitted the v0.1 candidate and F005 local comparison, requested peer review, and organized evidence from 62 personal AGX matches. \\
+Member 4 & Racing & Used ten personal match logs for R002 simulator comparisons, documented start and pit-stop calibration, and requested peer review. \\
+\rowcolor{band}
+Member 5 & Racing & Archived the R007 candidate and action-replay checks, started the joint report draft, and asked both groups to verify final evidence. \\
+\bottomrule
+\end{tabularx}\par
+}
+
+Members coordinate through peer code review and a shared evidence index. The team report draft
+asks each group to verify the grading account, final active version, and official results. Each
+member checks their own contribution entry.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{dijkstra1959}
+E. W. Dijkstra, “A note on two problems in connexion with graphs,” \emph{Numerische Mathematik},
+vol. 1, pp. 269–271, 1959. DOI
+\mbox{\href{https://doi.org/10.1007/BF01386390}{10.1007/BF01386390}}.
+\bibitem{guttler2003}
+C. Güttler and T. D. Johansson, “Spatial principles of level-design in multi-player first-person
+shooters,” \emph{Proc. 2nd Workshop on Network and System Support for Games (NetGames)}, pp.
+158–170, 2003. DOI \mbox{\href{https://doi.org/10.1145/963900.963915}{10.1145/963900.963915}}.
+\bibitem{hullett2010}
+K. Hullett and J. Whitehead, “Design patterns in FPS levels,” \emph{Proc. 5th Int. Conf. on the
+Foundations of Digital Games (FDG)}, pp. 78–85, 2010. DOI
+\mbox{\href{https://doi.org/10.1145/1822348.1822359}{10.1145/1822348.1822359}}.
+\bibitem{orkin2005}
+J. Orkin, “Agent architecture considerations for real-time planning in games,” \emph{Proc. 1st
+AAAI Conf. on Artificial Intelligence and Interactive Digital Entertainment (AIIDE)}, pp.
+105–110, 2005. DOI
+\mbox{\href{https://doi.org/10.1609/aiide.v1i1.18724}{10.1609/aiide.v1i1.18724}}.
+\bibitem{kempka2016}
+M. Kempka, M. Wydmuch, G. Runc, J. Toczek, and W. Jaśkowski, “ViZDoom: A Doom-based AI research
+platform for visual reinforcement learning,” \emph{2016 IEEE Conf. on Computational Intelligence
+and Games (CIG)}, pp. 341–348, 2016. DOI
+\mbox{\href{https://doi.org/10.1109/CIG.2016.7860433}{10.1109/CIG.2016.7860433}}.
+\end{thebibliography}
+}
+
+\end{document}
